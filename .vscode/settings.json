@@ -1,0 +1,43 @@
+{
+  // Tailwind CSS IntelliSense - suppress canonical class suggestions
+  "tailwindCSS.lint.suggestCanonicalClasses": "ignore",
+  
+  "ruff.enable": true,
+  "ruff.importStrategy": "fromEnvironment",
+  "ruff.configurationPreference": "filesystemFirst",
+  "ruff.lint.enable": true,
+  
+  // Editor configuration for Python files
+  "[python]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.codeActionsOnSave": {
+      "source.fixAll": "explicit",
+      "source.organizeImports": "explicit"
+    }
+  },
+  // File associations
+  "files.associations": {
+    "*.toml": "toml",
+    "ruff.toml": "toml"
+  },
+  
+  // Exclude patterns
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/*.pyc": true,
+    "**/.pytest_cache": true,
+    "**/.mypy_cache": true,
+    "**/.ruff_cache": true
+  },
+  
+  // Search exclude patterns
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/__pycache__": true,
+    "**/.venv": true,
+    "**/dist": true,
+    "**/.next": true
+  }
+}
+

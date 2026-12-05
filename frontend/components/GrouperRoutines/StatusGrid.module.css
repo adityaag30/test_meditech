@@ -1,0 +1,99 @@
+/* Status grids (Abstracting System Status, Grouper Load Status, Test Case data):
+ * dark-blue caption band, blue header cells, light striped rows, green selected row. */
+.panel {
+  min-width: 0;
+  border: 1px solid #6f8fb8;
+  background: var(--color-grid-row-bg);
+}
+
+.title {
+  margin: 0;
+  padding: 0 4px;
+  background: #7a9dc3;
+  color: #000f28;
+  font-weight: 700;
+  line-height: 19px;
+  text-align: center;
+}
+
+.scroll {
+  max-height: var(--grid-max-h);
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.headRow {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.head {
+  padding: 0 4px;
+  background: #7192b9;
+  color: #1e3457;
+  font-weight: 400;
+  line-height: 18px;
+  text-align: center;
+  vertical-align: bottom;
+  border-right: 1px solid #9fb4cf;
+  white-space: normal;
+}
+
+.head:last-child {
+  border-right: 0;
+}
+
+.row:nth-child(odd) .cell {
+  background: #d3d8dd;
+}
+
+.row:nth-child(even) .cell {
+  background: #c3c9cf;
+}
+
+.cell {
+  height: 19px;
+  padding: 0 4px;
+  color: #283039;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-right: 1px solid #b2b9c1;
+}
+
+.cell:last-child {
+  border-right: 0;
+}
+
+.row.selected .cell {
+  background: var(--color-row-highlight-bg);
+  color: var(--color-row-highlight-text);
+}
+
+.row[tabindex]:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.row[tabindex] {
+  cursor: pointer;
+}
+
+.start {
+  text-align: start;
+}
+
+.end {
+  text-align: end;
+}
+
+.center {
+  text-align: center;
+}

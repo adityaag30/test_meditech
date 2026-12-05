@@ -1,0 +1,22 @@
+# Docker and Infrastructure
+/docker/ @ashutosh-scaler @suryateja-7 @scaler-tauseef
+/docker/** @ashutosh-scaler @suryateja-7 @scaler-tauseef
+/backend/docker/ @ashutosh-scaler @suryateja-7 @scaler-tauseef
+/frontend/docker/ @ashutosh-scaler @suryateja-7 @scaler-tauseef
+**/Dockerfile @ashutosh-scaler @suryateja-7 @scaler-tauseef
+**/docker-compose.yml @ashutosh-scaler @suryateja-7 @scaler-tauseef
+/docker/nginx.conf @ashutosh-scaler @suryateja-7 @scaler-tauseef
+/docker/start.sh @ashutosh-scaler @suryateja-7 @scaler-tauseef
+/docker/supervisor.conf @ashutosh-scaler @suryateja-7 @scaler-tauseef
+
+# Build and deployment scripts
+/scripts/ @ashutosh-scaler @suryateja-7 @scaler-tauseef
+
+# Grader system
+/grader/ @ashutosh-scaler @suryateja-7 @scaler-tauseef
+
+# GitHub specific files
+/.github/ @ashutosh-scaler @suryateja-7 @scaler-tauseef
+
+# Any files / folders added to root folder
+/* @ashutosh-scaler @suryateja-7 @scaler-tauseef

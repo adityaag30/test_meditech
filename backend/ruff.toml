@@ -1,0 +1,27 @@
+target-version = "py313"
+line-length = 100
+src = ["app"]
+
+[lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E203", "E266", "E501"]
+
+# FastAPI's dependency-injection idiom IS a function call in an argument default, so
+# B008 fires on every correctly-written endpoint. Exempt the FastAPI callables rather
+# than contorting the framework's intended pattern — false positives are how a lint
+# gate loses credibility and stops being read.
+[lint.flake8-bugbear]
+extend-immutable-calls = [
+    "fastapi.Depends",
+    "fastapi.Query",
+    "fastapi.Path",
+    "fastapi.Body",
+    "fastapi.Header",
+    "fastapi.Cookie",
+    "fastapi.Form",
+    "fastapi.File",
+    "fastapi.Security",
+]
+
+[format]
+quote-style = "double"

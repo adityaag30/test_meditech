@@ -1,0 +1,25 @@
+.body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+}
+
+.grid {
+  width: min(450px, 100%);
+}
+
+.copies {
+  display: block;
+  width: 100%;
+  height: var(--size-field-h);
+  margin: 0;
+  padding: 0 3px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.copies:focus {
+  background: var(--color-field-focus-bg);
+}

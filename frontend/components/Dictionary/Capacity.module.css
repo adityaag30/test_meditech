@@ -1,0 +1,239 @@
+/*
+ * ABS Coder Capacity: Effective Date list, Daily Coding Capacity grid (Main) and the Override tab's
+ * date range and Capacity grid. Sizes: s3 frames × 1.05 (coder, kce2244-a-thabitha, from-date).
+ */
+.frame {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px 6px;
+  background: var(--color-section-bg);
+  border: 2px solid var(--color-section-border);
+  border-radius: 3px;
+}
+
+/* Effective Date list: 578 of the form's 682 px. */
+.dateFrame {
+  max-width: 578px;
+}
+
+.list {
+  border: 1px solid var(--color-field-border);
+  background: var(--color-field-value-readonly-bg);
+}
+
+.listHeader {
+  margin: 0;
+  height: 20px;
+  line-height: 20px;
+  text-align: center;
+  color: var(--color-page-text);
+  background: var(--color-section-bg);
+}
+
+.listBody {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.listBody li {
+  height: 20px;
+  border-top: 1px solid var(--color-field-border);
+  background: var(--color-grid-row-bg);
+}
+
+.listBody li.current,
+.activeCell {
+  background: var(--color-field-focus-bg);
+}
+
+.rowButton,
+.cellButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  min-height: 19px;
+  margin: 0;
+  padding: 0 3px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+
+.rowButton:focus-visible,
+.cellButton:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+/* Down-arrow at the end of the active cell (the product's field arrow). */
+.arrow {
+  flex: none;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid #1f2a38;
+}
+
+.rowTools {
+  display: flex;
+  gap: 4px;
+  padding: 2px 0 0 2px;
+}
+
+.rowTool {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-page-text);
+  font: inherit;
+  line-height: 16px;
+  cursor: default;
+}
+
+.rowTool:disabled {
+  color: #4a5563;
+}
+
+.rowTool:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+}
+
+.gridTitle {
+  margin: 0;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  background: var(--color-grid-header-bg);
+  color: var(--color-grid-header-text);
+  border-bottom: 1px solid var(--color-field-border);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table th,
+.table td {
+  height: 20px;
+  padding: 0;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table td {
+  border-top: 1px solid var(--color-field-border);
+  border-left: 1px solid var(--color-field-border);
+  background: var(--color-grid-row-bg);
+}
+
+.table td.activeCell {
+  background: var(--color-field-focus-bg);
+}
+
+.table td:not(:has(button)) {
+  padding: 0 3px;
+}
+
+/* Daily Coding Capacity: 657 px wide, 117 px day column (kce2244 b-596-331 / t-sunday). */
+.weekGrid {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 657px;
+  margin-left: min(28px, 3vw);
+  border: 2px solid var(--color-section-border);
+  background: var(--color-section-bg);
+}
+
+.weekGrid .table th {
+  width: 117px;
+  padding: 0 0 0 14px;
+  text-align: left;
+  color: var(--color-page-text);
+  background: var(--color-section-bg);
+}
+
+/* Override tab: date range 582 px and Capacity grid 1105 px wide (from-date s3_00-18-52, × 1.05). */
+.overrideTab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  box-sizing: border-box;
+  width: min(100%, 1135px);
+  margin: 20px auto 0;
+  padding-inline: 8px;
+}
+
+.rangeFrame {
+  max-width: 588px;
+}
+
+.rangeTable th {
+  color: var(--color-page-text);
+  background: var(--color-section-bg);
+  text-align: center;
+}
+
+.capacityGrid {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1105px;
+  margin-left: min(28px, 2vw);
+  border: 2px solid var(--color-section-border);
+  background: var(--color-section-bg);
+}
+
+.scroll {
+  overflow: auto;
+}
+
+.daysTable thead th {
+  position: sticky;
+  top: 0;
+  background: var(--color-section-bg);
+  color: var(--color-page-text);
+  text-align: center;
+}
+
+.daysTable td.readonlyCell {
+  background: var(--color-field-value-readonly-bg);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .weekGrid,
+  .capacityGrid {
+    margin-left: 0;
+  }
+
+  .scroll {
+    overflow-x: auto;
+  }
+
+  .daysTable {
+    min-width: 520px;
+  }
+}

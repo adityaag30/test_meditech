@@ -1,0 +1,253 @@
+/*
+ * ABS Dictionary Mass Edit Routine. Sizes from the s4 frames (1920 px video, DPR 1): form
+ * x 150 → 1320; patient-class panel 165 → 755, facility panel 770 → 1320; Body Button grid
+ * 195 → 1110 (columns 460 / 90 / 345); Workload Message Options 218 → 990; existing-screens
+ * box 218 → 548.
+ */
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  box-sizing: border-box;
+  width: min(100%, 1180px);
+  margin: 12px 0 16px max(8px, 7.6%);
+  padding-right: 8px;
+}
+
+.panel {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 4px 6px;
+  background: var(--color-section-bg);
+  border: 1px solid var(--color-section-border);
+  border-radius: 3px;
+}
+
+.updateDictionary {
+  width: 172px;
+}
+
+.selections {
+  display: grid;
+  grid-template-columns: minmax(0, 590px) minmax(0, 550px);
+  gap: 15px;
+  width: 100%;
+}
+
+.selection {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.facilities {
+  margin-top: 12px;
+}
+
+.modeRadios {
+  width: max-content;
+}
+
+.listTitle {
+  margin: 8px 0 0;
+  line-height: 20px;
+  text-align: center;
+  color: var(--color-page-text);
+}
+
+.pickList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  border: 1px solid var(--color-field-border);
+}
+
+.pickList li {
+  height: 21px;
+  border-top: 1px solid var(--color-field-border);
+  background: var(--color-grid-row-bg);
+}
+
+.pickList li.filled {
+  background: var(--color-field-value-readonly-bg);
+}
+
+.pickRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 4px;
+}
+
+.pickName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.addRow {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+
+.addRow:focus-visible,
+.rowTool:focus-visible,
+.input:focus-visible,
+.select:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.addRow:focus {
+  background: var(--color-field-focus-bg);
+}
+
+.rowTool {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-page-text);
+  font: inherit;
+  line-height: 16px;
+  cursor: default;
+}
+
+.editOptions {
+  width: 287px;
+}
+
+/* Body Button | Hot Key | * Label */
+.buttonGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 460px) minmax(0, 90px) minmax(0, 345px);
+  column-gap: 2px;
+  width: min(100%, 922px);
+  margin-left: 28px;
+}
+
+.colHead {
+  line-height: 20px;
+  text-align: center;
+  color: var(--color-page-text);
+}
+
+.input,
+.select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--size-field-h);
+  margin: 0;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--color-field-border);
+  border-radius: 0;
+  background: var(--color-field-value-bg);
+  color: inherit;
+  font: inherit;
+}
+
+.input:focus,
+.select:focus {
+  background: var(--color-field-focus-bg);
+}
+
+.input.readonlyCell,
+.input.readonlyCell:focus {
+  background: var(--color-field-value-readonly-bg);
+}
+
+.screenRow {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  width: min(100%, 692px);
+  margin-left: 52px;
+}
+
+.fieldLabel {
+  padding: 0 6px 0 4px;
+  line-height: var(--size-field-h);
+  color: var(--color-page-text);
+  white-space: nowrap;
+}
+
+.workload {
+  width: min(100%, 774px);
+  margin-left: 52px;
+  padding: 0 0 4px;
+}
+
+.blueTitle {
+  margin: 0;
+  padding: 0 6px;
+  line-height: 20px;
+  font: inherit;
+  text-align: center;
+  color: var(--color-grid-header-text);
+  background: var(--color-grid-header-bg);
+}
+
+.workloadGrid {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  row-gap: 1px;
+  padding: 4px 6px 0 18px;
+}
+
+.existing {
+  width: min(100%, 332px);
+  margin-left: 52px;
+  padding: 0 0 4px;
+}
+
+.existing .blueTitle {
+  text-align: left;
+}
+
+.existingRadios {
+  margin: 4px 6px 0 22px;
+}
+
+@media (max-width: 1023px) {
+  .selections {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facilities {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .buttonGrid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-left: 0;
+  }
+
+  .screenRow,
+  .workloadGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .screenRow,
+  .workload,
+  .existing {
+    margin-left: 0;
+  }
+
+  .fieldLabel {
+    white-space: normal;
+  }
+}

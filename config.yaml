@@ -1,0 +1,16 @@
+project_name: "Irctc"
+control_hub_url: ""
+environment: development
+
+basic_auth:
+  enabled: false
+  keys:
+    - YWRtaW46UjN3NHJkSDRjazFuZy1ONGgjMDA3
+
+apps:
+  rl_irctc:
+    app_url: http://localhost:3000
+    login:
+      user_id: 1
+    reference_current_timestamp: ""   # "" = real system time; e.g. "2025-12-26T00:00:00Z"
+    database_seed: ""   # path to a seed SQLite DB loaded at startup; "" = image-baked data.db

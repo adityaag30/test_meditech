@@ -1,0 +1,91 @@
+/* HCC Hierarchy panel. Sizes: hcc-rxhcc-version-dictionary s2 frames (b-443-311 … b-500-454) × 1.06. */
+.panel {
+  width: 100%;
+  margin-top: 6px;
+  padding-bottom: 10px;
+  background: var(--color-section-bg);
+  border: 2px solid var(--color-section-border);
+  border-radius: 3px;
+}
+
+.title {
+  margin: 0;
+  height: 20px;
+  line-height: 20px;
+  font: inherit;
+  text-align: center;
+  background: var(--color-grid-header-bg);
+  color: var(--color-grid-header-text);
+}
+
+.levels {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 8px 0 0 10px;
+}
+
+.level {
+  width: calc(100% - 64px);
+  min-width: 0;
+}
+
+.levelHeader {
+  margin: 0;
+  height: 19px;
+  line-height: 19px;
+  text-align: center;
+  background: var(--color-grid-header-bg);
+  color: var(--color-grid-header-text);
+  border-radius: 5px 5px 0 0;
+}
+
+.list {
+  height: 21px;
+  margin: 0;
+  padding: 0;
+  overflow-y: scroll;
+  list-style: none;
+  background: var(--color-grid-row-bg);
+  border: 1px solid var(--color-field-border);
+}
+
+.empty {
+  height: 19px;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  height: 19px;
+  padding: 0 4px;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--color-page-text);
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.option[aria-pressed="true"] {
+  background: var(--color-row-highlight-bg);
+  color: var(--color-row-highlight-text);
+}
+
+.option:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+@media (max-width: 767px) {
+  .levels {
+    padding-right: 10px;
+  }
+
+  .level {
+    width: 100%;
+  }
+}

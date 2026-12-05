@@ -1,0 +1,24 @@
+{
+  "name": "workspace",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "scripts": {
+    "prepare": "simple-git-hooks",
+    "dev": "pnpm install && ./run.sh --dev",
+    "migrate": "cd backend && ./scripts/migrate.sh",
+    "seed": "cd backend && uv run python scripts/seed.py",
+    "reset": "rm -f backend/data/data.db && pnpm migrate upgrade head && pnpm seed",
+    "kill": "chmod +x scripts/kill.sh && scripts/kill.sh",
+    "verify": "./scripts/verify.sh --changed",
+    "verify:full": "./scripts/verify.sh",
+    "check:naming": "./scripts/check_naming.sh branch"
+  },
+  "simple-git-hooks": {
+    "commit-msg": "./scripts/check_naming.sh commit $1",
+    "pre-commit": "./scripts/verify.sh --changed",
+    "pre-push": "./scripts/check_naming.sh branch && ./scripts/verify.sh"
+  },
+  "devDependencies": {
+    "simple-git-hooks": "^2.11.1"
+  }
+}

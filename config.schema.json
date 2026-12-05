@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Contract for the config.yaml mounted at /mnt/voyager/config.yaml, read once at startup. Top-level keys are runtime-wide; per-app settings live under apps.<name>.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project_name", "basic_auth", "apps"],
+  "properties": {
+    "project_name": {
+      "type": "string",
+      "description": "Human-readable name of the runtime (global).",
+      "minLength": 1
+    },
+    "control_hub_url": {
+      "type": ["string", "null"],
+      "description": "Runtime-control-hub base URL the app self-registers with (multi-RL). Empty string = disabled."
+    },
+    "environment": {
+      "type": "string",
+      "description": "Deployment environment name, surfaced on /api/health.",
+      "default": "development"
+    },
+    "basic_auth": {
+      "type": "object",
+      "description": "GLOBAL HTTP gate for the whole runtime. No built-in keys: none listed while enabled refuses every request.",
+      "additionalProperties": false,
+      "required": ["enabled"],
+      "properties": {
+        "enabled": { "type": "boolean", "default": true },
+        "keys": {
+          "type": "array",
+          "description": "Accepted credentials as base64(username:password).",
+          "items": { "type": "string", "pattern": "^[A-Za-z0-9+/]+={0,2}$" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "apps": {
+      "type": "object",
+      "description": "Per-app settings, keyed by app name. Single-app runtimes have one entry; multi-app runtimes add siblings, each with its own login / app_url / mcp_servers.",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["login"],
+        "properties": {
+          "app_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Public base URL used to build absolute links (deep / share / export)."
+          },
+          "login": {
+            "type": "object",
+            "description": "The acting session for this app. user_id must exist in the (fixed) seed.",
+            "additionalProperties": false,
+            "required": ["user_id"],
+            "properties": {
+              "user_id": {
+                "type": ["string", "integer"],
+                "description": "Seeded user identifier (string or integer)."
+              }
+            }
+          },
+          "reference_current_timestamp": {
+            "description": "The app's 'now' when the env starts; the clock runs from it. Empty string / null = real system time.",
+            "anyOf": [
+              { "type": "string", "format": "date-time" },
+              { "type": "string", "format": "date" },
+              { "const": "" },
+              { "type": "null" }
+            ]
+          },
+          "database_seed": {
+            "type": ["string", "null"],
+            "description": "Path to a seed SQLite DB copied over this app's DB at startup (validated to be SQLite with a users table). Empty string / null = use the image-baked DB. Also settable via the RL_ENV_DATABASE_SEED env var (env wins)."
+          },
+          "mcp_servers": {
+            "type": "object",
+            "description": "This app's MCP surfaces, keyed by declared server name. Only enabled/port are runtime-configurable; the route and transport are fixed in the image.",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["enabled", "port"],
+              "properties": {
+                "enabled": { "type": "boolean", "default": true },
+                "port": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 65535,
+                  "description": "Port the surface binds; nginx upstream is retargeted to it."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

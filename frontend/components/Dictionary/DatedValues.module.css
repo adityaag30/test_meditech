@@ -1,0 +1,118 @@
+/* Dated values. Sizes: 001-heart-transplant… s4 00:02:02 (DRG Cost Weight and LOS record) and
+   drg-reimbursement-rate s4 00:04:36 frames × 1.087, relative to the form. */
+
+.dateBox {
+  max-width: none;
+}
+
+/* --- Values for DRG Data / View Latest Data --- */
+.compare {
+  display: grid;
+  grid-template-columns: minmax(0, 808fr) minmax(0, 735fr);
+  column-gap: 10px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.valueTable {
+  min-width: 0;
+}
+
+.heading {
+  margin: 0 0 1px;
+  font-size: inherit;
+  font-weight: 700;
+  color: var(--color-page-text);
+  text-align: center;
+}
+
+.grid {
+  border: 1px solid var(--color-field-border);
+}
+
+/* --- Standard Rate / Facility / Facility Rate --- */
+.rate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+}
+
+.rateBar {
+  width: 100%;
+  max-width: 689px;
+  margin-top: 2px;
+}
+
+.facilityGrid {
+  width: calc(100% - 25px);
+  max-width: 589px;
+  margin-left: min(25px, 2vw);
+  overflow: auto;
+  max-height: 84px;
+  border: 1px solid var(--color-field-border);
+  background: var(--color-grid-row-bg);
+}
+
+.facilityGrid table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.facilityGrid th {
+  height: 20px;
+  padding: 0 3px;
+  background: var(--color-grid-header-bg);
+  color: var(--color-grid-header-text);
+  font-weight: 400;
+}
+
+.facilityGrid th:last-child,
+.facilityGrid td:last-child {
+  width: 54px;
+  border-left: 1px solid var(--color-field-border);
+}
+
+.facilityGrid td {
+  height: 20px;
+  padding: 0 3px;
+  border-top: 1px solid var(--color-field-border);
+}
+
+.rowOn td {
+  background: var(--color-row-highlight-bg);
+  color: var(--color-row-highlight-text);
+}
+
+.cellButton {
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.cellButton:focus-visible {
+  outline: 2px solid var(--color-field-label-text);
+  outline-offset: -2px;
+}
+
+.facilityRate {
+  margin-left: min(49px, 3vw);
+  width: calc(100% - 49px);
+  max-width: 629px;
+}
+
+@media (max-width: 1023px) {
+  .compare {
+    width: 100%;
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
+  }
+}

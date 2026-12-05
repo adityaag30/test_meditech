@@ -1,0 +1,114 @@
+.promptCanvas {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: var(--space-4);
+}
+
+/* s9 session prompt: 595×86 video px box (×1.05), labels left of 445 px value cells. */
+.prompt {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 445px);
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 1px;
+  width: min(625px, 100%);
+  padding: 18px 14px 12px 14px;
+  border: 1px solid #d7dde2;
+  background: #b9c3cb;
+}
+
+.promptLabel {
+  position: relative;
+  padding-left: 14px;
+  color: var(--color-menu-text);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  white-space: nowrap;
+}
+
+.required {
+  position: absolute;
+  left: 0;
+}
+
+.promptField {
+  width: 100%;
+}
+
+.promptSelect {
+  width: 100%;
+  height: var(--size-field-h);
+  margin: 0;
+  padding: 0 4px;
+  border: 1px solid var(--color-menu-border);
+  border-radius: 0;
+  background: var(--color-menu-row-bg);
+  color: var(--color-menu-text);
+  font: inherit;
+  font-size: var(--font-size-body);
+}
+
+.promptSelect:focus-visible {
+  outline: 2px solid var(--color-row-highlight-text);
+  outline-offset: -2px;
+  background: var(--color-row-highlight-bg);
+}
+
+.promptError {
+  grid-column: 1 / -1;
+  min-height: 0;
+  margin: 0;
+  color: #7a1010;
+  font-size: var(--font-size-body);
+}
+
+.promptError:empty {
+  display: none;
+}
+
+.empty {
+  margin: 0;
+  padding: var(--space-6);
+  color: var(--color-menu-text);
+  font-size: var(--font-size-body);
+}
+
+/* Loading: the screen below the title bar dims (drawer-1 backdrop #939aac–#99a0b3). */
+.dim {
+  position: fixed;
+  inset: var(--size-titlebar-h) 0 0 0;
+  z-index: 50;
+  background: rgba(150, 157, 176, 0.55);
+  cursor: progress;
+}
+
+/* Empty workspace between routines (meditech-health-care-information-system #37455f). */
+.shell {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: #37455f;
+  cursor: progress;
+}
+
+.shellWorkspace {
+  flex: 1 1 auto;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .prompt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

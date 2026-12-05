@@ -1,0 +1,126 @@
+/* Worklist tree, saturday-aug-1-2026: table x 222→1635 of the app's 128→1895 (×1.087), rows 18 video px. */
+.wrap {
+  margin: 12px 6.3% 0 5.8%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border: 1px solid var(--color-field-border);
+  color: var(--color-page-text);
+}
+
+.toggleCol {
+  width: 40px;
+}
+
+.listCol {
+  width: 35%;
+}
+
+.accessCol {
+  width: 17%;
+}
+
+.statusCol {
+  width: auto;
+}
+
+.table th,
+.table td {
+  height: 20px;
+  padding: 0 4px;
+  border-left: 1px solid var(--color-field-border);
+  border-bottom: 1px solid #a9b0b8;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table thead th {
+  height: 22px;
+  background: #97acc9; /* t-list / t-last-accessed-saved header cells */
+  color: #212f47;
+  text-align: center;
+}
+
+.table thead .toolsCell {
+  padding: 0 2px;
+}
+
+.allButton,
+.toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 12px;
+  margin: 0 1px;
+  padding: 0;
+  border: 1px solid #5d7398;
+  background: #dfe5ee;
+  color: #1d3157;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.table .toggleCell {
+  text-align: center;
+}
+
+.groupRow th,
+.groupRow td {
+  background: #8fa7c8; /* t-general-worklists row #829abe / #7a98b8 */
+}
+
+.groupRow th {
+  font-weight: 700;
+  color: #1a2433;
+}
+
+.listRow th,
+.listRow td {
+  background: #c3c6cb; /* child rows #b2b5ba – #c3c6cb */
+  color: #44444a;
+}
+
+.selected td:not(:first-child) {
+  background: var(--color-row-highlight-bg);
+}
+
+.rowButton {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.listRow .rowButton {
+  padding-left: 2px;
+}
+
+.status {
+  min-height: 20px;
+  margin: 8px 0 0;
+}
+
+@media (max-width: 767px) {
+  .wrap {
+    margin: 8px 8px 0;
+  }
+}

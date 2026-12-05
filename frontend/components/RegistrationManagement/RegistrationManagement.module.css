@@ -1,0 +1,362 @@
+/* Registration Management (s10/s11, app 20→1880 video px of 1920: CSS ≈ video × 1.03). */
+
+.dateBanner {
+  margin: 0;
+  padding: 14px 0 18px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: #001400; /* t-saturday-aug-1-2026 */
+}
+
+.emptyBand {
+  display: block;
+  min-height: 44px;
+}
+
+.status {
+  margin: var(--space-3) 0 0;
+  text-align: center;
+  color: var(--color-page-text);
+}
+
+/* Single Mode / Register prompt box: x 455→1322 of the work area 20→1700 (centred). */
+.promptBox {
+  display: grid;
+  gap: 8px;
+  width: min(893px, calc(100% - 24px));
+  margin: 12px auto 0;
+}
+
+.promptBox > .promptRow,
+.promptGroup {
+  padding: 5px 8px;
+  border: 1px solid #e3e6ea;
+  background: #c3cbd2;
+}
+
+.promptGroup {
+  display: grid;
+  gap: 4px;
+}
+
+.promptRow {
+  display: grid;
+  grid-template-columns: 165px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 6px;
+}
+
+.promptLabel {
+  padding-left: 14px;
+  color: #3d4550; /* t-account-identifier, t-patient-identifier */
+  white-space: nowrap;
+}
+
+.promptField {
+  background: var(--color-field-focus-bg);
+}
+
+.greyInput {
+  width: 100%;
+  height: var(--size-field-h);
+  margin: 0;
+  padding: 0 3px;
+  border: 1px solid var(--color-field-border);
+  border-radius: 0;
+  background: var(--color-field-value-readonly-bg);
+  color: var(--color-page-text);
+}
+
+.greyInput:not(:disabled):focus {
+  background: var(--color-field-focus-bg);
+}
+
+/* Patient banner (00:00:20.265). */
+.banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.25fr) minmax(0, 0.8fr) max-content;
+  column-gap: var(--space-5);
+  padding: 0 4px 2px 0;
+  color: #002900;
+}
+
+.banner p,
+.bannerName {
+  margin: 0;
+  font-size: var(--font-size-context);
+  font-weight: 400;
+  line-height: var(--line-height-context);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bannerName {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.bannerCol {
+  min-width: 0;
+}
+
+.bannerAccount {
+  padding-top: var(--line-height-context);
+}
+
+.bannerIds {
+  text-align: right;
+}
+
+.bannerInfo {
+  display: inline-grid;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #2b4fa0;
+  color: #e8eefb;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Account sections: tabs x 575→1212, questionnaire x 450→1320 (video). */
+.account {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 12px 12px 24px;
+}
+
+.sections {
+  display: grid;
+  gap: 2px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.sectionRow {
+  display: grid;
+  grid-template-columns: 92px 112px 84px 118px 98px 102px 112px;
+  gap: 2px;
+}
+
+.sectionTab {
+  margin: 0;
+  padding: 0 4px;
+  border: 1px solid #8f9aa6;
+  border-radius: 0;
+  background: #c8d2dc;
+  color: #22315a;
+  font: inherit;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sectionTab:disabled {
+  cursor: default;
+}
+
+.sectionTab[aria-current="page"] {
+  background: #dfe6ed;
+}
+
+.sectionTab:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+.fpoc {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(893px, 100%);
+}
+
+.subTabs {
+  display: flex;
+  gap: 2px;
+}
+
+.questions {
+  display: grid;
+  gap: 14px;
+  justify-self: stretch;
+}
+
+.questionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0;
+}
+
+.question,
+.questionStacked {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #8f9aa6;
+}
+
+.questionStacked {
+  flex-direction: column;
+  width: min(505px, 100%);
+}
+
+.questionLabel {
+  flex: none;
+  padding: 0 4px;
+  background: #a9bfd8;
+  color: var(--color-field-label-text);
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.answer {
+  flex: 0 1 auto;
+  white-space: nowrap;
+  overflow: hidden;
+  min-width: 30px;
+  min-height: 20px;
+  margin: 0;
+  padding: 0 4px;
+  background: #d3d8dd;
+  color: var(--color-page-text);
+  line-height: 20px;
+}
+
+.questionStacked .answer {
+  width: 100%;
+}
+
+/* Account Lookup visit data view (state drawer-hca). */
+.visit {
+  display: grid;
+  gap: 8px;
+  width: min(860px, 100%);
+  margin: 4px auto 0;
+  color: var(--color-page-text);
+}
+
+.visitTop {
+  display: grid;
+  grid-template-columns: minmax(0, 385fr) minmax(0, 395fr);
+  align-items: start;
+  gap: 10px;
+}
+
+.pairs,
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border: 1px solid var(--color-field-border);
+}
+
+.caption {
+  caption-side: top;
+  border: 1px solid var(--color-field-border);
+  border-bottom: 0;
+  background: #a8c3dc;
+  color: #283b61; /* drawer-hca t-visit-data */
+  text-align: center;
+  line-height: 20px;
+}
+
+.pairs th,
+.grid thead th {
+  padding: 0 4px;
+  background: #98b5d5;
+  color: var(--color-field-label-text);
+  font-weight: 400;
+  text-align: left;
+  line-height: 19px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-bottom: 1px solid #5d7fae;
+}
+
+.pairs th {
+  width: 51%;
+}
+
+.grid thead th {
+  text-align: center;
+}
+
+.pairs td,
+.grid td {
+  padding: 0 4px;
+  background: var(--color-field-value-bg);
+  line-height: 19px;
+  border-bottom: 1px solid var(--color-field-border);
+  border-left: 1px solid var(--color-field-border);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reason {
+  width: 91%;
+}
+
+.reason th {
+  width: 21%;
+}
+
+.insurance th:first-child {
+  width: 40%;
+}
+
+.grid td.indent {
+  padding-left: 20px;
+}
+
+.history {
+  width: 96%;
+}
+
+@media (max-width: 1023px) {
+  .banner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .bannerIds {
+    text-align: left;
+  }
+
+  .visitTop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .banner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .promptRow {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2px;
+  }
+
+  .promptLabel {
+    padding-left: 0;
+  }
+
+  .reason,
+  .history {
+    width: 100%;
+  }
+
+  .history {
+    display: block;
+    overflow-x: auto;
+  }
+}

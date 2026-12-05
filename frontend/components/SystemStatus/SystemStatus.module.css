@@ -1,0 +1,156 @@
+.workspace {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 8px clamp(8px, 4vw, 80px) 24px;
+  background: #94a4b1;
+  color: var(--color-page-text);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 31%) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+
+.facilities {
+  border: 1px solid #6f8fb8;
+  background: var(--color-grid-row-bg);
+}
+
+.facilityHead {
+  margin: 0;
+  padding: 0 4px;
+  background: #90a3aa;
+  color: #365474;
+  line-height: 19px;
+}
+
+.facilityList {
+  max-height: calc(19px * 5);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.facility {
+  display: block;
+  width: 100%;
+  padding: 0 4px;
+  background: #cbcfd4;
+  border: 0;
+  color: #333a3e;
+  font: inherit;
+  line-height: 19px;
+  text-align: start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.facility[aria-current="true"] {
+  background: #6cab62;
+}
+
+.facility:focus-visible,
+.expander:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  padding-right: 31%;
+}
+
+.panels {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nested {
+  margin: 0 8% 0 8%;
+}
+
+.expander {
+  display: inline-flex;
+  gap: 4px;
+  max-width: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.stepText {
+  padding-left: 22px;
+}
+
+.stepRow {
+  font-size: 0.95em;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: max-content minmax(120px, max-content);
+  align-self: center;
+  margin: 0;
+  border: 1px solid #8f9aa6;
+}
+
+.summaryRow {
+  display: contents;
+}
+
+.summaryLabel {
+  padding: 0 6px;
+  background: #829abc;
+  color: #1d3157;
+  line-height: 19px;
+}
+
+.summaryValue {
+  margin: 0;
+  padding: 0 6px;
+  background: #b5b8bd;
+  color: #333a3e;
+  line-height: 19px;
+}
+
+.status {
+  margin: 0 0 0 24px;
+  color: #2b3d25;
+}
+
+.error {
+  margin: 0 0 8px;
+  color: #7a1018;
+}
+
+@media (max-width: 767px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tabs {
+    padding-right: 0;
+  }
+
+  .nested {
+    margin: 0;
+  }
+}

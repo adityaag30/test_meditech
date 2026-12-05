@@ -1,0 +1,143 @@
+/* Report document preview. Sheets: view s3 00:26:27 frame, sheet x 405–1340 video ≈ 890 px. */
+
+.viewer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #79818c;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 16px;
+  background: #3b3f46;
+  color: #e4e7ea;
+  font-size: 13px;
+}
+
+.docTitle {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pages {
+  font-variant-numeric: tabular-nums;
+}
+
+.close {
+  justify-self: end;
+  padding: 3px 10px;
+  color: inherit;
+  border: 1px solid #8a9099;
+  text-decoration: none;
+}
+
+.close:hover {
+  background: #555a63;
+}
+
+.close:focus-visible {
+  outline: 2px solid #9cc0ff;
+  outline-offset: 1px;
+}
+
+.document {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 8px 32px;
+}
+
+.sheet {
+  width: min(100%, 890px);
+  min-height: min(1150px, 129vw);
+  padding: 4px 4px 24px;
+  background: #fff;
+  color: #111;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  line-height: 15px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.sheetHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 8px;
+  padding: 4px 4px 14px;
+  border: 1px solid #555;
+  border-bottom: 0;
+}
+
+.sheetTitle {
+  margin: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sheetMeta {
+  justify-self: end;
+  min-width: 180px;
+}
+
+.table {
+  border: 1px solid #555;
+}
+
+.band,
+.row {
+  display: grid;
+  column-gap: 8px;
+  padding: 2px 4px;
+}
+
+.band {
+  background: #646a78;
+  color: #fff;
+}
+
+.row {
+  border-top: 1px solid #b5b9c0;
+}
+
+.row:first-of-type {
+  border-top: 0;
+}
+
+.line {
+  display: block;
+  min-height: 15px;
+  overflow-wrap: anywhere;
+}
+
+.none {
+  margin: 0;
+  padding: 8px 4px;
+}
+
+.message {
+  margin: 40px 0;
+  color: #fff;
+}
+
+.sentinel {
+  height: 1px;
+}
+
+@media (max-width: 767px) {
+  .sheet {
+    font-size: 10px;
+    line-height: 13px;
+  }
+}

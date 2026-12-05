@@ -1,0 +1,382 @@
+/*
+ * ABS Conversion Desktop / Initialize. Sizes from the s4 frames (1920 px video, DPR 1):
+ * Home grid x 428 → 1412 (Description 55 %), Summary Volume field 459 → 1470, Load File panels
+ * 216 → 1595 / 216 → 927, Errors criteria centred around x 930, Initialize form x 318 → 1505.
+ */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.panel {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 4px 6px;
+  background: var(--color-section-bg);
+  border: 1px solid var(--color-section-border);
+  border-radius: 3px;
+}
+
+.formLabel {
+  padding: 0 6px 0 4px;
+  line-height: var(--size-field-h);
+  color: var(--color-page-text);
+  white-space: nowrap;
+}
+
+.select {
+  width: 100%;
+  height: var(--size-field-h);
+  margin: 0;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px solid var(--color-field-border);
+  border-radius: 0;
+  background: var(--color-field-value-bg);
+  color: inherit;
+  font: inherit;
+}
+
+.select:focus {
+  background: var(--color-field-focus-bg);
+}
+
+.select:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+/* --- Tables (Home grid, compiled lists, Initialize read grid) --- */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table th {
+  height: 21px;
+  padding: 0 4px;
+  font-weight: 400;
+  color: var(--color-grid-header-text);
+  background: var(--color-grid-header-bg);
+  border: 1px solid var(--color-field-border);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table td {
+  height: 19px;
+  padding: 0 4px;
+  background: var(--color-grid-row-bg);
+  border: 1px solid var(--color-field-border);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table tbody tr:nth-child(even) td {
+  background: var(--color-grid-row-alt-bg);
+}
+
+.table tr.rowActive td {
+  background: var(--color-field-focus-bg);
+}
+
+.num {
+  text-align: right;
+}
+
+.homeGrid {
+  box-sizing: border-box;
+  width: min(100% - 16px, 985px);
+  margin: 18px auto 0;
+  border: 1px solid var(--color-section-border);
+}
+
+.gridScroll {
+  max-height: 392px;
+  overflow: auto;
+}
+
+.gridScroll thead th {
+  position: sticky;
+  top: 0;
+}
+
+.colDescription {
+  width: 53%;
+}
+
+.colVolume {
+  width: 6.5%;
+}
+
+.colTime {
+  width: 8.8%;
+}
+
+.colCount {
+  width: 11.5%;
+}
+
+.rowSelect {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.rowSelect:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+/* --- Summary --- */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(100% - 16px, 1011px);
+  margin: 26px auto 0;
+}
+
+.volumePanel,
+.restrict,
+.initField,
+.dateFields {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  row-gap: 1px;
+}
+
+.summaryPanel {
+  max-width: 760px;
+}
+
+/* --- Load File --- */
+.loadFile {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(100% - 16px, 1379px);
+  margin: 22px auto 0;
+}
+
+.formPanel {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  row-gap: 1px;
+}
+
+.formRow {
+  display: contents;
+}
+
+.formValue {
+  min-width: 0;
+}
+
+.readonlyValue {
+  display: block;
+  height: var(--size-field-h);
+  padding: 0 4px;
+  line-height: var(--size-field-h);
+  background: var(--color-field-value-readonly-bg);
+  border-bottom: 1px solid var(--color-field-border);
+}
+
+.loadMain .formLabel,
+.loadOptions .formLabel {
+  min-width: 166px;
+}
+
+.loadOptions {
+  max-width: 711px;
+}
+
+/* --- Errors / Validation criteria --- */
+.errors,
+.validation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(100% - 16px, 1280px);
+  margin: 22px auto 0;
+}
+
+.selectFrom {
+  width: max-content;
+}
+
+.restrict {
+  width: min(100%, 520px);
+}
+
+.typeRecord {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.limit {
+  display: grid;
+  grid-template-columns: max-content minmax(150px, 1fr);
+  align-items: center;
+  row-gap: 1px;
+}
+
+.inlineRadios {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.listPanel {
+  width: min(100% - 16px, 985px);
+  margin: 22px auto 0;
+  border: 1px solid var(--color-section-border);
+}
+
+.validationGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.listBox {
+  padding: 2px 6px 6px;
+}
+
+.listTitle {
+  margin: 0;
+  line-height: 22px;
+  text-align: center;
+  color: var(--color-page-text);
+}
+
+.emptyList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--color-field-border);
+}
+
+.emptyList li {
+  height: 19px;
+  border-top: 1px solid var(--color-field-border);
+  background: var(--color-grid-row-bg);
+}
+
+/* --- Initialize --- */
+.initialize {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  box-sizing: border-box;
+  width: min(100%, 1203px);
+  margin: 18px 0 0 max(8px, 16%);
+  padding-right: 8px;
+}
+
+.initRow {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  align-items: center;
+}
+
+.initField {
+  grid-template-columns: 196px minmax(0, 268px);
+  width: min(100%, 482px);
+}
+
+.warning {
+  box-sizing: border-box;
+  width: min(100%, 618px);
+  padding: 2px 6px 4px;
+  background: var(--color-field-value-bg);
+  border: 1px solid var(--color-section-border);
+  color: var(--color-page-text);
+}
+
+.warning p {
+  margin: 0;
+}
+
+.warning .warningTitle {
+  text-align: center;
+  color: #7a2a2a;
+}
+
+.readGrid {
+  width: min(100%, 906px);
+}
+
+.volumeGrid {
+  width: min(100%, 1189px);
+}
+
+.volumeGrid th {
+  width: 360px;
+  text-align: left;
+}
+
+@media (max-width: 1023px) {
+  .validationGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .initialize {
+    margin-left: 8px;
+  }
+
+  .homeGrid .gridScroll,
+  .listPanel {
+    overflow-x: auto;
+  }
+
+  .homeGrid table,
+  .listPanel table {
+    min-width: 760px;
+  }
+}
+
+@media (max-width: 767px) {
+  .typeRecord {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .initRow,
+  .initField,
+  .formPanel,
+  .volumePanel,
+  .restrict,
+  .dateFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .readGrid,
+  .volumeGrid {
+    display: block;
+    overflow-x: auto;
+  }
+}

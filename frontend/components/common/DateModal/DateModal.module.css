@@ -1,0 +1,145 @@
+/* Date dialog (drg-cost-weight-and-los-dictionary state modal-date, s2 frames × 1.052). */
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 30px;
+}
+
+.calendar {
+  width: min(100%, 336px);
+  border-collapse: collapse;
+  background: var(--color-field-value-bg);
+  border: 1px solid #7c8ea3;
+  table-layout: fixed;
+}
+
+.caption {
+  padding: 1px 0;
+  background: var(--color-field-label-bg);
+  color: var(--color-field-label-text);
+  border: 1px solid #7c8ea3;
+  border-bottom: 0;
+  text-align: center;
+}
+
+.calendar th {
+  padding: 0;
+  background: var(--color-field-label-bg);
+  color: var(--color-field-label-text);
+  font-weight: 400;
+  border: 1px solid #7c8ea3;
+}
+
+.calendar td {
+  padding: 0;
+  border: 1px solid #a9b4bf;
+  text-align: center;
+}
+
+.day,
+.nav {
+  display: block;
+  width: 100%;
+  min-height: 18px;
+  padding: 0;
+  font: inherit;
+  line-height: 18px;
+  color: var(--color-menu-text);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.nav {
+  background: var(--color-button-bg);
+}
+
+.day:hover,
+.nav:hover {
+  background: #e1e7ec;
+}
+
+.dayOn {
+  background: var(--color-field-focus-bg);
+  color: var(--color-row-highlight-text);
+}
+
+.day:focus-visible,
+.nav:focus-visible,
+.input:focus-visible {
+  outline: 2px solid #1d3157;
+  outline-offset: -2px;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 6px 22px;
+  background: var(--color-section-bg);
+  border: 2px solid var(--color-section-border);
+  border-radius: 3px;
+}
+
+.label {
+  color: var(--color-menu-text);
+}
+
+.input {
+  width: 186px;
+  min-width: 0;
+  padding: 0 4px;
+  font: inherit;
+  color: var(--color-page-text);
+  background: var(--color-field-value-bg);
+  border: 1px solid #8294a8;
+}
+
+.input:focus {
+  background: var(--color-field-focus-bg);
+}
+
+/* Date / Time dialog (submission-schedule-dictionary state modal-date-time, s2 frames × 1.05). */
+.topDateOnly {
+  display: contents;
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+}
+
+.clock {
+  width: 34px;
+  border-collapse: collapse;
+  background: var(--color-field-value-bg);
+  border: 1px solid #7c8ea3;
+  table-layout: fixed;
+}
+
+.clock:has(tr td:nth-child(2)) {
+  width: 84px;
+}
+
+.clock td {
+  padding: 0;
+  border: 1px solid #a9b4bf;
+  text-align: center;
+}
+
+.fieldRows {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 186px);
+  row-gap: 2px;
+  margin-top: 8px;
+}
+
+.fieldRows .label {
+  text-align: right;
+}

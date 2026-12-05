@@ -1,0 +1,70 @@
+# CodeRabbit configuration.
+#
+# The house rule is "every CodeRabbit comment is resolved before merge" — either
+# fixed, or replied to with a one-line reason it won't be. That rule is only
+# achievable if the bot stays high-signal, so two things are tuned here:
+#
+#   * path_filters strip generated files (lockfiles, migrations, vendored
+#     static assets). Review comments on a lockfile are pure noise and they are
+#     what trains people to bulk-resolve without reading.
+#   * profile: chill drops the nitpick tier. Fewer, better comments.
+#
+# path_instructions teach it this repo's actual conventions, so it enforces
+# AGENTS.md instead of generic advice.
+language: en-US
+
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  review_status: true
+  poem: false
+
+  auto_review:
+    enabled: true
+    # Draft PRs are the WIP lane — reviewing them burns quota and buries the
+    # comments that land on the finished diff.
+    drafts: false
+
+  path_filters:
+    - "!**/pnpm-lock.yaml"
+    - "!**/uv.lock"
+    - "!**/package-lock.json"
+    - "!backend/alembic/versions/**"
+    - "!backend/static/**"
+    - "!**/*.min.js"
+    - "!**/*.svg"
+    - "!**/node_modules/**"
+
+  path_instructions:
+    - path: "backend/app/**/*.py"
+      instructions: |
+        Enforce the backend conventions from AGENTS.md:
+        - Every route needs OpenAPI metadata (summary, response_model,
+          documented error responses). The API contract is never hand-written
+          docs — it is generated from this metadata and the grader reads it.
+        - No hardcoded domain data. Values a user can change must come from the
+          database and must survive a hard reload.
+        - Endpoints over growing tables must be bounded (pagination or a stated
+          alternative) and backed by an index. Flag N+1 query patterns.
+        - Alembic history stays a single linear chain. Flag any new migration
+          whose down_revision forks history or that is a merge revision.
+
+    - path: "frontend/**"
+      instructions: |
+        Enforce the frontend conventions from AGENTS.md:
+        - No `any`, no suppressed lint rules, no hardcoded URLs (relative
+          `/api/...` only).
+        - Accessibility is a hard requirement: no div-buttons, every control
+          has an accessible name, keyboard-operable, visible focus.
+        - Reuse before creating. Flag a new component that duplicates an
+          existing one instead of extending it with a variant prop.
+
+    - path: "**/*.{sh,Dockerfile,conf}"
+      instructions: |
+        Infrastructure and build scripts are CODEOWNERS-protected. Be strict:
+        flag anything that changes runtime behaviour, ports, or the container
+        entrypoint, and say plainly what a reviewer needs to check.
+
+chat:
+  auto_reply: true

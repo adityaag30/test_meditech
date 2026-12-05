@@ -1,0 +1,142 @@
+/* Framed Main-tab panels (Check, Claim Data Set). Sizes: s3 frames × 1.05. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px 10px;
+  background: var(--color-section-bg);
+  border: 2px solid var(--color-section-border);
+  border-radius: 3px;
+}
+
+.panel > * {
+  max-width: 100%;
+}
+
+/* Key field inside a panel ("Check", "Claim Data Set"). */
+.keyRow {
+  display: grid;
+  grid-template-columns: minmax(max-content, 150px) minmax(0, 546px);
+  align-items: center;
+  column-gap: 10px;
+  width: 100%;
+  padding-left: 22px;
+}
+
+/* Plain-label rows: left-aligned labels on the panel, grey value bars. */
+.plainGrid {
+  width: 100%;
+  padding-left: 14px;
+}
+
+/* (the row's first child is its label: dt in View, label / span in Edit) */
+.plainGrid > div > :first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.plainGrid > div > :last-child {
+  background: var(--color-field-value-readonly-bg);
+}
+
+/* Captioned checkbox list ("Check Level"). */
+.checkList {
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 1px;
+  border: 1px solid var(--color-field-border);
+  background: var(--color-field-value-readonly-bg);
+}
+
+.checkListLegend {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  float: left;
+  width: 100%;
+  height: var(--size-field-h);
+  margin: 0;
+  padding: 0;
+  line-height: var(--size-field-h);
+  text-align: center;
+  background: var(--color-section-bg);
+  color: var(--color-page-text);
+}
+
+.checkListItem {
+  clear: both;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 4px;
+  line-height: 19px;
+  white-space: nowrap;
+  cursor: default;
+}
+
+@media (max-width: 767px) {
+  .keyRow {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 0;
+  }
+
+  .plainGrid {
+    padding-left: 0;
+  }
+}
+
+/* Checklist caption that is itself a checkbox ("Include Collection Notes for Additional Applications"). */
+.checkListTitleItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 4px;
+  cursor: default;
+}
+
+/* Unframed panels: items in product order (`items`), or side by side (`itemRow`). */
+.items {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.items > * {
+  max-width: 100%;
+}
+
+.itemRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.itemRow > * {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+/* Checklist boxes in columns ("Exclude Dx Source From Display and OV"). */
+.checkColumns {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(var(--check-columns), minmax(max-content, 1fr));
+}
+
+@media (max-width: 767px) {
+  .checkColumns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

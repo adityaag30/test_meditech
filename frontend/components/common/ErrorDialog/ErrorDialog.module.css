@@ -1,0 +1,35 @@
+.body {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 132px;
+  padding: 0 2px;
+}
+
+.icon {
+  flex: none;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: 14px;
+  line-height: 18px;
+  color: #1f2a38;
+}
+
+.headline {
+  color: #a3141c;
+}
+
+.line {
+  white-space: nowrap;
+}
+
+.ok {
+  min-width: 54px;
+  background: #62ab66;
+  border-color: #3e7c42;
+  color: #0d2a10;
+}

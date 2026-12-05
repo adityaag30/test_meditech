@@ -1,0 +1,130 @@
+.root {
+  position: relative;
+  display: inline-flex;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 6px;
+  border: 1px solid var(--color-button-border);
+  background: var(--color-button-bg);
+  color: var(--color-button-text);
+  cursor: pointer;
+}
+
+.popup {
+  position: absolute;
+  top: 100%;
+  z-index: 40;
+  margin-top: 2px;
+}
+
+.start {
+  left: 0;
+}
+
+.end {
+  right: 0;
+}
+
+.list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: max-content;
+  min-width: 140px;
+  max-width: min(320px, 90vw);
+  margin: 0;
+  padding: 1px;
+  list-style: none;
+  background: var(--color-menu-border);
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.cascade {
+  box-shadow: none;
+}
+
+.row {
+  position: relative;
+}
+
+.divider {
+  border-top: 2px solid var(--color-menu-border);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--size-row-h);
+  margin: 0;
+  padding: 0 4px 0 6px;
+  border: 0;
+  background: var(--color-menu-row-bg);
+  color: var(--color-menu-text);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.item:hover:not(:disabled),
+.item:focus-visible {
+  background: var(--color-row-highlight-bg);
+  color: var(--color-row-highlight-text);
+}
+
+.item:disabled {
+  color: var(--color-button-disabled-text);
+  cursor: default;
+}
+
+.open {
+  background: var(--color-row-open-bg);
+  color: var(--color-row-highlight-text);
+  font-weight: 700;
+}
+
+.itemLabel {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.arrow {
+  flex: none;
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 4px solid currentColor;
+}
+
+.submenu {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 8px);
+  z-index: 1;
+}
+
+@media (max-width: 767px) {
+  /* No room to cascade sideways: submenus open below their row, indented. */
+  .submenu {
+    position: static;
+    margin-left: 12px;
+    max-width: calc(100% - 12px);
+  }
+
+  .list {
+    max-width: calc(100vw - 16px);
+  }
+}

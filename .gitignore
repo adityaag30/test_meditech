@@ -1,0 +1,45 @@
+# Node
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/.nuxt/
+frontend/.output/
+frontend/.data/
+frontend/tsconfig.tsbuildinfo
+
+# Python
+__pycache__/
+.venv/
+backend/.venv/
+.env
+*.pyc
+
+# Builds
+build/
+dist/
+coverage/
+
+# SQLite
+backend/data/*.db
+backend/data/*.sql
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Reusable components reference clone (do not commit)
+rl_components/
+
+# Claude Code personal settings (team settings live in .claude/settings.json)
+.claude/settings.local.json
+
+# Derived audit scratch: census, logs, liveness markers. Rebuilt on demand.
+.audit-cache/
+
+# Audit staging files. The audit plugin writes here — it is shared across every
+# RL repo and knows nothing about this one's version scheme — and the report is
+# then filed into audit/<kind>/ as the next version. Tracking these means every
+# checkout restores a finished report at the root, where the Stop hook files and
+# announces it again: one phantom version and one Slack post per session.
+/audit.md
+/perf-audit.md

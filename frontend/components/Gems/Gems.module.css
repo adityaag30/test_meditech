@@ -1,0 +1,126 @@
+.workspace {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  background: #8a9fb2;
+}
+
+.fileType {
+  width: min(100%, 240px);
+}
+
+.heading {
+  display: block;
+  color: #0c1b30;
+  font-weight: 700;
+  text-align: center;
+}
+
+.subHeading {
+  display: block;
+  font-weight: 400;
+  text-align: center;
+}
+
+.view {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: min(100%, 1150px);
+}
+
+.versionField {
+  width: min(100%, 180px);
+}
+
+.codeField {
+  width: 130px;
+}
+
+.report {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(100%, 700px);
+}
+
+.radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.codeList {
+  width: min(100%, 340px);
+  background: #b1bbc5;
+  border: 1px solid #8f9aa6;
+}
+
+.codeListHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+  background: #7192b9;
+  color: #1e3457;
+  line-height: 20px;
+}
+
+.addCodes,
+.codeRow button {
+  padding: 0 6px;
+  background: #b6c3d3;
+  border: 1px solid #5f7898;
+  color: #152a54;
+  font: inherit;
+  font-size: 0.85em;
+  cursor: pointer;
+}
+
+.addCodes:disabled,
+.codeRow button:disabled {
+  color: #7d8796;
+  cursor: default;
+}
+
+.addCodes:focus-visible,
+.codeRow button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+.codeRows {
+  max-height: calc(21px * 5);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.codeRow {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+  min-height: 20px;
+  padding: 0 4px;
+  border-bottom: 1px solid #b1bbc5;
+  background: #9ba5af;
+  color: #1f2a38;
+}
+
+.codeName {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.range {
+  width: min(100%, 340px);
+}
+
+.error {
+  margin: 0;
+  color: #7a1018;
+}

@@ -1,0 +1,124 @@
+/*
+ * Design tokens measured from the recordings (docs/video-scope/BUILD_PLAN.md §1, §1a).
+ * Source is camera footage of a 1920 px monitor: the app spans ~1770–1830 video px,
+ * so sizes are video px × ~1.05–1.09. Colours are the cleanest representative value
+ * per role (camera-blended values vary by exposure).
+ */
+:root {
+  /* --- Chrome --- */
+  --color-titlebar-bg: #231f20; /* main-menu-efs-test t-main-menu-efs-test-ef2-test on #211d1e; icd b-1653-59 #212429 */
+  --color-titlebar-text: #d4d2d3; /* main-menu-efs-test t-main-menu-efs-test-ef2-test */
+  --color-titlebar-label: #a7a5a6; /* main-menu-efs-test t-help, t-more #9f9a9e */
+  --color-titlebar-tile: #2a2625; /* main-menu-efs-test b-1748-81-2 */
+  --color-titlebar-tile-hover: #3a3536;
+  --color-avatar-bg: #8c949e; /* icd-diagnosis-dictionary b-1763-68 */
+  --color-avatar-text: #1c1c22; /* icd-diagnosis-dictionary b-1799-61 */
+  --color-logo-tile: #3f8956; /* icd-diagnosis-dictionary b-37-118 (E tile green) */
+  --color-logo-text: #e8f0e6;
+
+  --color-context-bg: #3c8048; /* main-menu-efs-test b-127-110 #387643, icd b-37-118 #3f8956 */
+  --color-context-text: #143818; /* main-menu-efs-test t-him-dept-sefhim */
+  --color-context-muted: #2d5a33; /* main-menu-efs-test dropdown-more "Facility:" label, dimmer */
+
+  --color-panel-bg: #6b8660; /* main-menu-efs-test t-back on #667b5a; icd b-1750-109 #566d58 */
+  --color-panel-text: #22331d; /* main-menu-efs-test t-back #2c3820, t-frequent #2f3622 */
+  --color-panel-text-disabled: #9bb48e; /* hcpcs-cpt panel greyed items (screenshot) */
+  --color-panel-selected-bg: #d6dce2; /* icd-diagnosis-dictionary "View" band (screenshot) */
+  --color-panel-selected-text: #3a4f73; /* icd-diagnosis-dictionary t-view band text */
+
+  --color-bottombar-bg: #6b8660; /* main-menu-efs-test bottom bar = panel green */
+
+  /* --- Workspace --- */
+  --color-page-bg: #a5b3c0; /* main-menu-efs-test page background #98a2ab, icd #6d7f93 (dim) — screenshot mid value */
+  --color-page-text: #1f2a38; /* field text on light cells (screenshot) */
+  --color-section-bg: #b9c5d0; /* bordered group boxes (icd Version/Code Set box, screenshot) */
+  --color-section-border: #8693a2;
+
+  --color-field-label-bg: #7096c8; /* icd-diagnosis-dictionary Mnemonic/Active label cells; mis lookup header #698ab3 */
+  --color-field-label-text: #1d3157; /* icd-diagnosis-dictionary t-mnemonic #2a3d5d, t-descriptor-only #293f62 */
+  --color-field-value-bg: #c9ced4; /* icd-diagnosis-dictionary value cells (screenshot) */
+  --color-field-value-readonly-bg: #aab2bb; /* icd Version 41.1 / hcpcs Name (greyed, screenshot) */
+  --color-field-border: #8f9aa6;
+  --color-field-focus-bg: #5cc45a; /* icd ICD Diagnosis active field, hcpcs Subcategory (bright green) */
+
+  --color-row-highlight-bg: #70c165; /* main-menu-efs-test t-abstracting-coder-desktop on #70c165 */
+  --color-row-highlight-text: #003300; /* main-menu-efs-test t-abstracting-coder-desktop */
+  --color-row-open-bg: #70b26e; /* main-menu-efs-test s4 hovered/open row */
+  --color-menu-row-bg: #c4cbcf; /* main-menu-efs-test column 3 rows */
+  --color-menu-root-bg: #a7a8ac; /* main-menu-efs-test t-clinical on #a7a8ac */
+  --color-menu-text: #2e3540; /* main-menu-efs-test t-clinical #444549, column 4 #344152 */
+  --color-menu-border: #8a949e;
+
+  --color-button-bg: #b4c0ce; /* main-menu-efs-test t-subdivisions on #a2afbf; icd t-change-version */
+  --color-button-text: #1f3c42; /* main-menu-efs-test t-subdivisions */
+  --color-button-border: #8796a8;
+  --color-button-disabled-text: #8e9aa8; /* icd History (greyed, screenshot) */
+
+  --color-tab-bg: #c3ccd6; /* icd Main / Code Edits tabs (screenshot) */
+  --color-tab-text: #2c3e5a; /* icd t-main #465268, t-code-edits #3e4f61 */
+  --color-tab-selected-bg: #e3e8ed;
+
+  /* --- Dialogs --- */
+  --color-backdrop: rgba(20, 20, 26, 0.55); /* main-menu-efs-test modal backdrop #24242a */
+  --color-modal-title-bg: #31343b; /* main-menu-efs-test MIS Facility Lookup title */
+  --color-modal-title-text: #dfe3e6; /* main-menu-efs-test #c3c8cc */
+  --color-modal-body-bg: #b3c0cb; /* icd modal-abstracting-code-edit-lookup body (screenshot) */
+  --color-modal-close-bg: #d0342c; /* icd lookup red close X (screenshot) */
+  --color-modal-header-strip: #3c8048;
+  --color-grid-header-bg: #7096c8; /* main-menu-efs-test lookup header cells #698ab3 */
+  --color-grid-header-text: #1d3157;
+  --color-grid-row-bg: #c9ced4;
+  --color-grid-row-alt-bg: #c2c8cf;
+
+  --color-toast-bg: #31343b;
+  --color-toast-text: #eef1f3;
+  --color-focus-ring: #1d4fb8;
+
+  /* --- Sizes (CSS px at 1920) --- */
+  --size-titlebar-h: 54px; /* icd b-1653-59 48×51 video tiles ×1.05 */
+  --size-titlebar-tile-w: 50px;
+  --size-logo-w: 76px; /* icd b-49-35 76×53 */
+  --size-context-min-h: 44px; /* icd strip 224→266 video ×1.05 */
+  --size-panel-w: 120px; /* main-menu right rail 1778→1895 video ×1.087 / icd 106×1.05 */
+  --size-bottombar-h: 48px; /* main-menu bottom bar ≈45 video ×1.087 */
+  --size-button-h: 32px; /* icd t-change-version box ≈30 video */
+  --size-row-h: 20px; /* menu row pitch 18 video ×1.087 */
+  --size-field-h: 20px; /* icd field rows pitch ≈18.5 video ×1.05 */
+
+  --radius-tile: 5px; /* main-menu-efs-test "More"/"Help" tiles */
+  --radius-none: 0;
+
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 24px;
+
+  /* --- Typography (BUILD_PLAN §1a) --- */
+  --font-family-base: Verdana, "DejaVu Sans", "Bitstream Vera Sans", Geneva, Tahoma, sans-serif;
+
+  --font-size-title: 17px; /* t-main-menu-efs-test-ef2-test: 493 video px ×1.087 = 536 = Verdana 17px */
+  --line-height-title: 22px;
+  --font-weight-title: 700;
+
+  --font-size-header-label: 13px; /* t-more, t-help, t-close, t-return-to (12.3–15.1 OCR) */
+  --line-height-header-label: 16px;
+  --font-weight-header-label: 700;
+
+  --font-size-body: 16px; /* t-abstracting-coder-desktop 197×1.087=214 = Verdana 16px (215); t-health-information-managemen 263 (262) */
+  --line-height-body: 20px; /* menu row pitch */
+  --font-weight-body: 400;
+
+  --font-size-context: 16px; /* t-him-dept-sefhim, t-08-01-26-08-13-edt */
+  --line-height-context: 18px; /* hcpcs-cpt patient banner line pitch ≈17 video */
+
+  --font-size-panel: 16px; /* t-back 38 video ×1.087 = 41 (Verdana 16 = 39), t-frequent 70 (71), icd t-view 42 (39), t-report 56 (54) */
+  --line-height-panel: 20px; /* t-back→t-home pitch 18 video ×1.087 */
+
+  --font-size-button: 16px; /* t-subdivisions 91 video ×1.087 = 99 (Verdana 16 = 100); t-change-version 128 (125) */
+  --line-height-button: 20px;
+
+  --font-size-modal-title: 17px; /* icd lookup "Abstracting Code Edit Lookup" title */
+  --font-weight-modal-title: 700;
+}

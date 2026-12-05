@@ -1,0 +1,37 @@
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--space-5);
+  background: var(--color-page-bg);
+}
+
+.box {
+  width: min(480px, 100%);
+  background: var(--color-modal-body-bg);
+  border: 1px solid #1d1f24;
+}
+
+.title {
+  margin: 0;
+  padding: 2px 6px;
+  background: var(--color-modal-title-bg);
+  color: var(--color-modal-title-text);
+  font-size: var(--font-size-modal-title);
+  line-height: 22px;
+}
+
+.text {
+  margin: var(--space-5) var(--space-4);
+}
+
+.link {
+  display: inline-block;
+  margin: 0 var(--space-4) var(--space-4);
+  padding: 4px 8px;
+  background: var(--color-button-bg);
+  color: var(--color-button-text);
+  border: 1px solid var(--color-button-border);
+  text-decoration: none;
+}

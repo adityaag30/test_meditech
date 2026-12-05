@@ -1,0 +1,18 @@
+# Generated scaffold files — exempt from the 800-line rule, and ONLY from that rule.
+#
+# One path per line, relative to the project root. Blank lines and `#` comments ignored.
+#
+# Why an explicit list rather than silence: the 800-line limit exists to keep code YOU
+# write maintainable. It cannot apply to files this generator emits, because
+# hand-refactoring them is lost the next time the scaffold is regenerated and diverges
+# your project from every other environment built from the same base. But an
+# unexplained exemption is indistinguishable from an ignored rule, so each entry states
+# its reason.
+#
+# This exempts a file from the LINE COUNT ONLY. Type checking, linting, and every other
+# gate still apply. If you hand-edit one of these it stops being generated code and the
+# exemption no longer holds — remove its line.
+
+# ~2350 lines. Generator output, identical across every environment built from this
+# scaffold. Provides the dbchangelog audit API used by the task-seeding harness.
+backend/app/api/dbchangelog.py

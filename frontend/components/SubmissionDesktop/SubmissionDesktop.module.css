@@ -1,0 +1,389 @@
+/*
+ * Submission Management Desktop (submission-management-desktop).
+ * 1920 px video, DPR 1: criteria panel x 280 → 1690, facility list 280 → 775,
+ * criteria boxes in two columns ~430 px wide, list boxes three 18 px rows, panel fill #93a9b7.
+ */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.heading {
+  margin: 0;
+  font-size: 21px;
+  line-height: 26px;
+  color: #001600;
+}
+
+.status {
+  min-height: 18px;
+  margin: 6px 0 0;
+  color: var(--color-page-text);
+}
+
+/* --- Shared controls --- */
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 20px;
+  margin: 0;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1px solid #8f9aa6;
+  background: #d3d7dc;
+  color: inherit;
+  font: inherit;
+}
+
+.input:focus {
+  background: var(--color-field-focus-bg);
+  outline: none;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.pickWrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20px;
+  min-width: 0;
+}
+
+.pick,
+.remove,
+.addRow,
+.allButton,
+.toggle,
+.more {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pick {
+  height: 20px;
+  font-size: 10px;
+  background: #c3c8ce;
+  border-bottom: 1px solid #8f9aa6;
+}
+
+.pick:focus-visible,
+.remove:focus-visible,
+.addRow:focus-visible,
+.allButton:focus-visible,
+.toggle:focus-visible,
+.more:focus-visible,
+.rowLink:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.check {
+  width: 13px;
+  height: 13px;
+  margin: 0 4px 0 0;
+  accent-color: #2f7c44;
+}
+
+/* --- Patient List Criteria --- */
+.criteria {
+  box-sizing: border-box;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px clamp(8px, 9%, 170px) 18px;
+  font-size: 15px;
+  line-height: 18px;
+  color: #3e3f43;
+}
+
+.facilityList {
+  width: min(100%, 495px);
+  max-height: 110px;
+  overflow-y: auto;
+  border: 1px solid #8f9aa6;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table th {
+  height: 18px;
+  padding: 0 4px;
+  font-weight: 400;
+  text-align: left;
+  color: #1d3157;
+  background: #84a2c2;
+  border: 1px solid #9fb4cb;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table td {
+  height: 18px;
+  padding: 0 4px;
+  background: #cfd3d8;
+  border: 1px solid #b8bec5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table tbody tr:nth-child(even) td {
+  background: #c3c8ce;
+}
+
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 430px));
+  gap: 12px 40px;
+  align-items: start;
+}
+
+.box,
+.listBox {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 4px 8px;
+  background: #93a9b7;
+  border: 1px solid #8f9aa6;
+}
+
+.dateRow {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  align-items: center;
+  min-height: 20px;
+}
+
+.req::before {
+  content: "* ";
+}
+
+.listTitle {
+  margin: 0 0 2px;
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.listRows {
+  max-height: 58px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  background: #d3d7dc;
+}
+
+.listRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 18px;
+  padding: 0 4px;
+  border-bottom: 1px solid #b8bec5;
+}
+
+.listRow:first-child:has(.addRow) {
+  background: #5fb858;
+}
+
+.listText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remove {
+  padding: 0 4px;
+}
+
+.addRow {
+  display: block;
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 17px;
+}
+
+.checks {
+  margin: 0 0 4px;
+  padding: 0;
+  border: 0;
+}
+
+.checks legend {
+  padding: 0;
+}
+
+.checkLine {
+  display: flex;
+  align-items: center;
+  min-height: 18px;
+}
+
+/* --- Home --- */
+.homeWrap,
+.listWrap,
+.selectionView {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 10px clamp(8px, 4%, 80px) 18px;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-page-text);
+}
+
+.homeTable {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.homeTable th,
+.homeTable td {
+  height: 20px;
+  padding: 0 6px;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-bottom: 1px solid #b8bec5;
+}
+
+.homeTable thead th {
+  color: #1d3157;
+  background: #84a2c2;
+}
+
+.homeTable tbody td,
+.homeTable tbody th {
+  background: #cfd3d8;
+}
+
+.groupRow th,
+.groupRow td {
+  font-weight: 700;
+}
+
+.allButton,
+.toggle {
+  width: 16px;
+  height: 16px;
+  line-height: 14px;
+}
+
+.rowLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rowLink:hover {
+  text-decoration: underline;
+}
+
+.rowMuted {
+  color: #5c6470;
+}
+
+/* --- Account list --- */
+.listTabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+
+.listTab {
+  padding: 2px 12px;
+  border: 1px solid #8f9aa6;
+  background: #c3c8ce;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.listTab:disabled {
+  color: #6e7680;
+  cursor: default;
+}
+
+.listTabOn {
+  background: #63c25b;
+}
+
+.counts {
+  margin: 0 0 6px;
+}
+
+.accountScroll {
+  max-height: 620px;
+  overflow: auto;
+  border: 1px solid #8f9aa6;
+}
+
+.more {
+  margin-top: 6px;
+  padding: 2px 12px;
+  border: 1px solid #8f9aa6;
+  background: #c3c8ce;
+}
+
+/* --- Selection File --- */
+.fileNumber {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 200px) auto minmax(60px, auto);
+  gap: 0 12px;
+  align-items: center;
+  width: min(100%, 520px);
+  margin-bottom: 10px;
+  padding: 4px 8px;
+  background: #b4bec8;
+  border: 1px solid #8f9aa6;
+}
+
+.countValue {
+  text-align: right;
+}
+
+.twoLine {
+  line-height: 14px;
+}
+
+@media (max-width: 1023px) {
+  .pairs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .dateRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fileNumber {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accountScroll,
+  .listRows,
+  .facilityList {
+    scroll-behavior: auto;
+  }
+}

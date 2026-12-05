@@ -1,0 +1,123 @@
+/* Routine form atoms: lookup / date pick cells and titled radio boxes (conversion, mass edit). */
+.pickRow {
+  display: contents;
+}
+
+.fieldLabel {
+  padding: 0 6px 0 4px;
+  line-height: var(--size-field-h);
+  color: var(--color-page-text);
+  white-space: nowrap;
+}
+
+.pickButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  height: var(--size-field-h);
+  margin: 0;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--color-field-border);
+  background: var(--color-field-value-bg);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+
+.pickButton span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pickButton.active {
+  background: var(--color-field-focus-bg);
+}
+
+.pickButton:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.arrow {
+  flex: none;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid #1f2a38;
+}
+
+.radioBox {
+  min-width: 0;
+  margin: 0;
+  padding: 0 4px 2px;
+  border: 1px solid var(--color-section-border);
+  background: var(--color-section-bg);
+}
+
+.radioLegend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  color: var(--color-page-text);
+  text-align: center;
+}
+
+.radioColumn {
+  clear: both;
+  display: flex;
+  flex-direction: column;
+}
+
+.radioRow {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 4px;
+}
+
+.radioGrid {
+  clear: both;
+  display: grid;
+  grid-template-rows: repeat(var(--radio-rows, 1), auto);
+  grid-auto-flow: column;
+  column-gap: 4px;
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 19px;
+  padding: 0 4px 0 2px;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.radio input {
+  width: 12px;
+  height: 12px;
+  margin: 0;
+}
+
+.radio:focus-within {
+  background: var(--color-field-focus-bg);
+}
+
+.radio input:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+@media (max-width: 767px) {
+  .radioGrid {
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}

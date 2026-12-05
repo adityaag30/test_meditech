@@ -1,0 +1,463 @@
+/*
+ * Report prompt window (s9 frames, 1920 px video; app spans ≈1820 video px → CSS ≈ video × 1.055).
+ * Window x 360→1520 video (band 73, bottom bar 52, right column 140); prompts centred in the body.
+ */
+
+.screen {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  background: #33456a;
+}
+
+.stage {
+  display: flex;
+  justify-content: center;
+  min-height: 0;
+  padding: 0 clamp(0px, 2vw, 40px) 12px;
+  overflow: auto;
+}
+
+.window {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 148px;
+  grid-template-rows: 77px minmax(0, 1fr) 55px;
+  grid-template-areas:
+    "band panel"
+    "body panel"
+    "footer panel";
+  width: min(100%, 1226px);
+  min-height: 560px;
+  margin-right: clamp(0px, 1.2vw, 22px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.band {
+  grid-area: band;
+  background: #3b9a4f;
+}
+
+.body {
+  grid-area: body;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 16px 12px;
+  overflow: auto;
+  background: #b6c7d3;
+}
+
+.panel {
+  grid-area: panel;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: #8fbb89;
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 55px;
+  padding-left: 8px;
+  color: #3d5a44;
+}
+
+.footer {
+  grid-area: footer;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 2px 4px 8px;
+  background: #86b17f;
+}
+
+.footer button {
+  min-width: 67px;
+  height: 41px;
+}
+
+/* --- prompt blocks --- */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.group {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: var(--label-w, 140px) minmax(0, var(--value-w, 352px));
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 2px;
+  max-width: 100%;
+  padding: 7px 14px 7px 18px;
+  background: #c7d2db;
+  border: 1px solid #98a6b2;
+  box-shadow: 0 4px 6px rgba(30, 40, 60, 0.18);
+}
+
+.gapBefore {
+  margin-top: 20px;
+}
+
+.label {
+  min-width: 0;
+  color: #2e3540;
+  font-size: 16px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.required {
+  font-size: 11px;
+  vertical-align: 2px;
+}
+
+.value {
+  min-width: 0;
+}
+
+.valueEnd {
+  justify-self: end;
+  width: 100%;
+}
+
+.field {
+  background: #e9edf0;
+}
+
+.readOnly {
+  background: #a5afb8;
+}
+
+.text {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--size-field-h);
+  margin: 0;
+  padding: 0 3px;
+  background: #e9edf0;
+  border: 1px solid var(--color-field-border);
+  border-radius: 0;
+  line-height: 18px;
+}
+
+.text:focus {
+  background: var(--color-field-focus-bg);
+}
+
+.text:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+.text:read-only {
+  background: #a5afb8;
+}
+
+.text:disabled {
+  background: #a5afb8;
+  color: #4e5964;
+}
+
+/* Choice field (select with the option list below it). */
+.choice {
+  position: relative;
+  min-width: 0;
+}
+
+.choiceButton {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--size-field-h);
+  margin: 0;
+  padding: 0 3px;
+  background: #e9edf0;
+  border: 1px solid var(--color-field-border);
+  color: var(--color-page-text);
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.choiceButton:focus,
+.choiceButton[aria-expanded="true"] {
+  background: var(--color-field-focus-bg);
+}
+
+.choiceButton:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+.choiceValue {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.choiceArrow {
+  flex: none;
+  width: 0;
+  height: 0;
+  margin-left: 4px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid #1d3157;
+}
+
+.options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 5;
+  box-sizing: border-box;
+  min-width: 100%;
+  margin: 0;
+  padding: 1px 0;
+  list-style: none;
+  background: #d9e0e5;
+  border: 1px solid #7d8a96;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: #2e3540;
+  line-height: 20px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.option[aria-selected="true"],
+.option:hover,
+.option:focus-visible {
+  background: var(--color-row-highlight-bg);
+  outline: none;
+}
+
+/* Restrict to list (4 visible rows, scrollbar at right). */
+.listGroup {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: var(--list-w, 294px);
+  max-width: 100%;
+  padding: 6px 8px 8px 14px;
+  background: #c7d2db;
+  border: 2px solid #98a6b2;
+  box-shadow: 0 4px 6px rgba(30, 40, 60, 0.18);
+}
+
+.listCaption {
+  color: #2e3540;
+  text-align: center;
+}
+
+.listBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14px;
+  column-gap: 2px;
+}
+
+.listRows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: calc(4 * 20px + 3 * 2px);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.scrollbar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #d5dce2;
+  border: 1px solid #98a6b2;
+  font-size: 8px;
+  line-height: 10px;
+  color: #3c4752;
+  text-align: center;
+}
+
+.listDisabled .field,
+.listDisabled .scrollbar {
+  background: #a5afb8;
+}
+
+/* Chart Document Error grid. */
+.gridGroup {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 6px 12px 8px;
+  background: #c7d2db;
+  border: 1px solid #98a6b2;
+  border-radius: 9px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 160px) minmax(0, 176px) minmax(0, 128px) 14px;
+  column-gap: 2px;
+  row-gap: 3px;
+  align-items: center;
+}
+
+.gridRow {
+  display: contents;
+}
+
+.gridScroll {
+  align-self: stretch;
+  margin-block: -2px;
+  background: #d5dce2;
+  font-size: 8px;
+  line-height: 20px;
+  color: #3c4752;
+  text-align: center;
+}
+
+.gridHead {
+  color: #2e3540;
+  text-align: center;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Question dialog (Birth Sex / Birthdate). */
+.questionBody {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+.questionGroup {
+  --label-w: 88px;
+  --value-w: 110px;
+}
+
+/* Edit Report Schedule body. */
+.schedule {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 40px 20px;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.tab {
+  padding: 1px 6px;
+  background: #c6d1da;
+  border: 1px solid #7e8f9c;
+  color: #2c3e5a;
+  font: inherit;
+}
+
+.tab[aria-selected="true"] {
+  background: #e3e8ed;
+}
+
+.tab:disabled {
+  color: var(--color-button-disabled-text);
+}
+
+.scheduleGroup {
+  width: 100%;
+  --label-w: 214px;
+  --value-w: 500px;
+}
+
+@media (max-width: 1023px) {
+  .window {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 48px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "band"
+      "body"
+      "footer";
+    margin-right: 0;
+  }
+
+  .panel {
+    display: none;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 767px) {
+  .stage {
+    padding: 0;
+  }
+
+  .window {
+    min-height: 0;
+  }
+
+  .body {
+    align-items: flex-start;
+    padding: 12px 6px;
+  }
+
+  .group {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 6px 8px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 14px;
+  }
+
+  .label {
+    white-space: normal;
+  }
+}

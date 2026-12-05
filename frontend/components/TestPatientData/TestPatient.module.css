@@ -1,0 +1,203 @@
+.workspace {
+  background: #8e9ca7;
+}
+
+.patientForm {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  width: min(100%, 945px);
+  margin: 14px auto 0;
+}
+
+.patientForm > .versions {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 220px) max-content minmax(0, 120px);
+  column-gap: 8px;
+  row-gap: 1px;
+  align-items: center;
+}
+
+.wide {
+  width: min(100%, 560px);
+}
+
+.date {
+  width: 132px;
+}
+
+.short {
+  width: 140px;
+}
+
+.version {
+  width: 100%;
+}
+
+.codeSet {
+  width: 100%;
+}
+
+.testCase {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.drgVersion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drgVersion .version {
+  width: 80px;
+}
+
+.codeGrid {
+  position: relative;
+  min-width: 0;
+  border: 1px solid #6f8fb8;
+  background: var(--color-grid-row-bg);
+}
+
+.gridTitle {
+  margin: 0;
+  padding: 0 4px;
+  background: #7a9dc3;
+  color: #000f28;
+  font-weight: 700;
+  line-height: 19px;
+  text-align: center;
+}
+
+.tools {
+  position: absolute;
+  top: 0;
+  left: 4px;
+  display: flex;
+  gap: 2px;
+}
+
+.tools button {
+  width: 22px;
+  height: 18px;
+  padding: 0;
+  background: #b6c3d3;
+  border: 1px solid #5f7898;
+  color: #152a54;
+  font: inherit;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.tools button:disabled {
+  color: #7d8796;
+  cursor: default;
+}
+
+.tools button:focus-visible,
+.poa:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table th {
+  padding: 0 4px;
+  background: #7192b9;
+  color: #1e3457;
+  font-weight: 400;
+  line-height: 18px;
+  text-align: center;
+  vertical-align: bottom;
+  border-right: 1px solid #9fb4cf;
+}
+
+.table td {
+  height: 21px;
+  padding: 0 4px;
+  color: #333a3e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table tbody tr:nth-child(odd) td {
+  background: #d3d8dd;
+}
+
+.table tbody tr:nth-child(even) td {
+  background: #c3c9cf;
+}
+
+.table tbody tr.currentRow td {
+  background: #7c8eb4;
+  color: #152a54;
+}
+
+.num {
+  text-align: center;
+}
+
+.codeField {
+  width: 100%;
+}
+
+.name {
+  max-width: 0;
+}
+
+.poa {
+  width: 100%;
+  height: 19px;
+  background: #cbcbd1;
+  border: 1px solid #8f9aa6;
+  font: inherit;
+}
+
+.results {
+  width: 100%;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  width: min(100%, 900px);
+  margin: 0;
+  border: 1px solid #8f9aa6;
+}
+
+.detailRow {
+  display: contents;
+}
+
+.detail dt {
+  padding: 0 6px;
+  background: #7492b6;
+  color: #314464;
+  line-height: 19px;
+}
+
+.detail dd {
+  margin: 0;
+  padding: 0 6px;
+  background: #c3c9cf;
+  color: #333a3e;
+  line-height: 19px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 767px) {
+  .patientForm > .versions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

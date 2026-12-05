@@ -1,0 +1,49 @@
+.versionRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.versionField {
+  width: min(100%, 450px);
+}
+
+.loads {
+  width: 100%;
+  margin-bottom: 34px;
+}
+
+.dictionaries {
+  width: min(100%, 86%);
+  margin: 0 auto;
+}
+
+.sort {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sort:disabled {
+  cursor: default;
+}
+
+.sort:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+.error {
+  margin: 0 0 8px;
+  color: #7a1018;
+}
+
+@media (max-width: 767px) {
+  .dictionaries {
+    width: 100%;
+  }
+}

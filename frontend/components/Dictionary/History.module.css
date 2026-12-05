@@ -1,0 +1,311 @@
+/* Entry history. Sizes: s3 dictionary-history 00:05:00 and activity-cms-system-status 00:14:39 frames × 1.05. */
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  padding: 0 clamp(8px, 1.2vw, 22px) 24px;
+}
+
+/* --- Activity / CMS System Status --- */
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin: -4px 0 0;
+}
+
+.tab {
+  height: 22px;
+  margin: 0;
+  padding: 0 5px;
+  font: inherit;
+  line-height: 20px;
+  color: #313b44;
+  background: var(--color-tab-bg);
+  border: 1px solid var(--color-section-border);
+  cursor: pointer;
+}
+
+.tab + .tab {
+  margin-left: 4px;
+}
+
+.tabOn {
+  background: var(--color-tab-selected-bg);
+}
+
+.tab:focus-visible,
+.toggleButton:focus-visible,
+.recordRow:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+.heading {
+  margin: 4px 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 22px;
+  color: #1c2736;
+}
+
+.note {
+  margin: 8px 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 22px;
+  color: #0e1b2b;
+}
+
+/* --- Activity --- */
+.activity,
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.toggle {
+  display: flex;
+  margin-bottom: 8px;
+}
+
+.toggleButton {
+  height: 20px;
+  margin: 0;
+  padding: 0 4px;
+  font: inherit;
+  line-height: 18px;
+  color: #2d394f;
+  background: var(--color-button-bg);
+  border: 1px solid var(--color-button-border);
+  cursor: pointer;
+}
+
+.toggleOn {
+  background: var(--color-tab-selected-bg);
+}
+
+.recordList {
+  width: min(100%, 372px);
+  margin-left: 18px;
+  background: var(--color-field-value-readonly-bg);
+  border: 1px solid var(--color-field-border);
+}
+
+.recordHeader {
+  line-height: 22px;
+  text-align: center;
+  color: var(--color-grid-header-text);
+  background: var(--color-grid-header-bg);
+}
+
+.recordRows {
+  max-height: calc(5 * 20px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.recordRow {
+  display: block;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  padding: 0 4px;
+  font: inherit;
+  line-height: 20px;
+  text-align: left;
+  color: var(--color-page-text);
+  background: var(--color-grid-row-bg);
+  border: 0;
+  border-bottom: 1px solid var(--color-field-border);
+  cursor: pointer;
+}
+
+.recordSelected {
+  color: var(--color-row-highlight-text);
+  background: var(--color-row-highlight-bg);
+}
+
+/* --- Grids --- */
+.gridScroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.grid {
+  border-collapse: collapse;
+  background: var(--color-field-value-readonly-bg);
+}
+
+.grid th {
+  padding: 0 6px;
+  font-weight: 400;
+  line-height: 19px;
+  color: var(--color-grid-header-text);
+  background: var(--color-grid-header-bg);
+  border: 1px solid var(--color-field-border);
+  vertical-align: bottom;
+}
+
+.grid td {
+  height: 20px;
+  padding: 0 6px;
+  line-height: 19px;
+  white-space: nowrap;
+  color: var(--color-page-text);
+  background: var(--color-grid-row-bg);
+  border: 1px solid var(--color-field-border);
+}
+
+.activity .grid th {
+  white-space: nowrap;
+}
+
+.fieldColumn {
+  max-width: 420px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.filler td {
+  height: 20px;
+}
+
+.loading {
+  height: 4px;
+}
+
+.rowSelected td {
+  color: var(--color-row-highlight-text);
+  background: var(--color-row-highlight-bg);
+}
+
+/* --- CMS System Status --- */
+.queueRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  margin-left: 18px;
+}
+
+.queueGrid th {
+  width: 1px;
+  white-space: normal;
+  word-spacing: 100vw;
+  text-align: center;
+}
+
+.pending {
+  width: 222px;
+  background: #b8c1cb;
+  border: 1px solid var(--color-field-border);
+}
+
+.pendingHeader {
+  line-height: 20px;
+  text-align: center;
+  color: #1b3357;
+  background: var(--color-grid-header-bg);
+}
+
+.pendingEmpty,
+.pendingList {
+  margin: 0;
+  padding: 2px 6px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.pendingList {
+  list-style: none;
+  text-align: left;
+}
+
+.settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 4px 0 10px 12px;
+}
+
+.setting {
+  border-collapse: separate;
+  border-spacing: 0;
+  padding: 0 10px 4px;
+  background: #b8c1cb;
+  border: 1px solid var(--color-field-border);
+}
+
+.setting caption {
+  padding: 0 4px;
+  line-height: 20px;
+  white-space: nowrap;
+  color: var(--color-grid-header-text);
+  background: var(--color-grid-header-bg);
+  border: 1px solid var(--color-field-border);
+}
+
+.setting th {
+  padding: 0 4px;
+  font-weight: 400;
+  line-height: 19px;
+  text-align: left;
+  color: var(--color-grid-header-text);
+  background: var(--color-grid-header-bg);
+}
+
+.setting td {
+  min-width: 18px;
+  padding: 0 4px;
+  line-height: 19px;
+  background: var(--color-grid-row-bg);
+}
+
+.controlGrid {
+  margin: 0 0 14px 12px;
+}
+
+.controlName {
+  min-width: 330px;
+}
+
+.indent {
+  margin-left: 36px;
+}
+
+/* --- Sections with instances (versioned dictionaries) --- */
+.transactions {
+  width: min(100%, 1080px);
+  margin: 0 0 8px;
+}
+
+.wideGrid {
+  width: 100%;
+}
+
+.wideGrid th,
+.wideGrid td {
+  width: 33%;
+}
+
+.cellButton {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.cellButton:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}

@@ -1,0 +1,316 @@
+/*
+ * Abstracting Statistical Desktop (abstracting-statistical-desktop). 1920 px video, DPR 1, main panel
+ * x 15 → 1745: status tabs ≈150 px each, group-by tabs ≈155 × 21 px, grid x 290 → 1490 (first column
+ * ≈245 px, day columns ≈140 px), drill-down table 300 → 735 beside the bar chart 748 → 1480.
+ */
+.banner {
+  display: grid;
+  margin: 0;
+  padding: 10px 0 16px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 19px;
+  color: #001100; /* t-unfinalized-accounts */
+}
+
+.view {
+  box-sizing: border-box;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 12px clamp(8px, 3%, 60px) 20px;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-page-text);
+}
+
+.tabRows {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  max-width: 100%;
+}
+
+.tabLine {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+}
+
+.tab {
+  min-width: 155px;
+  height: 22px;
+  padding: 0 10px;
+  border: 1px solid #7d8a99;
+  background: #a8b5c5; /* t-other-abs-statuses on #9cacb7 */
+  color: #3a4859;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tab:disabled {
+  color: #7f8b98;
+  cursor: default;
+}
+
+.tabSelected {
+  background: #c9ced6; /* b-430-211 #b4b7be */
+  color: #2d3b4b;
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+.statusTabs .tab {
+  min-width: 150px;
+}
+
+.gridFrame {
+  width: min(100%, 1200px);
+  min-width: 0;
+}
+
+.gridScroll {
+  overflow-x: auto;
+  border: 1px solid #8f9aa6;
+}
+
+.grid {
+  border-collapse: collapse;
+  width: max-content;
+  min-width: 100%;
+}
+
+.grid th,
+.grid td {
+  height: 19px;
+  padding: 0 4px;
+  border: 1px solid #a9b3be;
+  white-space: nowrap;
+}
+
+.rowHead {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 240px;
+  min-width: 240px;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  font-weight: 400;
+  color: #314464;
+  background: #7997bb; /* t-hca-florida-* on #7997bb */
+}
+
+thead .rowHead {
+  text-align: center;
+  font-weight: 700;
+  background: #8ea1af;
+}
+
+.colHead {
+  min-width: 132px;
+  text-align: left;
+  font-weight: 400;
+  color: #1d3157;
+  background: #8ea1af;
+}
+
+.totalHead {
+  position: sticky;
+  right: 0;
+  min-width: 108px;
+  font-weight: 700;
+  color: #1d3157;
+  background: #8ea1af;
+}
+
+.cell {
+  text-align: right;
+  background: #d3d7dc;
+}
+
+.totalCell {
+  position: sticky;
+  right: 0;
+  padding-right: 6px;
+  background: #d3d7dc;
+}
+
+.totalRow .rowHead,
+.totalRow th {
+  font-weight: 700;
+}
+
+.selectedCell,
+.selectedCell.totalCell,
+.rowHead.selectedCell {
+  background: #69b060; /* t-523 on #69b060 */
+  color: #0f2a0c;
+}
+
+.cellButton {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.cellButton:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.empty {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 18px;
+  color: #242237;
+}
+
+.drill {
+  display: grid;
+  grid-template-columns: minmax(260px, 435px) minmax(0, 732px);
+  gap: 13px;
+  align-items: start;
+  width: min(100%, 1180px);
+}
+
+.drillTable {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.drillTable th,
+.drillTable td {
+  height: 19px;
+  padding: 0 4px;
+  border: 1px solid #a9b3be;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.drillTable thead th {
+  font-weight: 700;
+  color: #040f2a;
+  background: #728eb3;
+}
+
+.drillTable tbody th {
+  font-weight: 400;
+  text-align: left;
+  color: #1d3157;
+  background: #7997bb;
+}
+
+.drillTable tbody td {
+  text-align: right;
+  background: #d3d7dc;
+}
+
+.chart {
+  margin: 0;
+  min-width: 0;
+  border: 1px solid #8f9aa6;
+  background: #b9c3cc;
+}
+
+.lineChart {
+  width: min(100%, 1290px);
+}
+
+.chartTitle {
+  padding: 1px 6px;
+  text-align: center;
+  font-weight: 700;
+  color: #0c1f3d;
+  background: #91a3af;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chartSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.axisText {
+  font-size: 13px;
+  fill: #3a4656;
+}
+
+.twoLine {
+  line-height: 15px;
+  text-align: center;
+}
+
+.criteria {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 10px;
+  align-items: center;
+  padding: 12px;
+  font-size: 15px;
+}
+
+.input {
+  height: 20px;
+  border: 0;
+  border-bottom: 1px solid #8f9aa6;
+  background: #d3d7dc;
+  font: inherit;
+}
+
+.input:focus {
+  background: var(--color-field-focus-bg);
+}
+
+.error {
+  grid-column: 1 / -1;
+  min-height: 18px;
+  margin: 0;
+  color: #7a1010;
+}
+
+@media (max-width: 1023px) {
+  .drill {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tab {
+    min-width: 120px;
+  }
+}
+
+@media (max-width: 767px) {
+  .rowHead {
+    width: 150px;
+    min-width: 150px;
+    max-width: 150px;
+  }
+  .colHead {
+    min-width: 80px;
+  }
+  .tab,
+  .statusTabs .tab {
+    min-width: 0;
+  }
+}

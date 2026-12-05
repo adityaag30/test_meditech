@@ -1,0 +1,386 @@
+/*
+ * Compile Selected Accounts (compile-selected-accounts, compile-selected-accounts-ef2).
+ * 1920 px video, DPR 1: builder boxes x 210 → 1515 (Title panel), Copy-from 215 → 1115,
+ * Facility list 218 → 775 beside Compile Type 787 → 907, Sort grid 220 → 1465, Data grid 228 → 1628.
+ * Loaded view: File Number panel 130 → 520, summary groups 132 → 377 / 386 → 549 / 560 → 835.
+ */
+.view {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 10px clamp(8px, 4.5%, 90px) 18px;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-page-text);
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.tabs [role="tablist"] {
+  justify-content: center;
+}
+
+.stack {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.box {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 4px 8px;
+  background: #b4bec8;
+  border: 1px solid #8f9aa6;
+}
+
+.w78 {
+  width: min(100%, 1306px);
+}
+
+.w58 {
+  width: min(100%, 902px);
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  min-width: 0;
+}
+
+.fieldRowWide {
+  grid-template-columns: 190px minmax(0, 1fr);
+}
+
+.label {
+  padding-left: 4px;
+  color: #3c4048; /* t-file-number-2 #606066 on #aaadb4 (camera-dimmed) */
+  white-space: nowrap;
+}
+
+.req::before {
+  content: "* ";
+  margin-left: -10px;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 20px;
+  margin: 0;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1px solid #8f9aa6;
+  background: #d3d7dc;
+  color: inherit;
+  font: inherit;
+}
+
+.input:focus {
+  background: var(--color-field-focus-bg);
+  outline: none;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.input[readonly] {
+  background: #aab0b8;
+}
+
+.input:disabled {
+  background: #c2c7cd;
+  color: #6e7680;
+}
+
+.facilityRow {
+  display: grid;
+  grid-template-columns: minmax(0, 557px) 122px;
+  gap: 12px;
+  align-items: start;
+  min-width: 0;
+}
+
+/* --- Grids (Facility list, Sort Field, Data Field, summary) --- */
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.grid th {
+  height: 18px;
+  padding: 0 4px;
+  font-weight: 400;
+  text-align: center;
+  color: #1d3157;
+  background: #84a2c2; /* t-sort-field on #84a2c2 */
+  border: 1px solid #9fb4cb;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.grid th.left {
+  text-align: left;
+}
+
+.grid td {
+  height: 18px;
+  padding: 0 4px;
+  background: #cfd3d8;
+  border: 1px solid #b8bec5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.grid tbody tr:nth-child(even) td {
+  background: #c3c8ce;
+}
+
+.grid tbody tr.current td {
+  background: #63c25b; /* row highlight #63a55d / #8cd095 */
+}
+
+.num {
+  text-align: right;
+}
+
+.seqCol {
+  width: 22px;
+}
+
+.checkCol {
+  width: 22px;
+}
+
+.cellButton {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cellButton:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.scroll {
+  max-height: 110px;
+  overflow-y: auto;
+  border: 1px solid #8f9aa6;
+}
+
+.rowTools {
+  display: flex;
+  gap: 6px;
+  padding: 2px 6px;
+}
+
+.tool {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 3px;
+  border: 0;
+  background: transparent;
+  color: #3b4a5c;
+  font: inherit;
+  font-weight: 700;
+  line-height: 18px;
+  cursor: pointer;
+}
+
+.tool:disabled {
+  color: #8e9aa8;
+  cursor: default;
+}
+
+.tool:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+}
+
+.check {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  accent-color: #2b4f86;
+}
+
+.radioBox {
+  border: 1px solid #8f9aa6;
+  background: #c9ced4;
+  margin: 0;
+  padding: 0;
+}
+
+.radioBox legend {
+  float: left;
+  width: 100%;
+  padding: 0 4px;
+  background: #84a2c2;
+  color: #1d3157;
+}
+
+.radioLine {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  clear: both;
+  padding: 0 4px;
+  height: 18px;
+}
+
+/* --- Loaded view summary --- */
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.kv {
+  border-collapse: collapse;
+}
+
+.kv th {
+  padding: 0 4px;
+  font-weight: 400;
+  text-align: left;
+  color: #1d3157;
+  background: #7f9fc7;
+  border: 1px solid #9fb4cb;
+  white-space: nowrap;
+}
+
+.kv td {
+  min-width: 106px;
+  padding: 0 4px;
+  background: #cfd3d8;
+  border: 1px solid #b8bec5;
+  white-space: nowrap;
+}
+
+.fileNumberPanel {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 262px);
+  gap: 8px;
+  align-items: center;
+  width: min(100%, 390px);
+  padding: 6px 8px 6px 20px;
+  border: 2px solid #717a8b;
+  background: #b4bec8;
+}
+
+.pickWrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18px;
+  min-width: 0;
+}
+
+.pick {
+  border: 0;
+  border-bottom: 1px solid #8f9aa6;
+  background: #b8bfc7;
+  color: #1f2a38;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.pick:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+}
+
+.contextLine {
+  margin: 0;
+  color: #12421a; /* t-database-abs-file-1-title-fi */
+  font-size: 15px;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.twoLine {
+  line-height: 15px;
+  text-align: center;
+}
+
+/* --- Edit Values --- */
+.editValues {
+  display: grid;
+  grid-template-columns: 290px 160px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.valueList {
+  display: grid;
+  gap: 2px;
+  max-width: 420px;
+}
+
+.valueRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22px;
+  gap: 2px;
+}
+
+.status {
+  min-height: 18px;
+  margin: 6px 0 0;
+}
+
+@media (max-width: 1023px) {
+  .facilityRow,
+  .editValues {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fieldRowWide {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .fieldRow,
+  .fieldRowWide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gridWrap {
+    overflow-x: auto;
+  }
+  .gridWrap .grid {
+    min-width: 640px;
+  }
+}
+
+.gridWrap {
+  min-width: 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

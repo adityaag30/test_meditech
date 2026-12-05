@@ -1,0 +1,68 @@
+/* Keypad / Calculator pop-up (coder state modal-keypad-calculator, video px × 1.05). */
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-height: 300px;
+  padding: 30px 12px 16px;
+  box-sizing: border-box;
+}
+
+.display {
+  box-sizing: border-box;
+  width: min(100%, 339px);
+  height: 24px;
+  margin: 0;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--color-field-focus-bg);
+  color: var(--color-page-text);
+  font: inherit;
+  text-align: right;
+}
+
+.display:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+.edit {
+  display: flex;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.editKey {
+  min-height: 34px;
+}
+
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, 47px);
+  gap: 4px;
+}
+
+.key {
+  width: 47px;
+  min-height: 36px;
+}
+
+.modes {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.modeSelected {
+  background: var(--color-tab-selected-bg);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

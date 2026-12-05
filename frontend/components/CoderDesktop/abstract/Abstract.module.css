@@ -1,0 +1,747 @@
+/* Abstract screens of the Abstracting Coder Desktop (hcpcs-cpt, hcpcs-cpt-modifier-lookup). */
+
+.view {
+  padding: 6px 2.5% 16px;
+  min-width: 0;
+}
+
+.screenTitle {
+  margin: 4px 0 10px;
+  text-align: center;
+  font-size: var(--font-size-body);
+  font-weight: 700;
+  color: #1a2433; /* t-enter-edit-hcpcs-cpts */
+}
+
+.tabStrip {
+  max-width: 1290px;
+  margin-inline: auto;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.status {
+  margin: 8px 0 0;
+  min-height: 1em;
+}
+
+/* --- Label/value boxes (DRG Version, HCPCS/CPT Version, Total Projects, Source) --- */
+
+.labelBox {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  margin: 0;
+  border: 1px solid var(--color-field-border);
+  background: var(--color-field-value-bg);
+}
+
+.labelBox dt {
+  padding: 0 6px;
+  background: var(--color-field-label-bg);
+  color: var(--color-field-label-text);
+  line-height: 19px;
+  white-space: nowrap;
+}
+
+.labelBox dd {
+  margin: 0;
+  padding: 0 6px;
+  min-width: 0;
+  line-height: 19px;
+  border-left: 1px solid var(--color-field-border);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.labelBox dd + dt,
+.labelBox dt:nth-of-type(n + 2),
+.labelBox dt:nth-of-type(n + 2) + dd {
+  border-top: 1px solid var(--color-field-border);
+}
+
+.versionRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-left: 0;
+}
+
+.versionRow .labelBox {
+  width: min(352px, 40%);
+}
+
+.versionBox {
+  width: min(322px, 40%);
+  margin: 0 0 14px 0;
+}
+
+.totalBox {
+  width: max-content;
+  margin: 4px 0 10px 8%;
+}
+
+.productLine {
+  width: max-content;
+  min-width: 74px;
+  margin: 10px 0 6px;
+}
+
+.sourceBox {
+  width: min(570px, 60%);
+  margin: 12px 0 0 2.5%;
+}
+
+.studiesBox {
+  width: min(645px, 100%);
+}
+
+.keyButton {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--color-button-border);
+  background: var(--color-button-bg);
+}
+
+.keyButton:disabled {
+  opacity: 0.85;
+}
+
+/* --- Enter/Edit Diagnoses --- */
+
+.dxForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 1290px;
+  margin-inline: auto;
+}
+
+.reasonBox {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 6px 8px 6px 22px;
+  border: 1px solid var(--color-field-border);
+  background: var(--color-section-bg);
+}
+
+.reasonBox label {
+  color: #2e3540;
+}
+
+.reasonField {
+  width: 100%;
+}
+
+.framed {
+  padding: 0 6px 6px;
+  border: 1px solid var(--color-field-border);
+  background: var(--color-section-bg);
+}
+
+.framed .gridCaption {
+  margin: 0 -6px 4px;
+}
+
+.dxData {
+  border: 1px solid var(--color-field-border);
+  background: var(--color-section-bg);
+}
+
+.sectionBand {
+  margin: 0;
+  line-height: 20px;
+  text-align: center;
+  font-size: var(--font-size-body);
+  font-weight: 400;
+  background: var(--color-grid-header-bg);
+  color: var(--color-grid-header-text);
+}
+
+.dxBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 10px 14px;
+}
+
+.effectiveDates {
+  width: min(268px, 100%);
+}
+
+.plainCaption,
+.plainTitle {
+  margin: 0;
+  text-align: center;
+  font-size: var(--font-size-body);
+  font-weight: 400;
+  color: #2e3540;
+}
+
+.plainTitle {
+  font-weight: 700;
+}
+
+.dateList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--color-field-border);
+  background: var(--color-grid-row-bg);
+  min-height: 63px;
+  max-height: 63px;
+  overflow-y: auto;
+}
+
+.dateItem,
+.dateSelected {
+  display: block;
+  width: 100%;
+  height: 20px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--color-field-border);
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  color: var(--color-page-text);
+}
+
+.dateSelected {
+  background: var(--color-row-highlight-bg);
+  color: var(--color-row-highlight-text);
+}
+
+.dxGrid {
+  margin-left: 2.5%;
+}
+
+.altBox {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 160px);
+  margin: 6px 0 0 4%;
+  border: 1px solid var(--color-field-border);
+  background: var(--color-field-value-bg);
+}
+
+.altBox dt {
+  padding: 0 6px;
+  background: var(--color-field-label-bg);
+  color: var(--color-field-label-text);
+}
+
+.altBox dd {
+  margin: 0;
+  padding: 0 6px;
+}
+
+/* --- Editable grids --- */
+
+.codeGrid {
+  width: 100%;
+  min-width: 0;
+}
+
+.gridCaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  min-height: 20px;
+  text-align: center;
+  background: var(--color-grid-header-bg);
+  color: var(--color-grid-header-text);
+  border: 1px solid var(--color-field-border);
+  border-bottom: 0;
+  white-space: pre;
+}
+
+.gridScroll {
+  width: 100%;
+  overflow: auto;
+  border: 1px solid var(--color-field-border);
+  background: var(--color-grid-row-bg);
+}
+
+.gridScroll table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.gridScroll th {
+  position: sticky;
+  top: 0;
+  height: 20px;
+  padding: 0 3px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 400;
+  background: var(--color-grid-header-bg);
+  color: var(--color-grid-header-text);
+  border-left: 1px solid var(--color-field-border);
+}
+
+.gridScroll td {
+  height: 20px;
+  padding: 0 3px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-top: 1px solid var(--color-field-border);
+  border-left: 1px solid var(--color-field-border);
+}
+
+.plainHead th {
+  background: var(--color-section-bg);
+  color: #2e3540;
+  border-left-color: transparent;
+}
+
+.currentRow td {
+  background: var(--color-row-highlight-bg);
+  color: var(--color-row-highlight-text);
+}
+
+.numCell {
+  background: var(--color-field-value-readonly-bg);
+}
+
+.readonlyCell {
+  background: var(--color-field-value-readonly-bg);
+}
+
+.currentRow .readonlyCell,
+.currentRow .numCell {
+  background: var(--color-row-highlight-bg);
+}
+
+.checkCell {
+  text-align: center;
+}
+
+.checkCell input {
+  margin: 0;
+  width: 13px;
+  height: 13px;
+}
+
+.editCell.editCell {
+  padding: 0;
+}
+
+.cellInput {
+  display: block;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  padding: 0 3px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  line-height: 20px;
+}
+
+.cellInput:focus {
+  background: var(--color-field-focus-bg);
+}
+
+.cellInput:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.lookupCell {
+  width: 100%;
+  height: 20px;
+  border: 0;
+  background: transparent;
+}
+
+.rowTools {
+  display: flex;
+  gap: 6px;
+  padding: 1px 0 0 6px;
+}
+
+.rowTool {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-page-text);
+  font: inherit;
+  font-weight: 700;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.rowTool:disabled {
+  color: #6c7889;
+  cursor: default;
+}
+
+.rowTool:focus-visible,
+.rowButton:focus-visible,
+.expander:focus-visible,
+.dateItem:focus-visible,
+.dateSelected:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -1px;
+}
+
+/* --- Enter/Edit HCPCS/CPTs --- */
+
+.hcpcsForm {
+  display: flex;
+  flex-direction: column;
+  max-width: 1400px;
+  margin-inline: auto;
+}
+
+.codesGrid {
+  max-width: 1386px;
+}
+
+.lineForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  width: min(1088px, 100%);
+  margin: 16px 0 0 2.2%;
+  padding: 8px 8px 6px 6px;
+  border: 1px solid var(--color-field-border);
+  background: var(--color-section-bg);
+  min-width: 0;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: minmax(96px, 116px) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 6px;
+  min-height: 20px;
+}
+
+.formRow > label,
+.formRow > span {
+  padding-left: 18px;
+  color: #3e424d; /* t-hcpcs-cpt-2 label */
+  white-space: nowrap;
+}
+
+.formRow > label > span {
+  margin-left: -12px;
+}
+
+.readonlyValue {
+  display: block;
+  height: 19px;
+  padding: 0 4px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 19px;
+  border: 1px solid var(--color-field-border);
+  background: var(--color-field-value-readonly-bg);
+}
+
+.textInput {
+  width: 100%;
+  height: 19px;
+  padding: 0 4px;
+  border: 1px solid var(--color-field-border);
+  border-radius: 0;
+  background: var(--color-field-value-bg);
+  font: inherit;
+  color: var(--color-page-text);
+}
+
+.textInput:focus {
+  background: var(--color-field-focus-bg);
+}
+
+.textInput:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -1px;
+}
+
+.lineGrids {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 580px));
+  gap: 12px 10px;
+  margin: 12px 0 0 2.2%;
+}
+
+.boxGrid {
+  padding: 6px 6px 4px;
+  border: 1px solid var(--color-field-border);
+  background: var(--color-section-bg);
+}
+
+/* --- Provider tab --- */
+
+.providerForm {
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+  gap: 12px 16px;
+  align-items: start;
+}
+
+.checkStrip {
+  grid-column: 1 / -1;
+  width: min(520px, 100%);
+  border-collapse: collapse;
+  background: var(--color-grid-row-bg);
+  border: 1px solid var(--color-field-border);
+}
+
+.checkStrip th,
+.checkStrip td {
+  padding: 0 6px;
+  height: 20px;
+  text-align: left;
+  font-weight: 400;
+  border-top: 1px solid var(--color-field-border);
+}
+
+.checkStrip th {
+  background: var(--color-section-bg);
+}
+
+.providerBlocks {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 8px;
+  border: 1px solid var(--color-field-border);
+  background: var(--color-section-bg);
+}
+
+.providerBlock .formRow {
+  grid-template-columns: minmax(150px, 180px) minmax(0, 1fr);
+}
+
+.otherProviders {
+  align-self: start;
+}
+
+/* --- Check Abstract --- */
+
+.checkList {
+  max-width: 1316px;
+  margin: 6px auto 0;
+}
+
+.flag {
+  display: inline-block;
+  width: 9px;
+  height: 12px;
+  background: #b7282e;
+  clip-path: polygon(0 0, 100% 15%, 100% 60%, 30% 50%, 30% 100%, 0 100%);
+}
+
+.groupRow td,
+.groupRow th {
+  background: var(--color-grid-header-bg);
+  color: var(--color-grid-header-text);
+}
+
+.groupName {
+  text-align: left;
+  font-weight: 700;
+  position: static;
+}
+
+.expander {
+  width: 16px;
+  height: 14px;
+  padding: 0;
+  border: 1px solid var(--color-button-border);
+  background: var(--color-button-bg);
+  font: inherit;
+  line-height: 12px;
+}
+
+.infoDot {
+  display: inline-grid;
+  place-items: center;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #2b4fa0;
+  color: #e8eefb;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* --- Projects / Special Studies --- */
+
+.projectsGrid {
+  width: 84%;
+  margin-left: 8%;
+}
+
+.commentBox {
+  width: min(582px, 100%);
+  margin: 18px 0 0 9%;
+}
+
+.commentRow {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  border: 1px solid var(--color-field-border);
+  border-top: 0;
+}
+
+.commentRow:first-of-type {
+  border-top: 1px solid var(--color-field-border);
+}
+
+.commentRow label {
+  padding: 0 4px;
+  background: var(--color-field-label-bg);
+  color: var(--color-field-label-text);
+}
+
+.commentRow .textInput {
+  border: 0;
+  border-left: 1px solid var(--color-field-border);
+}
+
+.studies {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.studies .boxGrid {
+  width: min(645px, 100%);
+}
+
+/* --- ABS Inquiries --- */
+
+.inquiryTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.dateBox {
+  width: min(370px, 100%);
+  padding: 4px 6px;
+  border: 1px solid var(--color-field-border);
+  background: var(--color-section-bg);
+}
+
+.includeBox {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 1px 10px;
+  margin: 0;
+  padding: 0 6px 2px;
+  border: 1px solid var(--color-field-border);
+  background: var(--color-field-value-bg);
+}
+
+.includeBox legend {
+  padding: 0 4px;
+  text-align: center;
+}
+
+.includeBox label {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.resultGrid {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.tasksGrid {
+  margin-top: 14px;
+}
+
+.rowButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+}
+
+/* --- Summary --- */
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.titleButton.titleButton {
+  height: 14px;
+  min-width: 0;
+  margin-left: 6px;
+  padding: 0 4px;
+  font-size: 11px;
+  line-height: 12px;
+  vertical-align: 1px;
+}
+
+@media (max-width: 1023px) {
+  .lineGrids,
+  .providerForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .projectsGrid,
+  .commentBox {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .versionRow .labelBox,
+  .versionBox,
+  .sourceBox {
+    width: 100%;
+  }
+
+  .reasonBox {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding-left: 8px;
+  }
+
+  .formRow > label,
+  .formRow > span {
+    padding-left: 4px;
+  }
+
+  .gridScroll table {
+    min-width: 640px;
+  }
+}

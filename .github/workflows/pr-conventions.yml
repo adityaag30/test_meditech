@@ -1,0 +1,42 @@
+# Naming-only PR gate. Deliberately does NOT install deps, build, or run the
+# test/lint sweep — those stay on-demand (`./scripts/verify.sh`) and in the
+# local pre-commit / pre-push hooks, so this job finishes in seconds and never
+# becomes the thing people wait on to merge.
+#
+# It exists because `main` is squash-merged: the PR TITLE becomes the permanent
+# commit message, and nothing else checks it.
+name: PR conventions
+
+on:
+  pull_request:
+    # `edited` matters: a title fixed after review must re-run the check,
+    # otherwise the stale red (or stale green) is what reviewers see.
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  naming:
+    name: PR title and branch name
+    # CI_USE_DEPOT=true (an org variable, any letter case) moves this job to Depot's runners; otherwise GitHub's.
+    runs-on: ${{ vars.CI_USE_DEPOT == 'true' && 'depot-ubuntu-24.04' || 'ubuntu-latest' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Only scripts/check_naming.sh is needed; skip the history.
+          fetch-depth: 1
+
+      - name: Check PR title
+        # Passed through the environment, never interpolated into the script
+        # body: a PR title is attacker-controlled text and `${{ }}` inside `run`
+        # would splice it straight into the shell.
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: ./scripts/check_naming.sh pr-title "$PR_TITLE"
+
+      - name: Check branch name
+        env:
+          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: ./scripts/check_naming.sh branch "$PR_BRANCH"

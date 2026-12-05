@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Contract for keyboards.json at the repo root: every keyboard shortcut this environment implements, and every one it deliberately does not. csync's keyboard_shortcuts check reads it, verifies each claim against the source, and compares the whole list against what the real product documents.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "rl",
+    "product",
+    "shortcuts"
+  ],
+  "properties": {
+    "rl": {
+      "type": "string",
+      "pattern": "^(multi_)?rl[_-][a-z0-9][a-z0-9_-]*$",
+      "description": "This environment's own repository name, e.g. \"rl_monday\". Filled in by the generator and not edited afterwards: it is the stable identity every tool keys on, and unlike project_name it is unique \u2014 several environments share project_name \"rl_irctc\".",
+      "examples": [
+        "rl_monday",
+        "rl_servicenow",
+        "multi_rl_salesforce_platform"
+      ]
+    },
+    "product": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The real product this environment imitates, written as you would search for it (e.g. \"monday.com\", \"SAP Sales Cloud\"). The generator seeds it from the display name; correct it to whatever the product's own documentation calls itself, because it is what the documented shortcut reference is looked up and cached under. Distinct from \"rl\": several environments may clone one product, and they share its reference.",
+      "examples": [
+        "monday.com",
+        "ServiceNow",
+        "Mailchimp"
+      ]
+    },
+    "shortcuts": {
+      "type": "array",
+      "description": "One entry per shortcut the product has, whether or not this environment implements it. An entry that is absent says nothing; an entry with implemented:false says a decision was made.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "keys",
+          "action"
+        ],
+        "properties": {
+          "keys": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The chord, written however the product's own documentation writes it. Cmd+K, \u2318K, mod+k and Ctrl+K are folded to one spelling before anything is compared. Use 'mod' for the portable modifier \u2014 Cmd on macOS, Ctrl elsewhere \u2014 which is what (e.metaKey || e.ctrlKey) implements.",
+            "examples": [
+              "mod+k",
+              "Cmd+Shift+P",
+              "shift+ArrowDown",
+              "?"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What pressing it does, in the product's own words.",
+            "examples": [
+              "open search",
+              "command palette",
+              "extend selection"
+            ]
+          },
+          "implemented": {
+            "type": "boolean",
+            "default": true,
+            "description": "true is a promise: the check looks for a binding in the source and FAILS if it finds none. false says this environment deliberately does not have it, and then 'reason' is required."
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Required when implemented is false. Why this environment leaves the shortcut out. An omission on purpose is fine; an unexplained one fails, because from outside it cannot be told from an oversight."
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "implemented": {
+                  "const": false
+                }
+              },
+              "required": [
+                "implemented"
+              ]
+            },
+            "then": {
+              "required": [
+                "reason"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

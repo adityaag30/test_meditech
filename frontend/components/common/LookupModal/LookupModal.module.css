@@ -1,0 +1,168 @@
+.search {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 6px auto 30px;
+  max-width: 560px;
+}
+
+.searchLabel {
+  flex: none;
+}
+
+.searchInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 496px;
+  height: 20px;
+  padding: 0 3px;
+  border: 1px solid var(--color-field-border);
+  border-radius: 0;
+  background: var(--color-field-value-bg);
+}
+
+.searchInput:focus {
+  background: var(--color-field-focus-bg);
+}
+
+.table {
+  width: fit-content;
+  min-width: min(430px, 100%);
+  max-width: 100%;
+  margin: 0 auto;
+  border: 1px solid var(--color-field-border);
+  overflow-x: auto;
+}
+
+.headerRow,
+.row {
+  display: grid;
+  grid-template-columns: var(--lookup-cols);
+  gap: 1px;
+}
+
+.headerRow {
+  background: var(--color-field-border);
+}
+
+.headerCell {
+  padding: 0 3px;
+  background: var(--color-grid-header-bg);
+  color: var(--color-grid-header-text);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--color-field-border);
+  cursor: default;
+}
+
+.row {
+  background: var(--color-field-border);
+}
+
+.cell {
+  min-width: 0;
+  padding: 0 3px;
+  background: var(--color-grid-row-bg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.activeRow .cell,
+.activeRow .checkCell {
+  background: var(--color-row-highlight-bg);
+  color: var(--color-row-highlight-text);
+}
+
+.checkCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-grid-row-bg);
+}
+
+.headerRow .checkCell {
+  background: var(--color-grid-header-bg);
+}
+
+.headerRow .checkCell input {
+  margin: 0;
+}
+
+.fakeCheck {
+  width: 13px;
+  height: 13px;
+  border: 1px solid #5b6672;
+  background: #eef1f4;
+}
+
+.checked {
+  background:
+    no-repeat center / 11px 11px
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M2 6l3 3 5-6' fill='none' stroke='%231d3157' stroke-width='2'/></svg>"),
+    #eef1f4;
+}
+
+.noMatches {
+  margin: -4px 0 0;
+  text-align: center;
+  color: #2d3f55;
+}
+
+.status {
+  min-height: 20px;
+  margin: var(--space-3) 0 0;
+  text-align: center;
+}
+
+.iconCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-grid-row-bg);
+}
+
+.activeRow .iconCell {
+  background: var(--color-row-highlight-bg);
+}
+
+/* Round entry-information icon at the start of each row (HCPCS/CPT, Modifier lookups). */
+.infoIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #2f5b9a;
+  color: #f3f6fa;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.detail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px auto 0;
+  max-width: 830px;
+}
+
+.detailBlock {
+  flex: 1 1 360px;
+  max-width: 420px;
+  border: 1px solid var(--color-field-border);
+}
+
+.mainBody {
+  min-width: 0;
+}

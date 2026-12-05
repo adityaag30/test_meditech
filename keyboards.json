@@ -1,0 +1,17 @@
+{
+  "$schema": "./keyboards.schema.json",
+  "rl": "rl_irctc",
+  "product": "MEDITECH Expanse",
+  "shortcuts": [
+    {
+      "keys": "F9",
+      "action": "open the lookup list for the current field",
+      "implemented": true
+    },
+    {
+      "keys": "alt+ArrowDown",
+      "action": "open the lookup list for the current field",
+      "implemented": true
+    }
+  ]
+}

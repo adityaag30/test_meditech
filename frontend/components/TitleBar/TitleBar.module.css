@@ -1,0 +1,184 @@
+.bar {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  height: var(--size-titlebar-h);
+  background: var(--color-titlebar-bg);
+  color: var(--color-titlebar-text);
+}
+
+.logo {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-logo-w);
+  border-right: 1px solid #3a3637;
+  color: var(--color-titlebar-text);
+  text-decoration: none;
+}
+
+.logoTile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: var(--color-logo-tile);
+  color: var(--color-logo-text);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.logoLabel {
+  margin-top: 2px;
+  font-size: var(--font-size-header-label);
+  line-height: var(--line-height-header-label);
+  font-weight: var(--font-weight-header-label);
+  white-space: nowrap;
+}
+
+.title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--space-3);
+  align-self: center;
+  font-size: var(--font-size-title);
+  line-height: var(--line-height-title);
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.title b,
+.title strong {
+  font-weight: var(--font-weight-title);
+}
+
+.compactMenu {
+  display: none;
+  align-items: center;
+  padding: 0 var(--space-2);
+}
+
+.tiles {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: var(--size-titlebar-tile-w);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-tile);
+  background: var(--color-titlebar-tile);
+  color: var(--color-titlebar-label);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tile + .tile {
+  margin-left: 1px;
+}
+
+.tile:last-child {
+  width: 60px;
+}
+
+.tile:hover:not(:disabled) {
+  background: var(--color-titlebar-tile-hover);
+  color: var(--color-titlebar-text);
+}
+
+.tile:disabled {
+  cursor: default;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  color: #d9d7d8;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 20px;
+  padding: 0 3px;
+  border-radius: 10px;
+  background: var(--color-avatar-bg);
+  color: var(--color-avatar-text);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tileLabel {
+  font-size: var(--font-size-header-label);
+  line-height: var(--line-height-header-label);
+  font-weight: var(--font-weight-header-label);
+}
+
+@media (max-width: 1023px) {
+  .compactMenu {
+    display: flex;
+  }
+}
+
+@media (max-width: 767px) {
+  .logo {
+    width: 56px;
+  }
+
+  /* Kept for assistive tech: it is the link's name. */
+  .logoLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .bar {
+    height: auto;
+    min-height: var(--size-titlebar-h);
+  }
+
+  .title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 14px;
+    line-height: 17px;
+    white-space: normal;
+  }
+
+  .optional {
+    display: none;
+  }
+
+  .tile {
+    width: 44px;
+  }
+
+  .tile:last-child {
+    width: 48px;
+  }
+
+  .tileLabel {
+    font-size: 11px;
+  }
+}
