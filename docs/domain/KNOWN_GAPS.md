@@ -27,23 +27,35 @@ indistinguishable from an open one.
 
 ## Open gaps
 
-- **`submission-desktop-partial`** — Submission Management Desktop: Workload, Summary, Submission
-  File, Check Error List, Halt / Purge Submissions, Check Abstract, ABS Inquiries, Batch
-  (Un)finalize, Reg Info, Echart, EMR, Reports and Preferences are disabled; the Saved Worklist, File
+- **`scroll-arrows-macos`** — Lists marked `scroll-rail` draw the scroll column everywhere, but the
+  ▲/▼ buttons from `styles/controls.css` render only in Chrome on Windows / Linux; Chrome on macOS
+  draws no scrollbar buttons. Area: [`../DOMAIN_NOTES.md`](../DOMAIN_NOTES.md). Noticed 2026-12-06.
+  Platform limit.
+- **`person-lookup-filter`** — Person Lookup Filter / Remove Filter stay disabled: the recording shows
+  Filter enabled but never uses it. Area: [`record-locator.md`](record-locator.md). Noticed 2026-12-06.
+  Not observed in the recordings.
+
+- **`submission-desktop-partial`** — Submission Management Desktop: the rail functions other than
+  Home, Worklist and Single Mode are drawn as recorded (dark / dim) but are inactive; Add, Remove,
+  Save Selected to New List and Save All to New List are drawn but save nothing (no saved-list
+  write path); account check boxes only count the selection. The Saved Worklist, File
   Format and Check Errors List lookups and the recorded toast are not built; Print List is
-  disabled; Viewed/Worked and Selected list tabs are disabled. Provider / user pickers use the
-  shared "Person Lookup" title rather than "MIS Provider Lookup" / "ABS Worklist User Lookup".
+  disabled; Viewed/Worked and Selected list tabs are disabled. Assigned User still opens the shared
+  "Person Lookup" rather than "ABS Worklist User Lookup". The saved criteria's facility list starts
+  empty (the recording shows every facility checked).
   Single Mode opens the account on the Coder Desktop route. Assigned User and Worklist Status
   criteria have no data source (Assigned User matches nothing; every account is "Unassigned").
   Area: [`submission-statistics.md`](submission-statistics.md). Noticed 2026-12-05. Not shown in
   enough detail in the recordings.
-- **`selection-file-partial`** — Compile Selected Accounts: Group Fields and Reports tabs, Copy from
-  Selection / Worklist, List Status, Halt Background Selection Files, Recheck, Edit a Sort and
+- **`selection-file-partial`** — Compile Selected Accounts: the Group Fields tab, List Status and
+  Halt Background Selection Files are drawn enabled (as recorded) but are inactive — their screens
+  were never shown; the Reports tab, Copy from Selection / Worklist, Recheck, Edit a Sort and
   Insert a Key are disabled; compiles run synchronously and Device is always "No Response".
   Area: [`submission-statistics.md`](submission-statistics.md). Noticed 2026-12-05. Not exercised in
   the recordings.
-- **`statistics-desktop-partial`** — Abstracting Statistical Desktop: Specialty, Coder, Worklist
-  User, Worklist Status and Provider dimensions, Summary, Productivity, Preferences, Print/Download
+- **`statistics-desktop-partial`** — Abstracting Statistical Desktop: the Specialty, Coder, Worklist
+  User, Worklist Status and Provider tabs are drawn enabled (as recorded) but select nothing (no
+  grouping data for them); Summary, Productivity, Preferences, Print/Download
   and Download/Display Details are disabled. Date buckets use the UTC registration date, not the
   facility's local day. Area: [`submission-statistics.md`](submission-statistics.md).
   Noticed 2026-12-05. No data source / not exercised in the recordings.
@@ -57,15 +69,18 @@ indistinguishable from an open one.
   Preview produces output. Inferred, not observed: the portion label "<account> <type>", the
   productivity columns (the supervisor relationship is not modelled, so the Supervisor list does
   not filter rows), the Signed Out report columns, and the pending-request sign-out / cancel cells.
+  The Supervisor / Person lookups list the fictional staff, not the people named in the recording
+  (real identities are never seeded).
   Area: [`record-locator.md`](record-locator.md). Noticed 2026-12-05. Not observed in the recordings.
 - **`mrm-report-prompts-partial`** — MRM report prompts record the run but produce no report output
   (no preview was recorded; the scan / folder / form-audit data they read is not in the database,
   so every run answers "No records found."). Unknowns: the full Report Type lists (Folder/User
   shows FOLDER / USER, Current Scan Status SCAN FORMS / ASSIGN FORM ID — only the values seen);
-  Include Trailer Summary Report is offered as Y/N; Activity Type is free text; Restrict to is greyed
-  for Activity by SCAN STATUS; the Question dialog's Birth Sex is asked but not applied to the
-  patient search. Edit Report Schedule shows only the General Info tab read-only (Run Date/Time,
-  Action, Save and View Report Criteria are greyed, as in the footage); Print's printer list and
+  Include Trailer Summary Report is offered as Y/N; Activity Type is free text; Restrict to stays
+  editable for every Activity by and uses the Scan Station Lookup unless USER is chosen (the lookup
+  behind SCAN STATUS was not recorded); the Question dialog's Birth Sex is asked but not applied to the
+  patient search. Edit Report Schedule shows only the General Info tab read-only (Run Date/Time
+  and Action tabs are not selectable; Save and View Report Criteria are greyed, as in the footage); Print's printer list and
   Archive panel were not built. The window's glyph row (help, link, lock, mail, warning) is
   decorative. Area: [`mrm-reports.md`](mrm-reports.md). Noticed 2026-12-05. Not observed in the recordings.
 - **`registration-management-partial`** — Registration Management: Soc Sec Num, Soundex Name and
@@ -73,15 +88,19 @@ indistinguishable from an open one.
   after the Registration Type / Patient / Account prompts (no registration is created — the footage
   never completes one). On the account screen only FPOC → Accessibility is shown; the other section
   tabs and the FPOC sub-tab are disabled and the answers are read only. Function-menu items with no
-  observed behaviour (Schedule, Pre-Register, Express, Transfer … Reports) are inactive, so they
-  draw greyed where the footage shows them dark. Home worklist rows open nothing and their Last
+  observed behaviour (Schedule, Pre-Register, Express, Transfer … EMR) are inactive, so they
+  draw greyed where the footage shows them dark; Reports is drawn dark but is inactive. Select
+  Account in the lookup's Visit Data view returns to the Account Identifier prompt (as recorded). Home worklist rows open nothing and their Last
   Accessed / Status cells are empty (as recorded). The facility in the title is fixed to `MCHL`.
   No Main Menu entry leads here (see `main-menu-unknown-submenus`). Area:
   [`registration.md`](registration.md). Noticed 2026-12-06. Not observed in the recordings.
 - **`grouper-routines-partial`** — Load ABS DRG Update File records the load but shows no
   download / load progress (not in the recording); WEB versions before the Earliest Version cannot
   be loaded (422). The CC Exclusion and GEMs reports stop after Print Destination (runs are
-  recorded, no report output). GEMs Overrides and Change Code are disabled; the GEMs View
+  recorded, no report output). GEMs Overrides opens the same From / To + code form under a
+  "GEMs Override" heading (the recording shows nothing beyond that form); Change Code is disabled;
+  the GEMs Grouper Versions lookup keeps its Search field (the recording's lookup was empty, so its
+  search behaviour is unknown); the GEMs View
   mapping grid layout was not observed (the recording's lookup showed "No matches found"; the seed
   has 42 → 43 diagnosis GEMs, procedure files are empty). Test Case Print is disabled and the
   grouper is a simplified MS-DRG subset (`test_patient_grouper.py`). Scheduled Submission Files have
@@ -93,28 +112,41 @@ indistinguishable from an open one.
   only; ABS Parameters Report and "Default Disch Dispositions" are disabled; the encoder report
   stops after Print Destination ("Report output is unavailable."). The Facility list +/× tools are
   greyed; list rows are added through their lookup, not inline. Query help icons are not drawn;
-  Echart Documents are read only. Area: [`parameters.md`](parameters.md). Noticed 2026-12-05.
-  Not observed in the recording.
+  Echart Documents are read only. The Main record's Dictionary History shows the recorded columns
+  "Default Most Responsible Provider Type" / "Default Admit Provider Type" nowhere: those two
+  fields are not stored. The ABS Fin. Class Override view has no Patient Class list (override
+  dates are stored per facility, not per patient class). Area: [`parameters.md`](parameters.md).
+  Noticed 2026-12-05. Not observed in the recording.
 - **`capacity-recalc-result`** — Recalculate Capacity stores its rows but no result screen is
-  shown; OK returns to Other Productivity Statistics. DateModal does not grey days before Begin
-  Date. On the statistics rail only Coder Capacity and Recalculate Capacity open screens; Yearly
-  and Detail go to the statistical desktop and the rest are disabled. Area:
+  shown; OK returns to Other Productivity Statistics. On the statistics rail only Coder Capacity
+  and Recalculate Capacity open screens; Yearly and Detail go to the statistical desktop and the
+  rest are disabled. Other Productivity Statistics fills Current Capacity from the coder's weekly
+  capacity where the recording leaves it blank. Area:
   [`routines.md`](routines.md). Noticed 2026-12-05. Not observed in the recording.
 - **`abs-conversion-partial`** — Load File Save only records the volume (status Saved); no file
   is read, so read counts stay empty. The Errors / Validation compiled list layout was not
   observed (a summary row is drawn). The Validation provider / patient class / registration
   service lists are inert. View Abstract, Parameters, Specification, Single Mode and Failure Report
   are disabled. The Initialize OK label is unreadable in the footage. Seeded volumes replace the
-  empty grid in the recording. The shared ErrorDialog clips long lines. Area:
+  empty grid in the recording. Area:
   [`routines.md`](routines.md). Noticed 2026-12-05. Not observed.
+- **`shared-dialog-gaps`** — Print Destination: Print, Download, Mail and Archive only change
+  the Printer value; the printer-selection list and archive panel seen in the footage (~00:11:03,
+  ~00:11:07 of the transfer-to-permanent-storage recording) are not built (their contents and
+  triggers are unreadable). Preferences / Refresh, and Schedule where a report has no schedule,
+  are drawn as in the product but do nothing. The context-strip clock omits the "EDT" zone suffix
+  (zone labels are not shown). Area: `frontend/components/common/` (no route of its own).
+  Noticed 2026-12-06. Not observed in the recordings.
 - **`mass-edit-filter-rfv`** — the "Filter Reason For Visit Dx Codes" edit option has no panel
   and Save stays disabled for it. Send Message offers only "Yes - Always Send" and "No". Area:
   [`routines.md`](routines.md). Noticed 2026-12-05. Not observed in the recording.
 - **`coder-desktop-unbuilt-functions`** — Coder Desktop function menu items other than Home, Single
   Mode, Summary, Edit / Check Abstract, Projects, Special Studies, ABS Inquiries, History, Record
-  Inquiry and Reg Info are drawn disabled (Workload, Worklist, View Abstract, Batch (Un)Finalize, Fix Event,
-  Forms, Charge Txns, Echart, EMR, Patient Accounting, Reports, Addl Functions, Forms Management,
-  Preferences). The recording shows Reports → Ignored/Late Edits Report and Preferences → ABS User
+  Inquiry, Reg Info and Reports have no screen (Workload, Worklist, View Abstract, Batch (Un)Finalize,
+  Fix Event, Forms, Charge Txns, Echart, EMR, Patient Accounting, Addl Functions, Forms Management,
+  Preferences): they are drawn enabled or dim per screen as recorded but are inactive. Reg Info's
+  Demo/Emplr, Prof Contacts, Guarantor and Provider tabs show an empty-state line (their layouts
+  were never shown); Insurances and Visit show the account's own fields. The recording shows Reports → Ignored/Late Edits Report and Preferences → ABS User
   Preferences, which have no page in the scope. Opening a worklist from the Home tree was never
   shown; rows only select. Area: `domain/coder-desktop.md`. Noticed 2026-12-06.
 - **`coder-desktop-abstract-partial`** — abstract session parts not built. Edit Abstract tabs
@@ -146,13 +178,15 @@ indistinguishable from an open one.
 - **`dictionary-desktop-setup-gaps`** — Readmission, Referral Source, Special Study, Submission Schedule,
   ABS User Preferences, ABS Worklist Group, ABS Worklist, Custom Output. Area: `domain/dictionaries.md`.
   Noticed 2026-12-05.
-  - Readmission, Referral Source, Special Study, Submission Schedule and Custom Output have no entries (every
-    recorded lookup answered "No matches found"), so their record screens were never seen with values.
+  - Readmission, Special Study, Submission Schedule and Custom Output have no entries (every recorded lookup
+    answered "No matches found"), so their record screens were never seen with values. Referral Source (also
+    "No matches found" in the recording) carries 11 representative sources so its screens can be used.
   - Tabs never opened in the recording are shown disabled: Submission Schedule Screen / Create, ABS Worklist
     Criteria / Group Fields, ABS User Preferences Coder Desktop / Submission Desktop / Statistical Desktop.
     The action panel's "Reset Users" (User Preferences) is offered greyed; its routine was not recorded.
-  - User Preferences: the recording shows no prompt for a person without a record, so only the eight seeded
-    users have one; picking anyone else answers with the not-found error. The menu should open the
+  - User Preferences: the recording shows no prompt for a person without a record, so only the nine seeded
+    users (including KTE3659, the person picked in the recording) have one; picking anyone else answers with
+    the not-found error. The menu should open the
     dictionary in Edit (`?mode=edit`), as recorded.
   - Submission Schedule Audit: the printed audit was never shown. It prints the Summary columns of the
     entries with dictionary transactions in the From / Thru window; "Run" has no run log to read, so Run
@@ -237,7 +271,6 @@ indistinguishable from an open one.
   - The `?q=` class qualifier is lost on the History Back link.
   - In the s4 report, the list names (Blue Cross / Employee Health) do not match the seeded class names. Unexplained.
   - The cost-weight form's left inset is approximate.
-  - The ErrorDialog clips long messages at its 260 px width.
   - Cost weights other than DRG 001 are derived from base weights, not copied from CMS tables.
 
   Area: [`dictionaries.md`](dictionaries.md). Noticed 2026-12-05. Not observed in the recordings, or values were unreadable.
@@ -302,3 +335,8 @@ indistinguishable from an open one.
   exercised in the footage: Recent / Frequent list launched items, Subdivisions reopens the session
   prompt, and the prompt's Cancel simply closes it. Area: [`main-menu.md`](main-menu.md).
   Noticed 2026-12-06. Behaviour inferred from labels.
+- **`dictionary-unrecorded-tabs`** — tabs whose content never appears in the recording stay greyed:
+  Grouper "Payer Specific Info", HCPCS/CPT "Code Edits and ASC Groups", Product Line Rule "Map Criteria" /
+  "Selection", ABS Worklist "Criteria" / "Group Fields", ABS User Preferences desktop tabs (the product
+  draws them enabled). Grouper lookup's "Payer" sort key is not offered (no payer sort in the entries
+  API). Area: [`dictionaries.md`](dictionaries.md). Noticed 2026-12-06.

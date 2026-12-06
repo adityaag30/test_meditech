@@ -82,7 +82,8 @@ export function EntryLookup({
   onConfirm,
 }: EntryLookupProps) {
   const lookup: LookupDef = { ...(getLookup(slug) ?? standardLookup), ...override };
-  const keys = attrKeys(lookup);
+  const dimmedAttr = lookup.dimmedAttr;
+  const keys = Array.from(new Set([...attrKeys(lookup), ...(dimmedAttr ? [dimmedAttr] : [])]));
   const dateKeys = new Set(
     [...lookup.columns, ...(lookup.multiColumns ?? []), ...(lookup.nameColumns ?? [])].flatMap((c) =>
       typeof c !== "string" && c.kind === "date" ? [c.attr] : [],
@@ -147,6 +148,7 @@ export function EntryLookup({
         return row;
       }}
       columns={columnsFor}
+      rowDimmed={dimmedAttr ? (r) => r[`attr:${dimmedAttr}`] === "True" : undefined}
       getId={(r) => r.id}
       onConfirm={onConfirm}
     />

@@ -1,8 +1,17 @@
 """Utility functions and helpers for database seeding."""
 
 import random
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Any
+from zoneinfo import ZoneInfo
+
+# The product shows wall-clock times in US Eastern (EDT in summer, EST in winter); the DB stores naive UTC.
+PRODUCT_TZ = ZoneInfo("America/New_York")
+
+
+def eastern_to_utc(local: datetime) -> datetime:
+    """Naive US Eastern wall-clock time (DST-aware) → naive UTC."""
+    return local.replace(tzinfo=PRODUCT_TZ).astimezone(timezone.utc).replace(tzinfo=None)
 
 
 class SeederContext:

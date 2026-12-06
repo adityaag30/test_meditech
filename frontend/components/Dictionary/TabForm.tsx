@@ -24,7 +24,7 @@ export function TabForm({ tab, ...values }: FormValues & { tab: TabDef }) {
 }
 
 function FormSection({ form, ...values }: FormValues & { form: TabFormDef }) {
-  const style = form.formWidth ? ({ "--form-width": `${form.formWidth}px` } as CSSProperties) : undefined;
+  const style = form.formWidth ? ({ "--form-width": String(form.formWidth) } as CSSProperties) : undefined;
   return (
     <div className={`${styles.form} ${form.formWidth ? styles.formCentered : ""}`} style={style}>
       {form.intro ? (

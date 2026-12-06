@@ -76,7 +76,7 @@ function HierarchyLevel({
       <p id={labelId} className={styles.levelHeader}>
         {label}
       </p>
-      <ul className={styles.list} aria-labelledby={labelId}>
+      <ul className={`${styles.list} scroll-rail`} aria-labelledby={labelId}>
         {options.length === 0 ? <li className={styles.empty} aria-hidden="true" /> : null}
         {options.map((option) => (
           <li key={option}>

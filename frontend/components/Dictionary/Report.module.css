@@ -9,9 +9,12 @@
   color: var(--color-page-text);
 }
 
+/* The product's column sits right of centre (code-edit 00:23:… x≈699 video at 1920). */
 .wide {
   gap: 10px;
   width: min(100%, 545px);
+  margin-left: max(0px, calc(50% - 272px + 2.6%));
+  margin-right: auto;
 }
 
 .compact {
@@ -103,6 +106,11 @@
   cursor: pointer;
 }
 
+/* The focused group's chosen option is drawn on the green active-field fill. */
+.option:has(input:checked:focus) {
+  background: var(--color-field-focus-bg);
+}
+
 .option input:focus-visible {
   outline: 2px solid var(--color-focus-ring);
   outline-offset: 1px;
@@ -147,7 +155,7 @@
 }
 
 .listBox {
-  width: min(100%, 290px);
+  width: min(100%, var(--list-width, 290px));
 }
 
 .listWide {
@@ -156,6 +164,9 @@
 
 .listHeader {
   padding: 0 16px 2px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   line-height: 19px;
   text-align: center;
 }
@@ -165,10 +176,9 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  overflow-y: auto;
+  overflow-y: scroll;
   background: var(--color-field-value-readonly-bg);
   border: 1px solid var(--color-field-border);
-  scrollbar-gutter: stable;
 }
 
 .listRows > li {
@@ -240,15 +250,14 @@
 /* --- From / Thru --- */
 .range {
   display: grid;
-  gap: 1px;
+  grid-template-columns: max-content minmax(0, var(--range-input-width, 256px));
+  align-items: center;
+  gap: 1px 6px;
   width: 100%;
 }
 
 .rangeRow {
-  display: grid;
-  grid-template-columns: 128px minmax(0, 256px);
-  align-items: center;
-  column-gap: 6px;
+  display: contents;
 }
 
 .rangeLabel {
@@ -264,7 +273,7 @@
     margin-top: 8px;
   }
 
-  .rangeRow {
+  .range {
     grid-template-columns: minmax(0, 1fr);
   }
 }

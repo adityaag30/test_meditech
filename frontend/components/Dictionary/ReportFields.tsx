@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { LookupField } from "@/components/common/LookupField";
 import type { RadioDef } from "@/lib/dictionaries/types";
 import styles from "./Report.module.css";
@@ -39,6 +39,9 @@ export function RadioGroup({
 
 const VISIBLE_ROWS = 5;
 
+/** Default box width: 290 px, widened so a long header stays on one line (≈9.2 px a character at 16 px). */
+const headerFit = (label: string) => Math.max(290, Math.ceil(label.length * 9.2) + 36);
+
 export interface ListItem {
   key: string;
   label: string;
@@ -53,8 +56,11 @@ export function EntryListBox({
   onLookup,
   rowTools,
   wide = false,
+  width,
 }: {
   label: string;
+  /** Box width at 1920 (CSS px). */
+  width?: number;
   items: ListItem[];
   onAdd: (mnemonic: string) => void;
   onRemove: (key: string) => void;
@@ -77,11 +83,14 @@ export function EntryListBox({
   };
 
   return (
-    <div className={`${styles.listBox} ${wide ? styles.listWide : ""}`}>
+    <div
+      className={`${styles.listBox} ${wide ? styles.listWide : ""}`}
+      style={{ "--list-width": `${width ?? headerFit(label)}px` } as CSSProperties}
+    >
       <div className={styles.listHeader} id={headerId}>
         {label}
       </div>
-      <ul className={styles.listRows} aria-labelledby={headerId}>
+      <ul className={`${styles.listRows} scroll-rail`} aria-labelledby={headerId}>
         {items.map((item) => (
           <li key={item.key}>
             <button
@@ -141,7 +150,10 @@ export function RangeFields({
   onChange,
   onLookup,
   label,
+  inputWidth,
 }: {
+  /** Input width at 1920 (CSS px). */
+  inputWidth?: number;
   required: boolean;
   from: string;
   thru: string;
@@ -156,7 +168,10 @@ export function RangeFields({
     ["thru", thruId, "Thru Mnemonic", thru],
   ];
   return (
-    <div className={styles.range}>
+    <div
+      className={styles.range}
+      style={inputWidth ? ({ "--range-input-width": `${inputWidth}px` } as CSSProperties) : undefined}
+    >
       {rows.map(([field, id, text, value]) => (
         <div key={field} className={styles.rangeRow}>
           <label htmlFor={id} className={styles.rangeLabel}>

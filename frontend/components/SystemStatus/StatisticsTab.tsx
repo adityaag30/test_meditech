@@ -30,13 +30,21 @@ export function StatisticsTab({ data }: StatisticsTabProps) {
   const yearly = single(data?.yearly);
   const capacity = single(data?.capacity);
   const desc = col("desc", "Job Description", "24%", (r) => descriptionCell(r, expanded, toggle, true));
-  const fiscal = col("fiscal", "Fiscal Calendar", "9%", (r) => r.job.fiscal_calendar);
-  const plainDesc = col("desc", "Job Description", "20%", (r) => r.job.job_description);
+  // Monthly / Yearly grids carry no Job Description column; their columns share the width evenly.
+  const fiscal = col("fiscal", "Fiscal Calendar", "13%", (r) => r.job.fiscal_calendar);
+  const periodColumns = [
+    { ...COMMON.statsDate, width: "13.5%" },
+    fiscal,
+    { ...COMMON.status, width: "19%" },
+    { ...COMMON.start, width: "18.5%" },
+    { ...COMMON.end, width: "18%" },
+    COMMON.client,
+  ];
   const keyOf = (r: JobRow) => String(r.job.id);
 
   return (
-    <div className={styles.panels}>
-      <section className={styles.section} aria-label="Daily Statistics">
+    <div className={`${styles.panels} ${styles.statGap}`}>
+      <section className={`${styles.section} ${styles.statPanel}`} aria-label="Daily Statistics">
         <StatusGrid
           label="Daily Statistics"
           title="Daily Statistics"
@@ -55,15 +63,15 @@ export function StatisticsTab({ data }: StatisticsTabProps) {
           ]}
         />
       </section>
-      <section className={styles.section} aria-label="Monthly Statistics">
+      <section className={`${styles.section} ${styles.statPanel} ${styles.statNarrow}`} aria-label="Monthly Statistics">
         <StatusGrid
           label="Monthly Statistics"
           title="Monthly Statistics"
-          columns={[COMMON.statsDate, fiscal, plainDesc, COMMON.status, COMMON.start, COMMON.end, COMMON.client]}
+          columns={periodColumns}
           rows={monthly}
           getKey={keyOf}
-          minRows={2}
-          maxRows={3}
+          minRows={5}
+          maxRows={5}
           selected={monthly.length ? 0 : null}
         />
         <Summary
@@ -73,15 +81,15 @@ export function StatisticsTab({ data }: StatisticsTabProps) {
           ]}
         />
       </section>
-      <section className={styles.section} aria-label="Yearly Statistics">
+      <section className={`${styles.section} ${styles.statPanel} ${styles.statNarrow}`} aria-label="Yearly Statistics">
         <StatusGrid
           label="Yearly Statistics"
           title="Yearly Statistics"
-          columns={[COMMON.statsDate, fiscal, plainDesc, COMMON.status, COMMON.start, COMMON.end, COMMON.client]}
+          columns={periodColumns}
           rows={yearly}
           getKey={keyOf}
-          minRows={2}
-          maxRows={3}
+          minRows={1}
+          maxRows={1}
           selected={yearly.length ? 0 : null}
         />
         <Summary
@@ -91,15 +99,15 @@ export function StatisticsTab({ data }: StatisticsTabProps) {
           ]}
         />
       </section>
-      <section className={styles.section} aria-label="Daily Capacity Statistics (All Facilities)">
+      <section className={`${styles.section} ${styles.statPanel} ${styles.statNarrow}`} aria-label="Daily Capacity Statistics (All Facilities)">
         <StatusGrid
           label="Daily Capacity Statistics (All Facilities)"
           title="Daily Capacity Statistics (All Facilities)"
           columns={[COMMON.statsDate, COMMON.status, COMMON.start, COMMON.end, COMMON.client]}
           rows={capacity}
           getKey={keyOf}
-          minRows={3}
-          maxRows={4}
+          minRows={5}
+          maxRows={5}
           selected={capacity.length ? 0 : null}
         />
         <Summary

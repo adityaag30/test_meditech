@@ -27,7 +27,7 @@ export function paginate(rows: PrintedRow[]): PrintedRow[][] {
   let current: PrintedRow[] = [];
   let used = 0;
   rows.forEach((row) => {
-    const cost = row.lines + 1;
+    const cost = row.lines;
     if (current.length && used + cost > LINES_PER_SHEET) {
       sheets.push(current);
       current = [];

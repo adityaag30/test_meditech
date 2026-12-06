@@ -45,7 +45,7 @@ export function ConversionInitialize() {
     }
     // All Databases / All Volumes are checked by the server; outside a conversion system it refuses.
     try {
-      await post({ mode: next, volume: null, disable_mutexes: mutexes === "Yes" });
+      await post({ mode: next, volume: null, disable_mutexes: /^y/i.test(mutexes.trim()) });
       setMode(next);
     } catch (err) {
       setErrors(errorLines(err));
@@ -59,7 +59,7 @@ export function ConversionInitialize() {
     }
     setRunning(true);
     try {
-      await post({ mode, volume, disable_mutexes: mutexes === "Yes" });
+      await post({ mode, volume, disable_mutexes: /^y/i.test(mutexes.trim()) });
       await mutate((key) => typeof key === "string" && key.includes("/api/abs-conversion/"));
       router.push(DESKTOP);
     } catch (err) {
@@ -81,10 +81,20 @@ export function ConversionInitialize() {
       showClock={false}
       context={{}}
       actions={[
-        { id: "initialize", label: "Initialize", href: "/test/abs-conversion-initialize", selected: true },
+        // The desktop's views stay listed, greyed, while the routine runs.
+        { id: "home", label: "Home", disabled: true },
+        { id: "summary", label: "Summary", disabled: true, groupStart: true },
+        { id: "load-file", label: "Load File", disabled: true },
+        { id: "errors", label: "Errors", disabled: true, groupStart: true },
+        { id: "validation", label: "Validation", disabled: true },
+        { id: "view-abstract", label: "View Abstract", disabled: true },
+        { id: "initialize", label: "Initialize", href: "/test/abs-conversion-initialize", selected: true, groupStart: true },
+        { id: "parameters", label: "Parameters", disabled: true, groupStart: true },
+        { id: "specification", label: "Specification", disabled: true },
         { id: "single-mode", label: "Single Mode", disabled: true, groupStart: true },
       ]}
       actionsLabel="ABS Conversion Initialize views"
+      panelWidth={137}
       footer={{
         center: <Button disabled>Failure Report</Button>,
         end: (
@@ -131,10 +141,15 @@ export function ConversionInitialize() {
           <label className={styles.formLabel} htmlFor={`${id}-mutexes`}>
             <span aria-hidden="true">* </span>Disable Mutexes
           </label>
-          <select id={`${id}-mutexes`} className={styles.select} value={mutexes} onChange={(e) => setMutexes(e.target.value)}>
-            <option value="No">No</option>
-            <option value="Yes">Yes</option>
-          </select>
+          <input
+            id={`${id}-mutexes`}
+            className={styles.select}
+            value={mutexes}
+            maxLength={3}
+            autoComplete="off"
+            onChange={(e) => setMutexes(e.target.value)}
+            onBlur={() => setMutexes(/^y/i.test(mutexes.trim()) ? "Yes" : "No")}
+          />
         </div>
         <div className={styles.warning} role="note">
           <p className={styles.warningTitle}>WARNING!</p>
@@ -146,6 +161,12 @@ export function ConversionInitialize() {
           </p>
         </div>
         <table className={`${styles.table} ${styles.readGrid}`}>
+          <colgroup>
+            <col style={{ width: "39.7%" }} />
+            <col style={{ width: "37.5%" }} />
+            <col style={{ width: "10.9%" }} />
+            <col />
+          </colgroup>
           <thead>
             <tr>
               <th scope="col">Read Started</th>
@@ -188,7 +209,7 @@ export function ConversionInitialize() {
           setLookupOpen(false);
         }}
       />
-      <ErrorDialog open={errors !== null} onClose={() => setErrors(null)} lines={errors ?? []} />
+      <ErrorDialog open={errors !== null} onClose={() => setErrors(null)} lines={errors ?? []} width={628} />
     </AppScreen>
   );
 }

@@ -21,6 +21,7 @@ export interface Facility {
   him_dept: string;
   acct_prefix: string;
   active: boolean;
+  is_hospital: boolean;
 }
 
 export interface StaffUser {

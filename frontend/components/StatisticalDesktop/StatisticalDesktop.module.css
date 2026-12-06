@@ -75,9 +75,11 @@
   min-width: 0;
 }
 
+/* Columns snap to the sticky row heading so no partial, headerless day column shows beside it. */
 .gridScroll {
   overflow-x: auto;
   border: 1px solid #8f9aa6;
+  scroll-snap-type: x mandatory;
 }
 
 .grid {
@@ -116,6 +118,7 @@ thead .rowHead {
 }
 
 .colHead {
+  scroll-snap-align: start;
   min-width: 132px;
   text-align: left;
   font-weight: 400;

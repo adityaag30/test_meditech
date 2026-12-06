@@ -37,7 +37,8 @@
   carries `?mrn=` and `?action=sign-out|return|request|cancel-req|inquiry`.
 - **Right panel:** Batch, Single, Worklist | Sign Out, Return, Request, Cancel Req, Check In, Undo
   Chk In, Perm Locs | Outguide, History, Record Inquiry | Reports | EMR. Return / Request / Cancel
-  Req / Record Inquiry are enabled only for a loaded record that has something to act on.
+  Req / Record Inquiry are enabled only for a loaded record that has something to act on. In
+  Batch, Single and Worklist grey out once the records grid has a record.
 - **Batch:** "Sign Out Record Portions To" box (Location / or User, * Date Out = today, Comment,
   Action for Portions Currently Signed Out) over a 13-row Record / Birthdate / Birth Sex / Portion
   / Request grid. An empty Record cell opens the Patient Lookup; choosing a patient opens the
@@ -67,14 +68,17 @@
 
 ## Reports
 
+- **Prompt layout:** framed list boxes, centred as a block in the work area, first entry row focused
+  on entry. Location (Signed Out) and User (Productivity) have no "+ ×" tools; entries are removed
+  by unselecting them in the lookup.
 - **Signed Out Records:** Location / User lists, * Signed Out On/Before (today), * Page Break for
-  New Location/User, Sort By Location/User, Name, Terminal Digit, EMR Number. Preview title
+  New Location/User (Yes / No list field, Yes), Sort By Location/User, Name, Terminal Digit, EMR Number. Preview title
   "Signed Out Records by <sort>", subtitle "Signed Out On/Before MM/DD/YY", grouped by location or
   user, columns Med Rec Num, Name, Portion, Date Out, Days Out, Comment.
-- **Record Locator Productivity:** Supervisor / User lists, * From Date (today − 363 days),
-  * Thru Date. Rows per user: Signed Out, Returned, Requests Entered, Requests Cancelled, Total.
-- OK opens Print Destination; only **Preview** produces output (`/preview?run=<id>`). An empty
-  run prints "No records found." with "Page: 0".
+- **Record Locator Productivity:** Supervisor / User lists, * From Date, * Thru Date (both empty on
+  entry, inputs ≈270 px right after the labels). Rows per user: Signed Out, Returned, Requests Entered, Requests Cancelled, Total.
+- OK opens Print Destination; only **Preview** produces output (`/preview?run=<id>`): a landscape
+  sheet, plain header with one rule under it. An empty run prints "No records found" with "Page: 0".
 
 ## API
 

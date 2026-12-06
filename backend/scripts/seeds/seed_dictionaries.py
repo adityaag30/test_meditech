@@ -1,7 +1,7 @@
 """Seed the dictionary framework: reference catalogs, dictionaries, entries, history.
 
 Idempotent: every row is looked up by its natural key first and only inserted when missing.
-Timestamps are UTC (the recordings show EDT, UTC-4).
+Timestamps are UTC (the recordings show US Eastern wall-clock time, EDT or EST by date).
 """
 
 from __future__ import annotations
@@ -9,20 +9,25 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from typing import Any
 
+from app.config import settings
 from app.models import (
     Dictionary,
     DictionaryEntry,
     DictionaryEntryFacility,
     DictionaryEntryHistory,
     DictionaryQueueStatus,
+    DictionaryReportRun,
     Facility,
     StaffUser,
 )
+from app.schemas.dictionary import ReportCriteria
 from app.services.dictionary_service import index_words
 from app.services.keyset import mnemonic_sort_key, normalize
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from .abstracting_setup_data import ABSTRACTING_SETUP_DICTIONARIES
+from .desktop_setup_data import DESKTOP_SETUP_DICTIONARIES
 from .dictionary_data import (
     ACUTE_FACILITIES,
     CODE_EDITS,
@@ -32,6 +37,7 @@ from .dictionary_data import (
     FILE_FORMATS,
     GROUPER_VERSIONS,
     HOLD_REASONS,
+    HOSPITAL_FACILITIES,
     ICD_A00_A09,
     ICD_HEADERS,
     MDCS,
@@ -39,32 +45,31 @@ from .dictionary_data import (
     STAFF,
     icd_procedures,
 )
-from .abstracting_setup_data import ABSTRACTING_SETUP_DICTIONARIES
-from .desktop_setup_data import DESKTOP_SETUP_DICTIONARIES
 from .interface_data import FILE_FORMAT_ATTRIBUTES, INTERFACE_DICTIONARIES
 from .outpatient_data import OUTPATIENT_DICTIONARIES, VERSION_DICTIONARIES
-from .seed_abstracting_setup import seed_abstracting_setup
-from .seed_access_capacity import seed_access_capacity
-from .seed_check_dictionaries import seed_check_dictionaries
-from .seed_desktop_setup import seed_desktop_setup
-from .seed_drg_dictionaries import seed_drg_dictionaries
-from .seed_interface_dictionaries import seed_interface_dictionaries
 from .risk_adjustment_data import (
     RISK_ADJUSTMENT_DICTIONARIES,
     RISK_ADJUSTMENT_NUMERIC_KEYS,
     RISK_ADJUSTMENT_VERSION_DICTIONARIES,
     code_edit_attributes,
 )
+from .seed_abstracting_setup import seed_abstracting_setup
+from .seed_access_capacity import seed_access_capacity
+from .seed_check_dictionaries import seed_check_dictionaries
+from .seed_desktop_setup import seed_desktop_setup
+from .seed_drg_dictionaries import seed_drg_dictionaries
+from .seed_interface_dictionaries import seed_interface_dictionaries
 from .seed_outpatient_dictionaries import seed_outpatient_dictionaries
 from .seed_risk_adjustment_dictionaries import seed_risk_adjustment_dictionaries
+from .seed_utils import eastern_to_utc
 
 # (local 'MM/DD/YY HH:MM', action, record, user name, changed fields[, client device])
 HistoryItem = tuple[Any, ...]
 
 
 def _utc(local: str) -> datetime:
-    """'MM/DD/YY HH:MM' EDT as shown in the product → naive UTC."""
-    return datetime.strptime(local, "%m/%d/%y %H:%M") + timedelta(hours=4)
+    """'MM/DD/YY HH:MM' US Eastern as shown in the product → naive UTC."""
+    return eastern_to_utc(datetime.strptime(local, "%m/%d/%y %H:%M"))
 
 
 def seed_reference(db: Session) -> dict[str, Any]:
@@ -81,6 +86,7 @@ def seed_reference(db: Session) -> dict[str, Any]:
         if fac is None:
             fac = Facility(mnemonic=mnemonic, name=name, him_dept=dept, acct_prefix=prefix, active=True)
             db.add(fac)
+        fac.is_hospital = mnemonic in HOSPITAL_FACILITIES
         facilities[mnemonic] = fac
     for pos, (queue, seq, last_dict, last_mnem) in enumerate(
         [
@@ -238,7 +244,7 @@ def seed_dictionaries(db: Session, ctx: dict[str, Any]) -> int:
     hold = s.dictionary("hold-reason")
     for i, (mnemonic, name, active, facs) in enumerate(HOLD_REASONS):
         created = datetime(2025, 2, 3, 9 + i % 7, (i * 13) % 60) + timedelta(days=11 * i)
-        hist: list[HistoryItem] = [(created.strftime("%m/%d/%y %H:%M"), "new", "Main", "Okafor,Renata", {"mnemonic": mnemonic, "active": True, "name": name})]
+        hist = [(created.strftime("%m/%d/%y %H:%M"), "new", "Main", "Okafor,Renata", {"mnemonic": mnemonic, "active": True, "name": name})]
         if not active:
             hist.append(("05/19/26 13:05", "edit", "Main", "Thibault,Marisol", {"active": False}))
         s.entry(hold, mnemonic, name, active=active, source="Customer", facilities=facs or ACUTE_FACILITIES, history=hist)
@@ -262,8 +268,37 @@ def seed_dictionaries(db: Session, ctx: dict[str, Any]) -> int:
     seed_risk_adjustment_dictionaries(s)
     seed_abstracting_setup(s)
     seed_desktop_setup(s)
+    _seed_report_runs(s)
     db.flush()
     return s.created
+
+
+# Report runs whose previews the recording shows: (slug, format, criteria overrides, run 'MM/DD/YY HH:MM').
+_REPORT_RUNS: list[tuple[str, str, dict[str, Any], str]] = [
+    ("color-scheme", "Summary", {"active": "all", "include": "all"}, "08/01/26 11:10"),
+    ("hold-reason", "Detail", {"active": "yes", "include": "all"}, "08/01/26 10:52"),
+]
+
+
+def _seed_report_runs(s: _EntrySeeder) -> None:
+    signed_on = s.db.get(StaffUser, settings.current_user_id)
+    if signed_on is None:
+        return
+    for slug, report_format, overrides, local in _REPORT_RUNS:
+        d = s.dictionary(slug)
+        exists = s.db.scalars(
+            select(DictionaryReportRun.id).where(
+                DictionaryReportRun.dictionary_id == d.id, DictionaryReportRun.report_format == report_format
+            )
+        ).first()
+        if exists is None:
+            s.db.add(
+                DictionaryReportRun(
+                    dictionary_id=d.id, version="", criteria=ReportCriteria(**overrides).model_dump(mode="json"),
+                    report_format=report_format, destination="Preview", copies=1, run_by_id=signed_on.id,
+                    run_at=_utc(local),
+                )
+            )
 
 
 def _seed_icd_procedures(s: _EntrySeeder) -> None:

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { FieldGrid } from "@/components/common/FieldGrid";
 import { LookupField } from "@/components/common/LookupField";
 import { yesNo, type YesNo } from "./types";
@@ -58,20 +58,30 @@ export function Fields({
   labelWidth = "max-content",
   valueWidth = "minmax(150px, 1fr)",
   width,
+  leftLabels = false,
+  boxed = false,
+  helpLabels = false,
 }: {
   fields: ParamField[];
   editing: boolean;
   labelWidth?: string;
   valueWidth?: string;
   width?: number;
+  /** Edit mode: labels flush left (Main / Stat Reports) instead of right-aligned. */
+  leftLabels?: boolean;
+  /** Edit mode: rows sit in their own bordered box. */
+  boxed?: boolean;
+  /** Every label carries the (?) field-help marker. */
+  helpLabels?: boolean;
 }) {
   const baseId = useId();
   const style = { width: width ? `min(100%, ${width}px)` : undefined } as CSSProperties;
-  return (
-    <div className={styles.fields} style={style}>
+  const grid = (
+    <div className={styles.fields} style={boxed && editing ? undefined : style}>
       <FieldGrid
         variant={editing ? "plain" : "blue"}
         mode={editing ? "edit" : "view"}
+        className={[editing && leftLabels ? styles.leftLabels : "", helpLabels ? styles.helpLabels : ""].join(" ") || undefined}
         labelWidth={labelWidth}
         valueWidth={valueWidth}
         rows={fields.map((f) => {
@@ -81,7 +91,7 @@ export function Fields({
             id: f.id,
             label: f.label,
             required: f.required,
-            htmlFor: editable ? inputId : undefined,
+            htmlFor: editing ? inputId : undefined,
             value: editable ? (
               f.control?.(inputId)
             ) : editing ? (
@@ -94,6 +104,7 @@ export function Fields({
       />
     </div>
   );
+  return boxed && editing ? <Panel width={width}>{grid}</Panel> : grid;
 }
 
 export function TextInput({
@@ -128,14 +139,21 @@ export function OptionSelect<V extends string>({
   value,
   options,
   onChange,
+  focusOnMount = false,
 }: {
   id: string;
   value: V;
   options: Array<[V, string]>;
   onChange: (value: V) => void;
+  /** Takes focus when the edit form opens (the screen's first field). */
+  focusOnMount?: boolean;
 }) {
+  const ref = useRef<HTMLSelectElement>(null);
+  useEffect(() => {
+    if (focusOnMount) ref.current?.focus();
+  }, [focusOnMount]);
   return (
-    <select id={id} className={styles.select} value={value} onChange={(e) => onChange(e.target.value as V)}>
+    <select ref={ref} id={id} className={styles.select} value={value} onChange={(e) => onChange(e.target.value as V)}>
       {options.map(([v, caption]) => (
         <option key={v} value={v}>
           {caption}

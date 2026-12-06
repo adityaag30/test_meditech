@@ -9,7 +9,9 @@ import { EntryLookup } from "@/components/Dictionary/EntryLookup";
 import { fetcher } from "@/lib/fetcher";
 import { dictionaryKeys, type Facility, type Page } from "@/lib/dictionaries/api";
 import { formatDateOnly, parseShortDate } from "@/lib/formatDate";
-import { ListBox, StaffName, useDictionaryNames } from "./ListBox";
+import { PROVIDER_LOOKUP } from "@/components/CoderDesktop/abstract/AbstractLookups";
+import type { LookupDef } from "@/lib/dictionaries/types";
+import { ListBox, ProviderName, StaffName, useDictionaryNames } from "./ListBox";
 import {
   ABSTRACT_STATUSES,
   REGISTRATION_STATUSES,
@@ -31,6 +33,26 @@ const DICT_LOOKUPS: Record<DictList, { slug: string; title: string }> = {
   locations: { slug: "location", title: "Location Lookup" },
 };
 
+/** MIS Provider Lookup of the criteria form: multi-select, Active column, status keys. */
+const PROVIDER_CRITERIA_LOOKUP: Partial<LookupDef> = {
+  ...PROVIDER_LOOKUP,
+  multiColumns: [
+    "name",
+    "active",
+    "mnemonic",
+    { attr: "type", label: "Type", width: "minmax(0, 220px)" },
+    { attr: "service", label: "Service", width: "minmax(0, 150px)" },
+    { attr: "on_staff", label: "On Staff", width: "70px" },
+  ],
+  columnWidths: { name: "minmax(0, 210px)", active: "54px", mnemonic: "80px" },
+  sortOptions: ["identifier", "mnemonic", "name", "phone", "category"],
+  sortLabels: { category: "License" },
+  unavailableSorts: ["phone", "category"],
+  statusFilter: true,
+  defaultStatus: "active",
+  width: 1070,
+};
+
 export interface CriteriaFormProps {
   form: PatientListCriteriaSave;
   onChange: (form: PatientListCriteriaSave) => void;
@@ -41,7 +63,8 @@ export function CriteriaForm({ form, onChange }: CriteriaFormProps) {
   const id = useId();
   const set = (patch: Partial<PatientListCriteriaSave>) => onChange({ ...form, ...patch });
   const [dictLookup, setDictLookup] = useState<DictList | null>(null);
-  const [personLookup, setPersonLookup] = useState<"attending_providers" | "assigned_users" | null>(null);
+  const [personLookup, setPersonLookup] = useState<"assigned_users" | null>(null);
+  const [providerLookup, setProviderLookup] = useState(false);
   const [dateKey, setDateKey] = useState<DateKey | null>(null);
   const [dateText, setDateText] = useState<Partial<Record<DateKey, string>>>({});
   const { data: facPage } = useSWR<Page<Facility> | undefined>(dictionaryKeys.facilities({ sort: "name" }), fetcher<Page<Facility>>);
@@ -71,7 +94,15 @@ export function CriteriaForm({ form, onChange }: CriteriaFormProps) {
       addControl={lookupButton(title, () => setDictLookup(key))}
     />
   );
-  const personBox = (key: "attending_providers" | "assigned_users", title: string) => (
+  const providerBox = (
+    <ListBox
+      title="Attending Provider"
+      values={form.attending_providers.map((v) => ({ value: v, label: <ProviderName mnemonic={v} /> }))}
+      onRemove={(v) => remove("attending_providers", v)}
+      addControl={lookupButton("Attending Provider", () => setProviderLookup(true))}
+    />
+  );
+  const personBox = (key: "assigned_users", title: string) => (
     <ListBox
       title={title}
       values={form[key].map((v) => ({ value: v, label: <StaffName mnemonic={v} /> }))}
@@ -177,7 +208,7 @@ export function CriteriaForm({ form, onChange }: CriteriaFormProps) {
           {dateField("from_discharge_date", "From Discharge Date", false)}
           {dateField("thru_discharge_date", "Thru Discharge Date", false)}
         </div>
-        {personBox("attending_providers", "Attending Provider")}
+        {providerBox}
         {dictBox("patient_classes", "Patient Class")}
         {dictBox("registration_types", "Registration Type")}
         {menuBox<RegistrationStatus>("registration_statuses", "Registration Status", REGISTRATION_STATUSES)}
@@ -218,7 +249,16 @@ export function CriteriaForm({ form, onChange }: CriteriaFormProps) {
             <legend className={styles.srOnly}>Locations</legend>
             {(["all", "selected"] as const).map((m) => (
               <label key={m} className={styles.checkLine}>
-                <input type="radio" name={`${id}-loc`} checked={form.location_mode === m} onChange={() => set({ location_mode: m })} />
+                <input
+                  type="radio"
+                  name={`${id}-loc`}
+                  checked={form.location_mode === m}
+                  onChange={() => {
+                    set({ location_mode: m });
+                    // Choosing Selected Locations opens the Location Lookup straight away.
+                    if (m === "selected") setDictLookup("locations");
+                  }}
+                />
                 {m === "all" ? "All Locations" : "Selected Locations"}
               </label>
             ))}
@@ -241,6 +281,21 @@ export function CriteriaForm({ form, onChange }: CriteriaFormProps) {
             const picked = rows.map((r) => (key === "abs_financial_classes" ? r.name : r.mnemonic));
             set({ [key]: Array.from(new Set([...form[key], ...picked])) } as Partial<PatientListCriteriaSave>);
             setDictLookup(null);
+          }}
+        />
+      ) : null}
+      {providerLookup ? (
+        <EntryLookup
+          open
+          multiple
+          slug="mis-provider"
+          title="MIS Provider Lookup"
+          version={null}
+          override={PROVIDER_CRITERIA_LOOKUP}
+          onClose={() => setProviderLookup(false)}
+          onConfirm={(rows) => {
+            set({ attending_providers: Array.from(new Set([...form.attending_providers, ...rows.map((r) => r.mnemonic)])) });
+            setProviderLookup(false);
           }}
         />
       ) : null}

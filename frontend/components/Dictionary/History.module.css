@@ -129,6 +129,11 @@
   background: var(--color-row-highlight-bg);
 }
 
+/* Records holding nothing are greyed in the Current view (still selectable). */
+.recordEmpty:not(.recordSelected) {
+  color: var(--color-button-disabled-text);
+}
+
 /* --- Grids --- */
 .gridScroll {
   max-width: 100%;
@@ -217,6 +222,11 @@
   margin: 0;
   padding: 2px 6px;
   line-height: 18px;
+}
+
+/* The product wraps the empty note over three lines ("… For This" / "Dictionary" / "Entry."). */
+.pendingEmpty {
+  padding-inline: 20px;
   text-align: center;
 }
 

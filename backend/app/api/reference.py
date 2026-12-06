@@ -37,10 +37,18 @@ def list_facilities(
         default="", max_length=80, description="Prefix of the sort key (mnemonic or name); empty lists every facility."
     ),
     sort: Literal["identifier", "mnemonic", "name"] = Query(
-        default="mnemonic", description="Sort / search key: `identifier`, `mnemonic` (default) or `name`."
+        default="mnemonic",
+        description=(
+            "Sort / search key: `identifier` (the facility name, as the Identifier column shows it), "
+            "`mnemonic` (default) or `name`."
+        ),
+    ),
+    hospitals: bool = Query(
+        default=False,
+        description="`true` lists inpatient hospitals only (the abstracting routines' lookups); default every facility.",
     ),
 ) -> FacilityPage:
-    rows = lookup_facilities(db, search.strip(), sort)
+    rows = lookup_facilities(db, search.strip(), sort, hospitals)
     return FacilityPage(items=[FacilityOut.model_validate(r) for r in rows], next_cursor=None)
 
 
@@ -61,12 +69,13 @@ def get_me(db: Session = DbSession) -> StaffUserOut:
     response_model=StaffUserPage,
     summary="Person Lookup",
     description=(
-        "Staff members for the **Person Lookup** dialog (e.g. the Coder field of the ABS Coder "
-        "Capacity Dictionary). The staff catalog is bounded, so every match is returned on one page "
-        "(`next_cursor` is always null)."
+        "Staff members for the **Person Lookup** dialog (Coder, User and Supervisor fields). "
+        "Keyset-paginated: rows come in a stable order (the sort key, then `id`), at most `limit` per "
+        "page; pass the returned `next_cursor` back as `cursor` for the following page (**Next**). "
+        "`next_cursor` is null on the last page."
     ),
-    response_description="Matching staff members in the requested order.",
-    responses={422: _INVALID},
+    response_description="One page of matching staff members in the requested order.",
+    responses={422: {"description": "Invalid query parameters or a malformed `cursor`."}},
 )
 def list_staff(
     db: Session = DbSession,
@@ -77,6 +86,12 @@ def list_staff(
         default="name", description="Sort / search key: `identifier`, `mnemonic` or `name` (default)."
     ),
     providers: bool = Query(default=False, description="`true` lists providers only (the Provider key); default all."),
+    cursor: str | None = Query(
+        default=None,
+        max_length=512,
+        description="Opaque `next_cursor` of the previous page; omit for the first page.",
+    ),
+    limit: int = Query(default=20, ge=1, le=100, description="Page size (default 20, max 100)."),
 ) -> StaffUserPage:
-    rows = lookup_staff(db, search.strip(), sort, providers)
-    return StaffUserPage(items=[StaffUserOut.model_validate(r) for r in rows], next_cursor=None)
+    rows, next_cursor = lookup_staff(db, search.strip(), sort, providers, cursor, limit)
+    return StaffUserPage(items=[StaffUserOut.model_validate(r) for r in rows], next_cursor=next_cursor)

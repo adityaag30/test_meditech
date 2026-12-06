@@ -18,6 +18,8 @@ export interface RecordFormProps {
   panels?: PanelDef[];
   /** Centre the form in a column this wide (CSS px). */
   formWidth?: number;
+  /** Left / right inset of a left-aligned form (CSS px at 1920). */
+  formInset?: [number, number];
   keyBoxWidth?: number;
   /** Guidance text below the form. */
   note?: NoteDef;
@@ -43,6 +45,7 @@ export interface RecordFormProps {
     versionCodeSet?: boolean;
     wideBoxes?: boolean;
     keyShowsName?: boolean;
+    keyShowsNameValue?: boolean;
     keyRequired?: boolean;
     versionBoxWidth?: number;
     keyInputWidth?: number;
@@ -93,7 +96,12 @@ export function RecordForm(props: RecordFormProps) {
         {keyLabel}
       </label>
       {entry ? (
-        <input id={keyId} className={styles.readonlyInput} value={entry.mnemonic} readOnly />
+        <input
+          id={keyId}
+          className={styles.readonlyInput}
+          value={layout.keyShowsNameValue ? entry.name : entry.mnemonic}
+          readOnly
+        />
       ) : (
         <LookupField
           ref={props.keyRef}
@@ -131,7 +139,11 @@ export function RecordForm(props: RecordFormProps) {
       {keyFields}
     </div>
   );
-  const formStyle = props.formWidth ? ({ "--form-width": `${props.formWidth}px` } as CSSProperties) : undefined;
+  const formStyle = props.formWidth
+    ? ({ "--form-width": String(props.formWidth) } as CSSProperties)
+    : props.formInset
+      ? ({ "--form-inset-l": String(props.formInset[0]), "--form-inset-r": String(props.formInset[1]) } as CSSProperties)
+      : undefined;
   return (
     <div className={`${styles.form} ${props.formWidth ? styles.formCentered : ""}`} style={formStyle}>
       {info?.versioned ? (

@@ -5,3 +5,4 @@ export { HomeWorklists } from "./HomeWorklists";
 export type { HomeWorklistsProps } from "./HomeWorklists";
 export { DEFAULT_VIEW, PATIENT_FUNCTIONS, DESKTOP_FUNCTIONS } from "./functionMenu";
 export type { CoderView, FunctionMenuEntry } from "./functionMenu";
+export { GridScrollFrame } from "./GridScrollFrame";

@@ -17,9 +17,17 @@ export interface StatGridTableProps {
 export function StatGridTable({ grid, heading, selection, onSelect }: StatGridTableProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    // The grid opens scrolled to its newest columns.
+    // The grid opens scrolled to its newest columns, with the first visible day column starting
+    // right at the sticky row heading (never a partial, headerless column beside it).
     const el = scrollRef.current;
-    if (el) el.scrollLeft = el.scrollWidth;
+    if (!el) return;
+    const head = el.querySelector<HTMLElement>("thead th");
+    const headWidth = head?.offsetWidth ?? 0;
+    el.style.scrollPaddingLeft = `${headWidth}px`;
+    const max = el.scrollWidth - el.clientWidth;
+    const starts = Array.from(el.querySelectorAll<HTMLElement>(`thead .${styles.colHead}`)).map((c) => c.offsetLeft - headWidth);
+    const target = starts.filter((x) => x <= max + 0.5).pop() ?? 0;
+    el.scrollLeft = Math.max(0, target);
   }, [grid.columns.length, grid.range_thru]);
 
   const isRow = (key: string | null) => selection.row === key && selection.bucket === null;

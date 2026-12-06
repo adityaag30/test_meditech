@@ -167,6 +167,7 @@ const colorSchemeColumns = [
 /** Color Scheme: the fields a scheme colours, and the colour rules of the picked field. */
 export const colorScheme = standardDefinition({
   slug: "color-scheme",
+  reportNeedsEntry: true,
   title: "Color Scheme Dictionary",
   himDept: true,
   reportLabel: "Color Scheme",
@@ -199,6 +200,7 @@ export const colorScheme = standardDefinition({
     {
       attribute: "rules",
       linkedTo: { attribute: "fields", column: 0 },
+      firstRowCurrent: true,
       columns: [
         { label: "Evaluate For Color", width: 254, index: 1 },
         { label: "Evaluate Modifier", width: 250, index: 2 },
@@ -300,7 +302,7 @@ export const holdReason = standardDefinition({
   lookup: {
     ...standardLookup,
     nameColumns: ["name", "active", "mnemonic"],
-    nameColumnWidths: { name: "240px", active: "58px", mnemonic: "112px" },
+    nameColumnWidths: { name: "290px", active: "58px", mnemonic: "112px" },
     defaultSort: "name",
     defaultStatus: "active",
   },
@@ -334,6 +336,7 @@ export const codeEdit: DictionaryDefinition = {
     {
       attribute: "warning_message",
       columns: [{ label: "Code Edit Warning Message", width: 1 }],
+      boldHeader: true,
       rows: 1,
       maxWidth: 300,
       indent: 8,
@@ -345,7 +348,7 @@ export const codeEdit: DictionaryDefinition = {
     columns: ["mnemonic", "name"],
     nameColumns: ["name", "mnemonic"],
     columnWidths: { mnemonic: "228px", name: "384px" },
-    nameColumnWidths: { name: "196px", mnemonic: "190px" },
+    nameColumnWidths: { name: "262px", mnemonic: "220px" },
     defaultSort: "mnemonic",
     statusFilter: false,
     defaultStatus: "active",
@@ -360,7 +363,7 @@ export const codeEdit: DictionaryDefinition = {
   },
   report: {
     layout: "wide",
-    items: listReport("Code Edit", "code-edit", { rowTools: true }),
+    items: listReport("Code Edit", "code-edit", { rowTools: true, listWidth: 375 }),
     columns: {
       Summary: listSummaryColumns,
       Detail: [

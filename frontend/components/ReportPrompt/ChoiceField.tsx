@@ -9,10 +9,12 @@ export interface ChoiceFieldProps {
   value: string;
   options: string[];
   onChange: (value: string) => void;
+  /** Shows the options as written ("Yes") instead of in capitals. */
+  keepCase?: boolean;
 }
 
 /** Prompt field whose values come from a fixed list, opened below the field (Activity by, Sort by). */
-export function ChoiceField({ labelId, value, options, onChange }: ChoiceFieldProps) {
+export function ChoiceField({ labelId, value, options, onChange, keepCase = false }: ChoiceFieldProps) {
   const listId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -73,7 +75,7 @@ export function ChoiceField({ labelId, value, options, onChange }: ChoiceFieldPr
         aria-controls={listId}
         aria-haspopup="listbox"
         aria-activedescendant={open ? `${listId}-${active}` : undefined}
-        className={styles.choiceButton}
+        className={keepCase ? `${styles.choiceButton} ${styles.keepCase}` : styles.choiceButton}
         onClick={() => (open ? setOpen(false) : show())}
         onKeyDown={onKeyDown}
       >

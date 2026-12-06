@@ -33,6 +33,8 @@ export function ChartDocumentGrid({ rows, onChange, onError }: ChartDocumentGrid
   const id = useId();
   const [lookup, setLookup] = useState<{ row: number; search: string } | null>(null);
   const [picking, setPicking] = useState<{ row: number; column: Column } | null>(null);
+  // Only the column being edited carries the required "*" in its header.
+  const [activeColumn, setActiveColumn] = useState<Column>("database");
 
   const set = (row: number, column: Column, value: string) =>
     onChange(rows.map((r, i) => (i === row ? { ...r, [column]: value } : r)));
@@ -47,7 +49,7 @@ export function ChartDocumentGrid({ rows, onChange, onError }: ChartDocumentGrid
           {COLUMNS.map((c) => (
             <span key={c.key} role="columnheader" id={`${id}-${c.key}`} className={styles.gridHead}>
               <span className={styles.required} aria-hidden="true">
-                *
+                {c.key === activeColumn ? "*" : ""}
               </span>
               {c.label}
             </span>
@@ -63,6 +65,7 @@ export function ChartDocumentGrid({ rows, onChange, onError }: ChartDocumentGrid
                   value={display(c.key, r[c.key])}
                   openValue={c.open}
                   date={c.key !== "database"}
+                  onFocusCell={() => setActiveColumn(c.key)}
                   onCommit={(text) => {
                     const t = text.trim().toUpperCase();
                     if (c.key === "database" || !t || t === c.open) {
@@ -100,6 +103,7 @@ export function ChartDocumentGrid({ rows, onChange, onError }: ChartDocumentGrid
         />
       ) : null}
       <DateModal
+        variant="boxed"
         open={picking !== null}
         value={picking && /^\d{4}/.test(rows[picking.row][picking.column]) ? rows[picking.row][picking.column] : null}
         onClose={() => setPicking(null)}
@@ -117,6 +121,7 @@ function GridCell({
   value,
   openValue,
   date,
+  onFocusCell,
   onCommit,
   onLookup,
 }: {
@@ -124,6 +129,7 @@ function GridCell({
   value: string;
   openValue: string;
   date: boolean;
+  onFocusCell: () => void;
   onCommit: (text: string) => void;
   onLookup: () => void;
 }) {
@@ -138,6 +144,7 @@ function GridCell({
       lookupLabel={`Look up ${label}`}
       onLookup={onLookup}
       onFocus={(e) => {
+        onFocusCell();
         if (!text && openValue) {
           setText(openValue);
           const input = e.currentTarget;

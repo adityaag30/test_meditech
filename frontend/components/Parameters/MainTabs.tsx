@@ -25,20 +25,24 @@ export function MainTab({ value, editing, onChange }: ParamTabProps) {
           ["Yes", "Yes"],
         ]}
         onChange={(v) => set({ attending_provider_display_duration: v })}
+        focusOnMount
       />
     ),
   };
   return (
-    <div className={styles.column} style={{ "--form-left": "26vw" } as CSSProperties}>
-      <Panel caption="Main Provider Options" width={editing ? 640 : 798}>
+    <div className={styles.column} style={{ "--form-left": editing ? "33vw" : "26vw" } as CSSProperties}>
+      <Panel caption="Main Provider Options" width={editing ? 520 : 850}>
         <Fields
           editing={editing}
+          leftLabels
           fields={[attending, textField("auto", "Auto Calculate Main Provider", main.auto_calculate_main_provider)]}
         />
       </Panel>
       <Fields
         editing={editing}
-        width={editing ? 640 : 480}
+        leftLabels
+        boxed
+        width={editing ? 630 : 870}
         fields={[
           yesNoField("suppress", "Suppress PRE Status Accounts from Name Lookup", main.suppress_pre_status, (v) =>
             set({ suppress_pre_status: v }),
@@ -73,16 +77,16 @@ export function StatReportsTab({ value, editing, onChange }: ParamTabProps) {
       ages[i][key]
     );
   return (
-    <div className={styles.column} style={{ "--form-left": "25.5vw" } as CSSProperties}>
+    <div className={styles.column} style={{ "--form-left": "24vw" } as CSSProperties}>
       <ParamGrid
         title="Statistical Report Age Ranges"
         columns={[
-          { label: "Lower Age Limit", width: "50%", required: true },
+          { label: "Lower Age Limit", width: "28%", required: true },
           { label: "Name", required: true },
         ]}
         rows={ages.map((_, i) => [ageCell(i, "lower_age_limit", "Lower Age Limit", 10), ageCell(i, "name", "Name", 10)])}
         visibleRows={5}
-        width={340}
+        width={680}
         selected={ageRow}
         onSelect={editing ? undefined : setAgeRow}
         tools={
@@ -105,7 +109,9 @@ export function StatReportsTab({ value, editing, onChange }: ParamTabProps) {
       />
       <Fields
         editing={editing}
-        width={420}
+        leftLabels
+        boxed
+        width={690}
         fields={[
           {
             id: "age-for-reports",
@@ -128,7 +134,7 @@ export function StatReportsTab({ value, editing, onChange }: ParamTabProps) {
       />
       <ParamGrid
         title="Statistical Discharge Disposition Categories"
-        columns={[{ label: "Discharge Disposition" }, ...CATEGORIES.map((c) => ({ label: c, width: "56px", center: true }))]}
+        columns={[{ label: "Discharge Disposition" }, ...CATEGORIES.map((c) => ({ label: c, width: "90px", center: true }))]}
         rows={value.disch_dispositions.map((d, i) => [
           d.disposition,
           ...CATEGORIES.map((c) => (
@@ -150,13 +156,15 @@ export function StatReportsTab({ value, editing, onChange }: ParamTabProps) {
           )),
         ])}
         visibleRows={10}
-        width={520}
+        width={955}
         selected={dispRow}
         onSelect={setDispRow}
       />
       <Fields
         editing={editing}
-        width={420}
+        leftLabels
+        boxed
+        width={765}
         fields={[
           {
             id: "rank",

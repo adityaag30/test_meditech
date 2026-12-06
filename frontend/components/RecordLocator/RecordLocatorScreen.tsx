@@ -46,11 +46,13 @@ export interface RecordLocatorScreenProps {
   record?: RecordStatus;
   banner?: RecordStatus;
   footer?: BottomBarProps;
+  /** Single / Worklist greyed (batch mode once records are listed). */
+  lockModes?: boolean;
   children?: ReactNode;
 }
 
 /** Record Locator Desktop chrome: title, patient banner, mode and record-function panel. */
-export function RecordLocatorScreen({ mode, action, record, banner, footer, children }: RecordLocatorScreenProps) {
+export function RecordLocatorScreen({ mode, action, record, banner, footer, lockModes = false, children }: RecordLocatorScreenProps) {
   const user = useCurrentUser();
   const single = mode === "single";
   const fn = (id: SingleAction, label: string, enabled: boolean, groupStart = false): ActionItem => ({
@@ -64,8 +66,20 @@ export function RecordLocatorScreen({ mode, action, record, banner, footer, chil
   });
   const actions: ActionItem[] = [
     { id: "batch", label: "Batch", href: recordLocatorRoutes.desktop("batch"), selected: mode === "batch" },
-    { id: "single", label: "Single", href: recordLocatorRoutes.desktop("single"), selected: single },
-    { id: "worklist", label: "Worklist", href: recordLocatorRoutes.desktop("worklist"), selected: mode === "worklist" },
+    {
+      id: "single",
+      label: "Single",
+      href: lockModes ? undefined : recordLocatorRoutes.desktop("single"),
+      selected: single,
+      disabled: lockModes,
+    },
+    {
+      id: "worklist",
+      label: "Worklist",
+      href: lockModes ? undefined : recordLocatorRoutes.desktop("worklist"),
+      selected: mode === "worklist",
+      disabled: lockModes,
+    },
     fn("sign-out", "Sign Out", single || mode === "batch", true),
     fn("return", "Return", single && Boolean(record?.signed_out.length)),
     fn("request", "Request", single && Boolean(record?.portion_count)),

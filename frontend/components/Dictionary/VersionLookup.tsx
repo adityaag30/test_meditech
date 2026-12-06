@@ -50,8 +50,8 @@ export function VersionLookup({ open, slug, info, onClose, onConfirm }: VersionL
       columns={
         short
           ? [
-              { key: "mnemonic", label: "Mnemonic", width: "82px" },
-              { key: "name", label: "Name", width: "minmax(180px, max-content)" },
+              { key: "mnemonic", label: "Mnemonic", width: "100px" },
+              { key: "name", label: "Name", width: "minmax(180px, 1fr)" },
             ]
           : [
               { key: "mnemonic", label: "Mnemonic", width: "92px" },

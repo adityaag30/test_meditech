@@ -35,13 +35,17 @@
   align-items: flex-start;
   gap: 8px;
   margin-top: 10px;
-  padding-inline: clamp(8px, 7.2vw, 139px) clamp(8px, 6.6vw, 126px);
+  /* Insets are CSS px at 1920 (unitless vars), kept proportional on narrower screens. */
+  padding-inline:
+    clamp(8px, calc(var(--form-inset-l, 139) * 100vw / 1920), calc(var(--form-inset-l, 139) * 1px))
+    clamp(8px, calc(var(--form-inset-r, 126) * 100vw / 1920), calc(var(--form-inset-r, 126) * 1px));
 }
 
 /* Forms the product centres in the work area (Diagnosis Source, ICD Diagnosis Classification). */
 .formCentered {
   box-sizing: border-box;
-  width: min(100%, calc(var(--form-width) + 16px));
+  /* --form-width is the column at 1920 (unitless CSS px); the column keeps its share of narrower screens. */
+  width: min(100%, calc(var(--form-width) * 100vw / 1920 + 16px));
   margin-inline: auto;
   padding-inline: 8px;
 }
@@ -162,7 +166,9 @@
 .recordGrid {
   width: 100%;
   margin-top: 10px;
-  overflow: auto;
+  /* The product always draws the multiple's scroll column (▲/▼). */
+  overflow-x: auto;
+  overflow-y: scroll;
   border: 1px solid var(--color-field-border);
   background: var(--color-grid-row-bg);
 }
@@ -418,6 +424,11 @@ button.footerTab {
   cursor: default;
 }
 
+/* The focused set's chosen option is drawn on the green active-field fill. */
+.radioCellItem:has(input:checked:focus) {
+  background: var(--color-field-focus-bg);
+}
+
 .radioGlyph {
   display: inline-block;
   width: 11px;
@@ -431,6 +442,9 @@ button.footerTab {
 .radioGroup {
   box-sizing: border-box;
   text-align: center;
+  /* Wide enough for the whole caption ("Allow Edits to Converted Acct Reg Data"). */
+  width: max-content;
+  max-width: 100%;
   min-width: min(100%, 250px);
   margin: 0;
   padding: 0 6px 1px;

@@ -23,26 +23,46 @@
   text-align: center;
 }
 
+/* View column ≈1260 px at 1920 (video 307 → 1465); the version frame is ≈86% of it. Values fill their frame. */
 .view {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  width: min(100%, 1150px);
+  align-items: flex-start;
+  gap: 14px;
+  width: min(100%, 1260px);
 }
 
-.versionField {
-  width: min(100%, 180px);
+.view > * {
+  align-self: stretch;
 }
 
+.view > .versionFrame {
+  align-self: flex-start;
+  width: min(100%, 1090px);
+}
+
+.versionField,
 .codeField {
-  width: 130px;
+  width: 100%;
 }
 
 .report {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 12px;
-  width: min(100%, 700px);
+  width: min(100%, 760px);
+}
+
+.reportVersion {
+  align-self: stretch;
+}
+
+.codePanel {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: min(100%, 590px);
 }
 
 .radios {
@@ -52,22 +72,33 @@
 }
 
 .codeList {
-  width: min(100%, 340px);
+  width: 100%;
   background: #b1bbc5;
   border: 1px solid #8f9aa6;
 }
 
 .codeListHead {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  margin: 0;
   padding: 0 4px;
-  background: #7192b9;
   color: #1e3457;
   line-height: 20px;
+  text-align: center;
 }
 
-.addCodes,
+.codeRow .addRow {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 20px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: default;
+}
+
+.codeRow .addRow:focus {
+  background: var(--color-field-focus-bg);
+}
+
 .codeRow button {
   padding: 0 6px;
   background: #b6c3d3;
@@ -78,13 +109,11 @@
   cursor: pointer;
 }
 
-.addCodes:disabled,
 .codeRow button:disabled {
   color: #7d8796;
   cursor: default;
 }
 
-.addCodes:focus-visible,
 .codeRow button:focus-visible {
   outline: 2px solid var(--color-focus-ring);
   outline-offset: 1px;
@@ -117,7 +146,8 @@
 }
 
 .range {
-  width: min(100%, 340px);
+  width: min(100%, 360px);
+  padding-left: 14px;
 }
 
 .error {

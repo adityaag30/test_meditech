@@ -49,6 +49,7 @@ function actionsFor(view: RegistrationView): ActionItem[] {
     { id: "single-mode", label: "Single Mode", href: registrationHref("single"), selected: singleMode },
     ...FUNCTIONS.map((f): ActionItem => {
       const item: ActionItem = { id: f.id, label: f.label, groupStart: f.groupStart };
+      if (f.id === "reports") return { ...item, inactive: true };
       if (!singleMode) return item;
       if (f.id === "register") return { ...item, href: registrationHref("register"), selected: view === "register" };
       if (f.id === "view") return { ...item, href: registrationHref("single"), selected: view === "single" || view === "account" };
@@ -72,7 +73,8 @@ export function RegistrationScreen({ view, banner, footer, children }: Registrat
     <AppScreen
       title={
         <>
-          <b>Registration Management</b> (EF2 TEST - TEST)&nbsp;&nbsp; Facility: <b>MCHL</b>&nbsp;&nbsp; HIM Dept:{" "}
+          <b>Registration Management</b> (EF2 TEST - TEST)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Facility: <b>MCHL</b>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; HIM Dept:{" "}
           <b>SEFHIM</b>
         </>
       }

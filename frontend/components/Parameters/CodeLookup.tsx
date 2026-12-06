@@ -59,7 +59,7 @@ export function CodeLookup({
   attrs,
   initialSearch,
   initialSelected,
-  hideOk = false,
+  hideOk,
   showUnselectAll = true,
 }: CodeLookupProps) {
   if (!open) return null;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LookupField } from "@/components/common/LookupField";
 import { RadioBox } from "@/components/common/RoutineFields";
 import routine from "@/components/GrouperRoutines/Routine.module.css";
@@ -40,14 +40,19 @@ export function GemsReport({ fileType, state, onChange }: GemsReportProps) {
   const label = `${sourceLabel(fileType)} Code`;
   const selected = state.include === "selected";
   const range = state.include === "range";
+  const fromRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    fromRef.current?.focus();
+  }, []);
 
   return (
     <div className={styles.report}>
-      <div className={`${routine.frame} ${routine.rows}`}>
+      <div className={`${routine.frame} ${routine.rows} ${styles.reportVersion}`}>
         <label htmlFor="gem-report-from" className={`${routine.label} ${routine.required}`}>
           From Grouper Version
         </label>
         <LookupField
+          ref={fromRef}
           id="gem-report-from"
           value={state.version?.from_version ?? ""}
           readOnly
@@ -92,61 +97,65 @@ export function GemsReport({ fileType, state, onChange }: GemsReportProps) {
           ]}
         />
       </div>
-      <div className={styles.codeList}>
-        <div className={styles.codeListHead}>
-          <span id="gem-codes-label">{label}</span>
-          <button
-            type="button"
-            className={styles.addCodes}
-            disabled={!selected || !state.version}
-            onClick={() => setPicker("codes")}
-          >
-            Select codes
-          </button>
-        </div>
-        <ul className={styles.codeRows} aria-labelledby="gem-codes-label">
-          {state.codes.map((c) => (
-            <li key={c.code} className={styles.codeRow}>
-              <span>{c.code}</span>
-              <span className={styles.codeName}>{c.name}</span>
+      <div className={`${routine.frame} ${styles.codePanel}`}>
+        <div className={styles.codeList}>
+          <p className={styles.codeListHead} id="gem-codes-label">
+            {label}
+          </p>
+          <ul className={`${styles.codeRows} scroll-rail`} aria-labelledby="gem-codes-label">
+            {state.codes.map((c) => (
+              <li key={c.code} className={styles.codeRow}>
+                <span>{c.code}</span>
+                <span className={styles.codeName}>{c.name}</span>
+                <button
+                  type="button"
+                  aria-label={`Remove ${c.code}`}
+                  disabled={!selected}
+                  onClick={() => onChange({ codes: state.codes.filter((x) => x.code !== c.code) })}
+                >
+                  ×
+                </button>
+              </li>
+            ))}
+            {/* The next empty row takes a code: it opens the code lookup. */}
+            <li className={styles.codeRow}>
               <button
                 type="button"
-                aria-label={`Remove ${c.code}`}
-                disabled={!selected}
-                onClick={() => onChange({ codes: state.codes.filter((x) => x.code !== c.code) })}
-              >
-                ×
-              </button>
+                className={styles.addRow}
+                aria-label={`Add ${label}`}
+                disabled={!selected || !state.version}
+                onClick={() => setPicker("codes")}
+              />
             </li>
-          ))}
-          {Array.from({ length: Math.max(0, 5 - state.codes.length) }, (_, i) => (
-            <li key={`f${i}`} className={styles.codeRow} aria-hidden="true" />
-          ))}
-        </ul>
-      </div>
-      <div className={`${routine.frame} ${routine.rows} ${styles.range}`}>
-        <label htmlFor="gem-from-mnemonic" className={routine.label}>
-          From Mnemonic
-        </label>
-        <input
-          id="gem-from-mnemonic"
-          className={routine.input}
-          value={state.fromMnemonic}
-          maxLength={16}
-          disabled={!range}
-          onChange={(e) => onChange({ fromMnemonic: e.target.value.toUpperCase() })}
-        />
-        <label htmlFor="gem-thru-mnemonic" className={routine.label}>
-          Thru Mnemonic
-        </label>
-        <input
-          id="gem-thru-mnemonic"
-          className={routine.input}
-          value={state.thruMnemonic}
-          maxLength={16}
-          disabled={!range}
-          onChange={(e) => onChange({ thruMnemonic: e.target.value.toUpperCase() })}
-        />
+            {Array.from({ length: Math.max(0, 4 - state.codes.length) }, (_, i) => (
+              <li key={`f${i}`} className={styles.codeRow} aria-hidden="true" />
+            ))}
+          </ul>
+        </div>
+        <div className={`${routine.rows} ${styles.range}`}>
+          <label htmlFor="gem-from-mnemonic" className={routine.label}>
+            From Mnemonic
+          </label>
+          <input
+            id="gem-from-mnemonic"
+            className={routine.input}
+            value={state.fromMnemonic}
+            maxLength={16}
+            disabled={!range}
+            onChange={(e) => onChange({ fromMnemonic: e.target.value.toUpperCase() })}
+          />
+          <label htmlFor="gem-thru-mnemonic" className={routine.label}>
+            Thru Mnemonic
+          </label>
+          <input
+            id="gem-thru-mnemonic"
+            className={routine.input}
+            value={state.thruMnemonic}
+            maxLength={16}
+            disabled={!range}
+            onChange={(e) => onChange({ thruMnemonic: e.target.value.toUpperCase() })}
+          />
+        </div>
       </div>
       <GemVersionLookup
         open={picker === "version"}

@@ -28,9 +28,10 @@ export function RecordGrid({ grid, value, editing = false, picked: pickedProp, o
   const titleId = useId();
   const baseId = useId();
   const [pickedState, setPicked] = useState<number | null>(null);
-  const picked = pickedProp !== undefined ? pickedProp : pickedState;
-  const pick = (i: number) => (onPick ? onPick(i) : setPicked(i));
   const rows = toRows(value);
+  const picked =
+    pickedProp !== undefined ? pickedProp : (pickedState ?? (grid.firstRowCurrent && rows.length ? 0 : null));
+  const pick = (i: number) => (onPick ? onPick(i) : setPicked(i));
   const cellOf = (cells: string[], j: number) => {
     const c = grid.columns[j];
     return cells[(editing ? c.editIndex : undefined) ?? c.index ?? j] ?? "";
@@ -52,7 +53,7 @@ export function RecordGrid({ grid, value, editing = false, picked: pickedProp, o
   const rowClass = (i: number) => (picked === i ? styles.gridPicked : undefined);
   const table = (
     <div
-      className={`${styles.recordGrid} ${grid.plainHeader ? styles.plainHeader : ""}`}
+      className={`${styles.recordGrid} ${grid.plainHeader ? styles.plainHeader : ""} scroll-rail`}
       style={wrapped ? { maxHeight } : { ...outer, maxHeight }}
     >
       <table aria-labelledby={grid.title ? titleId : undefined}>
@@ -70,7 +71,7 @@ export function RecordGrid({ grid, value, editing = false, picked: pickedProp, o
               </th>
             ) : null}
             {grid.columns.map((c) => (
-              <th key={c.label} scope="col">
+              <th key={c.label} scope="col" style={grid.boldHeader ? { fontWeight: 700 } : undefined}>
                 {c.label}
               </th>
             ))}

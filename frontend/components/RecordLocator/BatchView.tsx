@@ -101,6 +101,7 @@ export function BatchView() {
     <RecordLocatorScreen
       mode="batch"
       banner={banner}
+      lockModes={rows.length > 0}
       footer={{
         end: (
           <>

@@ -30,6 +30,8 @@ export interface StatusGridProps<T> {
   /** Extra class per row (indented step rows). */
   rowClassName?: (row: T) => string | undefined;
   className?: string;
+  /** With no rows, the first (empty) row still carries the green cursor, as the product draws it. */
+  cursorOnEmpty?: boolean;
 }
 
 const ROW_H = 19;
@@ -47,6 +49,7 @@ export function StatusGrid<T>({
   onSelect,
   rowClassName,
   className,
+  cursorOnEmpty = false,
 }: StatusGridProps<T>) {
   const titleId = useId();
   const rowRefs = useRef<Array<HTMLTableRowElement | null>>([]);
@@ -131,7 +134,11 @@ export function StatusGrid<T>({
               );
             })}
             {Array.from({ length: fillers }, (_, i) => (
-              <tr key={`filler-${i}`} className={styles.row} aria-hidden="true">
+              <tr
+                key={`filler-${i}`}
+                className={[styles.row, cursorOnEmpty && !rows.length && i === 0 ? styles.selected : ""].join(" ")}
+                aria-hidden="true"
+              >
                 {columns.map((c) => (
                   <td key={c.key} className={styles.cell} />
                 ))}

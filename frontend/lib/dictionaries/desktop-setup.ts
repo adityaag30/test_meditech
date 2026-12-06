@@ -44,6 +44,7 @@ const laterTabs = (labels: string[]): TabDef[] => [
 
 export const readmission = standardDefinition({
   slug: "readmission",
+  reportNeedsEntry: true,
   title: "Readmission Dictionary",
   reportLabel: "Readmission",
   hideTabStrip: true,
@@ -71,6 +72,7 @@ export const referralSource = standardDefinition({
 
 export const specialStudy = standardDefinition({
   slug: "special-study",
+  reportNeedsEntry: true,
   title: "Special Study Dictionary",
   reportLabel: "Special Study",
   facilities: true,
@@ -182,6 +184,7 @@ export const worklistGroup = standardDefinition({
 
 export const worklist = standardDefinition({
   slug: "worklist",
+  reportNeedsEntry: true,
   title: "ABS Worklist Dictionary",
   reportLabel: "Worklist",
   tabs: laterTabs(["Criteria", "Group Fields"]),

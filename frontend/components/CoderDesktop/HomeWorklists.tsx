@@ -4,6 +4,7 @@ import { useState } from "react";
 import useSWR from "swr";
 import { fetcher } from "@/lib/fetcher";
 import { coderDesktopKeys, type WorklistTree } from "@/lib/coderDesktop";
+import { GridScrollFrame } from "./GridScrollFrame";
 import styles from "./HomeWorklists.module.css";
 
 export interface HomeWorklistsProps {
@@ -42,78 +43,80 @@ export function HomeWorklists({
 
   return (
     <div className={styles.wrap}>
-      <table className={styles.table} aria-label="Worklists">
-        <colgroup>
-          <col className={styles.toggleCol} />
-          <col className={styles.listCol} />
-          <col className={styles.accessCol} />
-          <col className={styles.statusCol} />
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col" className={styles.toolsCell}>
-              <button
-                type="button"
-                className={styles.allButton}
-                aria-label="Collapse all"
-                onClick={() => setCollapsed(new Set(groups.map((g) => g.mnemonic)))}
-              >
-                −
-              </button>
-              <button type="button" className={styles.allButton} aria-label="Expand all" onClick={() => setCollapsed(new Set())}>
-                +
-              </button>
-            </th>
-            <th scope="col">List</th>
-            <th scope="col">{accessedLabel}</th>
-            <th scope="col">Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          {groups.map((g) => {
-            const open = !collapsed.has(g.mnemonic);
-            return [
-              <tr key={g.mnemonic} className={rowClass(g.mnemonic, true)} aria-selected={g.mnemonic === current}>
-                <td className={styles.toggleCell}>
-                  <button
-                    type="button"
-                    className={styles.toggle}
-                    aria-expanded={open}
-                    aria-label={`${open ? "Collapse" : "Expand"} ${g.name}`}
-                    onClick={() => toggle(g.mnemonic)}
-                  >
-                    {open ? "−" : "+"}
-                  </button>
-                </td>
-                <th scope="row">
-                  <button type="button" className={styles.rowButton} onClick={() => setSelected(g.mnemonic)}>
-                    {g.name}
-                  </button>
-                </th>
-                <td />
-                <td />
-              </tr>,
-              ...(open
-                ? g.worklists.map((w) => {
-                    const id = `${g.mnemonic}/${w.mnemonic}`;
-                    return (
-                      <tr key={id} className={rowClass(id, false)} aria-selected={id === current}>
-                        <td />
-                        <th scope="row">
-                          <button type="button" className={styles.rowButton} onClick={() => setSelected(id)}>
-                            {w.name}
-                          </button>
-                        </th>
-                        <td />
-                        <td />
-                      </tr>
-                    );
-                  })
-                : []),
-            ];
-          })}
-        </tbody>
-      </table>
+      <GridScrollFrame maxHeight="min(70vh, 640px)">
+        <table className={styles.table} aria-label="Worklists">
+          <colgroup>
+            <col className={styles.toggleCol} />
+            <col className={styles.listCol} />
+            <col className={styles.accessCol} />
+            <col className={styles.statusCol} />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col" className={styles.toolsCell}>
+                <button
+                  type="button"
+                  className={styles.allButton}
+                  aria-label="Collapse all"
+                  onClick={() => setCollapsed(new Set(groups.map((g) => g.mnemonic)))}
+                >
+                  −
+                </button>
+                <button type="button" className={styles.allButton} aria-label="Expand all" onClick={() => setCollapsed(new Set())}>
+                  +
+                </button>
+              </th>
+              <th scope="col">List</th>
+              <th scope="col">{accessedLabel}</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {groups.map((g) => {
+              const open = !collapsed.has(g.mnemonic);
+              return [
+                <tr key={g.mnemonic} className={rowClass(g.mnemonic, true)} aria-selected={g.mnemonic === current}>
+                  <td className={styles.toggleCell}>
+                    <button
+                      type="button"
+                      className={styles.toggle}
+                      aria-expanded={open}
+                      aria-label={`${open ? "Collapse" : "Expand"} ${g.name}`}
+                      onClick={() => toggle(g.mnemonic)}
+                    >
+                      {open ? "−" : "+"}
+                    </button>
+                  </td>
+                  <th scope="row">
+                    <button type="button" className={styles.rowButton} onClick={() => setSelected(g.mnemonic)}>
+                      {g.name}
+                    </button>
+                  </th>
+                  <td />
+                  <td />
+                </tr>,
+                ...(open
+                  ? g.worklists.map((w) => {
+                      const id = `${g.mnemonic}/${w.mnemonic}`;
+                      return (
+                        <tr key={id} className={rowClass(id, false)} aria-selected={id === current}>
+                          <td />
+                          <th scope="row">
+                            <button type="button" className={styles.rowButton} onClick={() => setSelected(id)}>
+                              {w.name}
+                            </button>
+                          </th>
+                          <td />
+                          <td />
+                        </tr>
+                      );
+                    })
+                  : []),
+              ];
+            })}
+          </tbody>
+        </table>
+      </GridScrollFrame>
       <p className={styles.status} aria-live="polite">
         {error ? "The worklists could not be loaded." : ""}
       </p>

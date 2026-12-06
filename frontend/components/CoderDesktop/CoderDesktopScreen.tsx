@@ -9,7 +9,7 @@ import { SessionClock } from "@/components/SessionClock";
 import type { AccountDetail } from "@/lib/coderDesktop";
 import { useCurrentUser } from "@/lib/useCurrentUser";
 import { AccountLookup } from "./AccountLookup";
-import { DESKTOP_FUNCTIONS, menuView, PATIENT_FUNCTIONS, type CoderView, type FunctionMenuEntry } from "./functionMenu";
+import { DESKTOP_FUNCTIONS, enabledMenuItems, menuView, PATIENT_FUNCTIONS, type CoderView, type FunctionMenuEntry } from "./functionMenu";
 import { PatientBanner } from "./PatientBanner";
 import styles from "./CoderDesktop.module.css";
 
@@ -37,25 +37,41 @@ export function CoderDesktopScreen({ account, view, desktopMode, footer, childre
   const user = useCurrentUser();
   const [lookupOpen, setLookupOpen] = useState(false);
 
+  const enabled = enabledMenuItems(view, Boolean(account));
+
   const entry = (f: FunctionMenuEntry): ActionItem => ({
     id: f.id,
     label: f.label,
     groupStart: f.groupStart,
     href: account && f.view ? accountHref(account.account_number, f.view) : undefined,
-    disabled: !account || !f.view,
+    inactive: !(account && f.view),
+    disabled: !enabled.has(f.id),
     selected: Boolean(account && f.view && f.view === menuView(view)),
   });
 
   const actions: ActionItem[] = [
-    { id: "home", label: "Home", href: DESKTOP_HOME, selected: !account && !desktopMode },
-    { id: "workload", label: "Workload", disabled: true },
-    { id: "worklist", label: "Worklist", disabled: true },
-    { id: "single-mode", label: "Single Mode", selected: Boolean(account), onSelect: () => setLookupOpen(true) },
+    { id: "home", label: "Home", href: DESKTOP_HOME, selected: !account && !desktopMode, disabled: !enabled.has("home") },
+    { id: "workload", label: "Workload", inactive: true, disabled: !enabled.has("workload") },
+    { id: "worklist", label: "Worklist", inactive: true, disabled: !enabled.has("worklist") },
+    {
+      id: "single-mode",
+      label: "Single Mode",
+      selected: Boolean(account),
+      onSelect: () => setLookupOpen(true),
+      disabled: !enabled.has("single-mode"),
+    },
     ...PATIENT_FUNCTIONS.map(entry),
     ...DESKTOP_FUNCTIONS.map((f) =>
       f.id === "reports"
-        ? { id: f.id, label: f.label, groupStart: f.groupStart, href: DESKTOP_REPORTS, selected: desktopMode === "reports" }
-        : { id: f.id, label: f.label, groupStart: f.groupStart, disabled: true },
+        ? {
+            id: f.id,
+            label: f.label,
+            groupStart: f.groupStart,
+            href: DESKTOP_REPORTS,
+            selected: desktopMode === "reports",
+            disabled: !enabled.has(f.id),
+          }
+        : entry(f),
     ),
   ];
 

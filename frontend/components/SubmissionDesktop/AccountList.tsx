@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import useSWRInfinite from "swr/infinite";
-import { accountHref } from "@/components/CoderDesktop";
+import { accountHref, GridScrollFrame } from "@/components/CoderDesktop";
 import { fetcher } from "@/lib/fetcher";
 import { parseUtc } from "@/lib/formatDate";
 import { submissionKeys, type ListAccountPage, type ListKey } from "./types";
@@ -23,6 +24,15 @@ export function AccountList({ list, fileNumber }: { list: ListKey; fileNumber: n
   const rows = (data ?? []).flatMap((p) => p?.items ?? []);
   const total = data?.[0]?.total ?? 0;
   const more = Boolean(data?.[data.length - 1]?.next_cursor);
+  const [picked, setPicked] = useState<Set<string>>(new Set());
+  const allPicked = rows.length > 0 && rows.every((a) => picked.has(a.account_number));
+  const togglePick = (account: string, on: boolean) =>
+    setPicked((prev) => {
+      const next = new Set(prev);
+      if (on) next.add(account);
+      else next.delete(account);
+      return next;
+    });
 
   return (
     <div className={styles.listWrap}>
@@ -38,11 +48,12 @@ export function AccountList({ list, fileNumber }: { list: ListKey; fileNumber: n
         </button>
       </div>
       <p className={styles.counts} aria-live="polite">
-        0 of {total} Selected, 0 of {total} Viewed, 0 of {total} Worked
+        {picked.size} of {total} Selected (<span aria-hidden="true">✓</span>), 0 of {total} Viewed, 0 of {total} Worked
       </p>
-      <div className={styles.accountScroll}>
+      <GridScrollFrame side="left" maxHeight="620px" className={styles.listGrid}>
         <table className={styles.table} aria-label="Accounts">
           <colgroup>
+            <col style={{ width: 24 }} />
             <col style={{ width: "26%" }} />
             <col style={{ width: "14%" }} />
             <col style={{ width: "9%" }} />
@@ -53,6 +64,15 @@ export function AccountList({ list, fileNumber }: { list: ListKey; fileNumber: n
           </colgroup>
           <thead>
             <tr>
+              <th scope="col" className={styles.checkCol}>
+                <input
+                  type="checkbox"
+                  className={styles.check}
+                  aria-label="Select every account"
+                  checked={allPicked}
+                  onChange={(e) => setPicked(e.target.checked ? new Set(rows.map((a) => a.account_number)) : new Set())}
+                />
+              </th>
               <th scope="col">Name</th>
               <th scope="col">Account</th>
               <th scope="col">Reg DT</th>
@@ -65,6 +85,15 @@ export function AccountList({ list, fileNumber }: { list: ListKey; fileNumber: n
           <tbody>
             {rows.map((a) => (
               <tr key={a.account_number}>
+                <td className={styles.checkCol}>
+                  <input
+                    type="checkbox"
+                    className={styles.check}
+                    aria-label={`Select ${a.name} ${a.account_number}`}
+                    checked={picked.has(a.account_number)}
+                    onChange={(e) => togglePick(a.account_number, e.target.checked)}
+                  />
+                </td>
                 <td>
                   <Link href={accountHref(a.account_number)} className={styles.rowLink}>
                     {a.name}
@@ -80,7 +109,7 @@ export function AccountList({ list, fileNumber }: { list: ListKey; fileNumber: n
             ))}
           </tbody>
         </table>
-      </div>
+      </GridScrollFrame>
       {more ? (
         <button type="button" className={styles.more} disabled={isValidating} onClick={() => void setSize(size + 1)}>
           Next

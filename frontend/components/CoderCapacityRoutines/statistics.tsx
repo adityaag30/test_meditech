@@ -16,14 +16,22 @@ export type StatisticsView = "turnaround" | "other-productivity";
  * Right-hand modes of the Statistical Desktop the capacity routines run inside. Only the views
  * the desktop offers from a routine are live; the others are drawn unavailable.
  */
-export function statisticsActions(current: "coder-capacity" | "recalculate", from: StatisticsView): ActionItem[] {
+export function statisticsActions(
+  current: "coder-capacity" | "recalculate",
+  from: StatisticsView,
+  /** Leaving the routine through the menu asks first (the capacity editor's unsaved overrides). */
+  navigate?: (href: string) => void,
+): ActionItem[] {
   const capacityHref = from === "turnaround" ? capacityRoutes.coderCapacity : capacityRoutes.otherProductivity;
+  // The capacity editor draws the desktop's current Yearly / Detail modes on light bars too.
+  const modes = current === "coder-capacity";
+  const go = (href: string): Pick<ActionItem, "href" | "onSelect"> => (navigate ? { onSelect: () => navigate(href) } : { href });
   return [
     { id: "daily", label: "Daily", disabled: true },
     { id: "monthly", label: "Monthly", disabled: true },
-    { id: "yearly", label: "Yearly", href: STATISTICAL_DESKTOP },
+    { id: "yearly", label: "Yearly", selected: modes, ...go(STATISTICAL_DESKTOP) },
     { id: "summary", label: "Summary", disabled: true, groupStart: true },
-    { id: "detail", label: "Detail", href: STATISTICAL_DESKTOP },
+    { id: "detail", label: "Detail", selected: modes, ...go(STATISTICAL_DESKTOP) },
     { id: "coding", label: "Coding", disabled: true, groupStart: true },
     { id: "productivity", label: "Productivity", disabled: true },
     {
@@ -36,7 +44,7 @@ export function statisticsActions(current: "coder-capacity" | "recalculate", fro
     {
       id: "recalculate",
       label: "Recalculate Capacity",
-      href: capacityRoutes.recalculate,
+      ...go(capacityRoutes.recalculate),
       selected: current === "recalculate",
     },
     { id: "preferences", label: "Preferences", disabled: true, groupStart: true },

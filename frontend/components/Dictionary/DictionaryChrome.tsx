@@ -22,6 +22,8 @@ export interface DictionaryChromeProps {
   footer?: BottomBarProps;
   /** Show only the current mode's item (history screens). */
   singleAction?: boolean;
+  /** Report is offered greyed (empty screen of a dictionary whose Report needs a record). */
+  reportDisabled?: boolean;
   /** Header Close asks first (Edit mode with a record loaded); default: Close returns to the menu. */
   onClose?: () => void;
   children?: ReactNode;
@@ -36,6 +38,7 @@ export function DictionaryChrome({
   entry,
   footer,
   singleAction = false,
+  reportDisabled = false,
   onClose,
   children,
 }: DictionaryChromeProps) {
@@ -47,7 +50,7 @@ export function DictionaryChrome({
       : dictionaryRoutes.screen(slug, { version, mode: m === "edit" ? "edit" : undefined });
 
   const allActions: ActionItem[] = [
-    ...(def.summaryAction ? [{ id: "summary", label: "Summary", disabled: true }] : []),
+    ...(def.summaryAction ? [{ id: "summary", label: "Summary", inactive: true }] : []),
     {
       id: "view",
       label: (mode === "report" ? def.reportViewLabel : undefined) ?? "View",
@@ -57,11 +60,15 @@ export function DictionaryChrome({
     ...(info?.editable ? [{ id: "edit", label: "Edit", href: onRecord("edit"), selected: mode === "edit" }] : []),
     ...(def.hideReport
       ? []
-      : [{ id: "report", label: "Report", href: dictionaryRoutes.report(slug, version), selected: mode === "report" }]),
+      : [
+          reportDisabled
+            ? { id: "report", label: "Report", disabled: true }
+            : { id: "report", label: "Report", href: dictionaryRoutes.report(slug, version), selected: mode === "report" },
+        ]),
     ...(def.audit
       ? [{ id: "audit", label: "Audit", href: dictionaryRoutes.audit(slug, version), selected: mode === "audit" }]
       : []),
-    ...(def.extraActions ?? []).map((a) => ({ ...a, disabled: !a.href })),
+    ...(def.extraActions ?? []).map((a) => ({ ...a, inactive: !a.href })),
   ];
   const actions = singleAction ? allActions.filter((a) => a.id === mode) : allActions;
 

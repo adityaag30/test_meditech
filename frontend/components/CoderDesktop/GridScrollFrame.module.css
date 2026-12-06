@@ -1,0 +1,53 @@
+/* Grid scroll column (saturday-aug-1-2026 worklist tree, compile-selected-accounts grids): ≈14 video px wide. */
+.frame {
+  display: flex;
+  min-width: 0;
+}
+
+.left {
+  flex-direction: row-reverse;
+}
+
+.left .rail {
+  border-left: 1px solid var(--color-field-border);
+  border-right: 0;
+}
+
+.scroller {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.rail {
+  flex: 0 0 15px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-field-border);
+  border-left: 0;
+  background: #d5d9de;
+}
+
+.arrow {
+  flex: 0 0 14px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #a9b0b8;
+  background: #e6e9ec;
+  color: #2b3d55;
+  font: inherit;
+  font-size: 8px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.track {
+  flex: 1 1 auto;
+}

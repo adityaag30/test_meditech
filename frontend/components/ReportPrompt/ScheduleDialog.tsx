@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ActionPanel, type ActionItem } from "@/components/ActionPanel";
 import { Button } from "@/components/common/Button";
 import { LookupField } from "@/components/common/LookupField";
@@ -31,6 +31,7 @@ export function ScheduleDialog({ open, onClose, onDestination }: ScheduleDialogP
   const id = useId();
   const [mnemonic, setMnemonic] = useState("");
   const [lookup, setLookup] = useState(false);
+  const mnemonicRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (open) setMnemonic("");
@@ -48,8 +49,12 @@ export function ScheduleDialog({ open, onClose, onDestination }: ScheduleDialogP
     <Modal
       open={open}
       title="Edit Report Schedule"
-      onClose={onClose}
-      width={856}
+      // Esc in the Scheduled Reports Lookup closes only the lookup.
+      onClose={() => {
+        if (!lookup) onClose();
+      }}
+      initialFocusRef={mnemonicRef}
+      width={990}
       height={627}
       panel={<ActionPanel items={panelItems} label="Destinations" align="center" />}
       footerStart={<Button disabled>View Report Criteria</Button>}
@@ -77,6 +82,7 @@ export function ScheduleDialog({ open, onClose, onDestination }: ScheduleDialogP
             Mnemonic
           </label>
           <LookupField
+            ref={mnemonicRef}
             id={`${id}-mnemonic`}
             className={styles.field}
             value={mnemonic}

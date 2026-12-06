@@ -24,6 +24,8 @@ export function HomeView({ selected, onSelect }: { selected: number | null; onSe
   const { data, size, setSize, isValidating } = useConversionRuns();
   const runs = (data ?? []).flatMap((p) => p?.items ?? []);
   const last = data?.[data.length - 1];
+  // The grid opens with its first row on the green band.
+  const active = selected ?? runs[0]?.volume ?? null;
 
   const onScroll = (e: UIEvent<HTMLDivElement>) => {
     const el = e.currentTarget;
@@ -56,7 +58,7 @@ export function HomeView({ selected, onSelect }: { selected: number | null; onSe
           </thead>
           <tbody>
             {runs.map((r) => (
-              <tr key={r.volume} className={selected === r.volume ? styles.rowActive : undefined}>
+              <tr key={r.volume} className={active === r.volume ? styles.rowActive : undefined}>
                 <td>
                   <button
                     type="button"

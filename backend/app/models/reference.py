@@ -3,7 +3,7 @@ entries of the Grouper Version Dictionary (`app.services.reference_service.group
 
 from __future__ import annotations
 
-from sqlalchemy import Boolean, Integer, String
+from sqlalchemy import Boolean, Integer, String, false
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -20,6 +20,8 @@ class Facility(Base):
     him_dept: Mapped[str] = mapped_column(String(16), nullable=False)
     acct_prefix: Mapped[str] = mapped_column(String(4), nullable=False)
     active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    # Inpatient hospital (not a clinic, lab or legacy facility): the abstracting lookups list only these.
+    is_hospital: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default=false())
 
 
 class StaffUser(Base):

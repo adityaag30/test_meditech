@@ -93,7 +93,7 @@
 
 .homeGrid {
   box-sizing: border-box;
-  width: min(100% - 16px, 985px);
+  width: min(100% - 16px, 1060px);
   margin: 18px auto 0;
   border: 1px solid var(--color-section-border);
 }
@@ -108,20 +108,21 @@
   top: 0;
 }
 
+/* Description keeps about half the grid; the stamp columns are wide enough for a full date and time. */
 .colDescription {
-  width: 53%;
+  width: 41%;
 }
 
 .colVolume {
-  width: 6.5%;
+  width: 8%;
 }
 
 .colTime {
-  width: 8.8%;
+  width: 13.5%;
 }
 
 .colCount {
-  width: 11.5%;
+  width: 12%;
 }
 
 .rowSelect {
@@ -249,7 +250,7 @@
 }
 
 .listPanel {
-  width: min(100% - 16px, 985px);
+  width: min(100% - 16px, 1060px);
   margin: 22px auto 0;
   border: 1px solid var(--color-section-border);
 }
@@ -310,7 +311,7 @@
 
 .warning {
   box-sizing: border-box;
-  width: min(100%, 618px);
+  width: min(100%, 670px);
   padding: 2px 6px 4px;
   background: var(--color-field-value-bg);
   border: 1px solid var(--color-section-border);
@@ -327,7 +328,11 @@
 }
 
 .readGrid {
-  width: min(100%, 906px);
+  width: min(100%, 986px);
+}
+
+.readGrid th {
+  text-align: left;
 }
 
 .volumeGrid {
@@ -379,4 +384,18 @@
     display: block;
     overflow-x: auto;
   }
+}
+
+/* Errors criteria: dark radio marks, the checked option on the green band, thin lines between options. */
+.errors input[type="radio"] {
+  accent-color: #1b2129;
+}
+
+.errors label:has(input[type="radio"]:checked) {
+  background: var(--color-field-focus-bg);
+}
+
+.typeRecord label {
+  border-bottom: 1px solid var(--color-field-border);
+  border-right: 1px solid var(--color-field-border);
 }

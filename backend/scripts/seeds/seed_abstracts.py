@@ -205,6 +205,9 @@ def seed_abstracts(db: Session) -> int:
         coded.add(recorded.id)
         created += 1
 
+    if len(coded) > 1:
+        # The bulk abstracts are already seeded; rerunning would code a different random subset.
+        return created
     rng = random.Random(2608)
     accounts = list(db.scalars(
         select(Account).where(Account.abs_status.in_(["Final", "Ready"]), Account.discharge_at.is_not(None))

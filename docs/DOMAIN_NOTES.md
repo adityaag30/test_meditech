@@ -64,7 +64,13 @@ that is not recorded here reads as a bug to the next agent — and gets "fixed" 
 
 ## Visual identity
 
-- **Brand tokens** (palette, status colors, fonts): `<...>`
+- **Brand tokens** (palette, status colors, fonts): `frontend/styles/tokens.css` (Verdana,
+  canvas `#9aa6b1`); native control and scrollbar look (▲/▼ buttons, `.scroll-rail`):
+  `frontend/styles/controls.css`.
+- **Shared dialog conventions** (`frontend/components/common/`): dialogs open below the title
+  bar; single-select lookups show Cancel only (multi-select add OK); message boxes widen to keep
+  each line whole; Print Destination `variant="report"` adds colons, Fax and Schedule; DateModal
+  `variant="boxed"` is the report-prompt calendar.
 - **Reference app's CDN hosts** (must NEVER appear in the runtime request graph —
   download and bundle assets locally): `<...>`
 

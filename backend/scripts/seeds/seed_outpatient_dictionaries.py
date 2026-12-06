@@ -99,11 +99,16 @@ def _seed_hcpcs(s: _EntrySeeder) -> None:
             )
 
 
+# Loaded but inactive (the default Active lookup does not list them); older abstracts still carry them.
+INACTIVE_MODIFIERS = {"2P"}
+
+
 def _seed_modifiers(s: _EntrySeeder) -> None:
     modifier = s.dictionary("hcpcs-cpt-modifier")
     for code, name, level, anesthesia in MODIFIERS:
+        active = code not in INACTIVE_MODIFIERS
         s.entry(
-            modifier, code, name, category=level,
+            modifier, code, name, category=level, active=active,
             attributes={
                 "anesthesia": anesthesia,
                 "long_description": MODIFIER_24_LONG if code == "24" else "",
@@ -111,7 +116,7 @@ def _seed_modifiers(s: _EntrySeeder) -> None:
             },
             history=[
                 ("12/10/25 12:54", "new", "Main", "Mt,Meditech",
-                 {"mnemonic": code, "active": True, "name": name, "level": level}, _LOAD_DEVICE),
+                 {"mnemonic": code, "active": active, "name": name, "level": level}, _LOAD_DEVICE),
             ],
         )
 

@@ -44,6 +44,10 @@ export interface ReportDef {
   needsAccount?: boolean;
   /** Print Destination offers Schedule (Edit Report Schedule). */
   schedule?: boolean;
+  /** OK stays greyed until every required field has a value. */
+  okNeedsRequired?: boolean;
+  /** Values the prompt opens with. */
+  defaults?: Record<string, string>;
 }
 
 const DATE_RANGE: FieldDef[] = [
@@ -76,6 +80,7 @@ export const REPORTS: Record<ReportPromptKey, ReportDef> = {
     key: "activity-log",
     name: "Activity Log",
     facilityInTitle: true,
+    okNeedsRequired: true,
     blocks: [
       {
         type: "group",
@@ -89,7 +94,7 @@ export const REPORTS: Record<ReportPromptKey, ReportDef> = {
         id: "restrict_to",
         label: "Restrict to",
         width: 294,
-        source: (v) => (v.activity_by === "SCANNER" ? "scan-station" : v.activity_by === "USER" ? "user" : null),
+        source: (v) => (v.activity_by === "USER" ? "user" : "scan-station"),
       },
     ],
   },
@@ -139,6 +144,7 @@ export const REPORTS: Record<ReportPromptKey, ReportDef> = {
     key: "scan-status",
     name: "Current Scan Status",
     facilityInTitle: true,
+    defaults: { report_type: "SCAN FORMS", sort_by: "PATIENT NAME" },
     blocks: [
       {
         type: "row",
@@ -174,11 +180,11 @@ export const REPORTS: Record<ReportPromptKey, ReportDef> = {
     facilityInTitle: true,
     needsAccount: true,
     blocks: [
-      { type: "patient", labelWidth: 122, valueWidth: 352 },
+      { type: "patient", labelWidth: 122, valueWidth: 326 },
       {
         type: "group",
         labelWidth: 122,
-        valueWidth: 352,
+        valueWidth: 326,
         fields: [
           ...DATE_RANGE,
           { id: "from_user", label: "From User", kind: "user", required: true, gapBefore: true },

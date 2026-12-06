@@ -152,9 +152,13 @@
   overflow-x: auto;
 }
 
+/* Vertical scrollbar from the header row down, as the records grid shows it. */
 .batchTable {
   min-width: 760px;
+  max-height: calc(21px * 13 + 22px);
+  overflow-y: scroll;
 }
+
 
 .batchHead,
 .batchRow {
@@ -373,6 +377,15 @@
   width: 100%;
 }
 
+/* Criteria list panels are framed boxes (caption, rows, scrollbar). */
+.listFrame {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 4px 8px 6px;
+  border: 1px solid #b7c0c8;
+  background: rgba(226, 232, 238, 0.55);
+}
+
 .dateBox {
   justify-self: start;
   display: grid;
@@ -384,10 +397,21 @@
 
 .dateRow {
   display: grid;
-  grid-template-columns: max-content 90px;
+  grid-template-columns: max-content min(355px, 60vw);
   align-items: center;
   column-gap: 8px;
   font-size: 16px;
+}
+
+/* Rows of one date box share its label / input columns. */
+.dateBox:not(.excludeBox) {
+  grid-template-columns: max-content min(355px, 60vw);
+  column-gap: 8px;
+}
+
+.dateBox:not(.excludeBox) .dateRow {
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
 }
 
 .excludeBox .dateRow {
@@ -463,26 +487,40 @@
 }
 
 /* ---------- Report prompt screens (signed-out-records-report s7 04:55, productivity 04:17) ---------- */
+/* Sized to its widest box and centred in the work area; boxes are left-aligned inside it. */
 .prompt {
   display: grid;
   justify-items: start;
   gap: 12px;
-  width: min(100%, 760px);
+  width: fit-content;
+  max-width: 100%;
   margin: 150px auto 40px;
 }
 
+/* List boxes sit in a framed panel (caption, rows, scrollbar, optional + × tools). */
+.promptList,
+.promptListWide {
+  box-sizing: border-box;
+  padding: 4px 8px 6px;
+  border: 1px solid #b7c0c8;
+  background: rgba(226, 232, 238, 0.55);
+}
+
 .promptList {
-  width: min(100%, 584px);
+  width: 584px;
+  max-width: 100%;
 }
 
 .promptListWide {
-  width: min(100%, 756px);
+  width: 756px;
+  max-width: 100%;
 }
 
 .promptBox {
   display: grid;
   gap: 1px;
-  width: min(100%, 568px);
+  width: 568px;
+  max-width: 100%;
   padding: 4px 8px;
   border: 1px solid #b7c0c8;
   background: rgba(226, 232, 238, 0.55);
@@ -500,6 +538,21 @@
 
 .contents {
   display: contents;
+}
+
+/* Rows of one prompt box share its label / value columns. */
+.promptBox {
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 8px;
+}
+
+.promptBox .promptRow {
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.promptRowCompact > :last-child {
+  width: min(270px, 100%);
 }
 
 .promptRow .textInput {
@@ -545,7 +598,8 @@
     white-space: normal;
   }
 
-  .promptRow {
+  .promptRow,
+  .promptBox {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -554,4 +608,40 @@
 .reportGroup {
   padding-top: 6px;
   font-weight: 700;
+}
+
+/* Printed sheet: landscape page, plain header with one rule under it (no boxes or shaded bars).
+   Element-qualified so they win over the shared sheet styles they extend. */
+article.reportSheet {
+  width: min(100%, 1075px);
+  min-height: auto;
+  aspect-ratio: 11 / 8.5;
+  padding: 40px 40px 24px;
+}
+
+div.reportSheetHeader {
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 2px solid #333;
+}
+
+h1.reportSheetTitle {
+  font-size: 12px;
+}
+
+div.reportTable {
+  border: 0;
+}
+
+div.reportBand {
+  background: transparent;
+  color: inherit;
+  border-bottom: 1px solid #333;
+}
+
+@media (max-width: 767px) {
+  article.reportSheet {
+    aspect-ratio: auto;
+    padding: 12px 8px;
+  }
 }

@@ -70,7 +70,11 @@ export function DatedValues({ slug, def, version, entry, qualifier, dateRef, wid
 
   return (
     <>
-      <div className={`${boxStyles.box} ${boxStyles.keyBox} ${wide ? boxStyles.wideBox : styles.dateBox}`}>
+      <div
+        className={`${boxStyles.box} ${boxStyles.keyBox} ${wide ? boxStyles.wideBox : styles.dateBox} ${
+          def.joinKey ? styles.joined : ""
+        }`}
+      >
         <label htmlFor={dateId} className={boxStyles.boxLabel}>
           {def.required ? <span aria-hidden="true">* </span> : null}
           Effective Date

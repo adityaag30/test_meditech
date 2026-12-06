@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import useSWR from "swr";
 import { LookupField } from "@/components/common/LookupField";
 import { StatusGrid } from "@/components/GrouperRoutines/StatusGrid";
@@ -19,6 +19,11 @@ export function GemsView({ fileType }: { fileType: GemFileType }) {
   const [committed, setCommitted] = useState("");
   const [picker, setPicker] = useState<"version" | "code" | null>(null);
   const label = sourceLabel(fileType);
+  const fromRef = useRef<HTMLInputElement>(null);
+  // From Grouper Version is the active (green) field when the view opens.
+  useEffect(() => {
+    fromRef.current?.focus();
+  }, []);
   const { data, error } = useSWR<GemMapping | undefined>(
     version && committed
       ? grouperKeys.gemMappings({ file_type: fileType, from_version: version.from_version, code: committed })
@@ -28,11 +33,12 @@ export function GemsView({ fileType }: { fileType: GemFileType }) {
 
   return (
     <div className={styles.view}>
-      <div className={`${routine.frame} ${routine.rows}`}>
+      <div className={`${routine.frame} ${routine.rows} ${styles.versionFrame}`}>
         <label htmlFor="gem-from" className={routine.label}>
           From Grouper Version
         </label>
         <LookupField
+          ref={fromRef}
           id="gem-from"
           className={styles.versionField}
           value={version?.from_version ?? ""}

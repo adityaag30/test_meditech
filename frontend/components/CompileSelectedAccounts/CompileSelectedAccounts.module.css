@@ -13,6 +13,28 @@
   color: var(--color-page-text);
 }
 
+/* Loaded file (s6 00:09:39): panel, summary and grids start at the work area's left edge (125 → 132). */
+.viewFlush {
+  padding-inline: 6px;
+}
+
+/* Widths of the work area 125 → 1760: Sort grid → 1515, Limits → 1147, Data grid → 1570. */
+.loadedSort {
+  width: min(100%, 85%);
+}
+
+.loadedFacilities {
+  grid-template-columns: minmax(0, 588px) minmax(0, 250px);
+}
+
+.loadedLimits {
+  width: min(100%, 62%);
+}
+
+.loadedData {
+  width: min(100%, 88%);
+}
+
 .tabs {
   display: flex;
   justify-content: center;

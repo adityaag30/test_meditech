@@ -6,6 +6,7 @@ import useSWR, { useSWRConfig } from "swr";
 import useSWRMutation from "swr/mutation";
 import type { BottomBarProps } from "@/components/BottomBar";
 import { Button, ButtonLink } from "@/components/common/Button";
+import { registrationAccountHref } from "@/components/RegistrationManagement/RegistrationScreen";
 import { FetchError, fetcher, mutationFetcher } from "@/lib/fetcher";
 import { coderDesktopKeys, type AccountAccessed, type AccountDetail } from "@/lib/coderDesktop";
 import { accountHref, CoderDesktopScreen } from "./CoderDesktopScreen";
@@ -55,7 +56,8 @@ const VIEWS: Record<CoderView, ViewDef> = {
   },
   "reg-info": {
     render: (a) => <RegInfoView key={a.account_number} account={a} />,
-    footer: (a) => ({ center: <Button disabled>Edit</Button>, end: back(a) }),
+    // Registration data is edited in Registration Management, opened on this account.
+    footer: (a) => ({ center: <ButtonLink href={registrationAccountHref(a.account_number)}>Edit</ButtonLink>, end: back(a) }),
   },
 };
 

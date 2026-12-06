@@ -32,11 +32,13 @@ export function CoderCapacityScreen({ view }: CoderCapacityScreenProps) {
   );
   const [save, setSave] = useState<(() => Promise<void>) | null>(null);
   const registerSave = useCallback((fn: (() => Promise<void>) | null) => setSave(() => fn), []);
-  const [confirmExit, setConfirmExit] = useState(false);
+  /** Where the exit confirmation's Yes goes (null: closed). */
+  const [confirmExit, setConfirmExit] = useState<string | null>(null);
   const [errors, setErrors] = useState<string[] | null>(null);
   const [saving, setSaving] = useState(false);
 
   const leave = () => router.push(STATISTICAL_DESKTOP);
+  const leaveTo = (href: string) => (save ? setConfirmExit(href) : router.push(href));
   const onSave = async () => {
     if (!save) return;
     setSaving(true);
@@ -56,15 +58,17 @@ export function CoderCapacityScreen({ view }: CoderCapacityScreenProps) {
           <b>ABS Coder Capacity</b> (EF2 TEST - TEST)
         </>
       }
-      titleBar={{ onClose: () => (save ? setConfirmExit(true) : leave()), userInitials: user?.initials }}
+      titleBar={{ onClose: () => leaveTo(STATISTICAL_DESKTOP), userInitials: user?.initials }}
       showClock={false}
       context={{ children: <StatisticsBanner view={view} /> }}
-      actions={statisticsActions("coder-capacity", view)}
+      actions={statisticsActions("coder-capacity", view, leaveTo)}
       actionsLabel="Statistical Desktop views"
+      panelWidth={190}
       footer={{
         end: (
           <>
-            <Button onClick={() => (save ? setConfirmExit(true) : leave())}>Cancel</Button>
+            {/* The product's Cancel returns to the desktop without asking. */}
+            <Button onClick={leave}>Cancel</Button>
             <Button onClick={onSave} disabled={saving}>
               Save
             </Button>
@@ -80,10 +84,10 @@ export function CoderCapacityScreen({ view }: CoderCapacityScreenProps) {
       ) : null}
       <CapacityOverride entry={entry} editing registerSave={registerSave} />
       <ErrorDialog
-        open={confirmExit}
-        onClose={() => setConfirmExit(false)}
+        open={confirmExit !== null}
+        onClose={() => setConfirmExit(null)}
         lines={["Changes will not be saved.", "Exit anyway?"]}
-        onYes={leave}
+        onYes={() => confirmExit && router.push(confirmExit)}
       />
       <ErrorDialog open={errors !== null} onClose={() => setErrors(null)} lines={errors ?? []} />
     </AppScreen>

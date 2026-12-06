@@ -53,7 +53,7 @@ export function SelectionPanel({
       <p id={`${id}-title`} className={styles.listTitle}>
         {title}
       </p>
-      <ul className={styles.pickList} style={{ maxHeight: `${VISIBLE_ROWS * 21}px` }}>
+      <ul className={`${styles.pickList} scroll-rail`} style={{ maxHeight: `${VISIBLE_ROWS * 21}px` }}>
         {Array.from({ length: rows }, (_, i) => {
           const item = items[i];
           return (

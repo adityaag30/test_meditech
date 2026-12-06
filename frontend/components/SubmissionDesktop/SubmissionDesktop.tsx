@@ -99,25 +99,35 @@ export function SubmissionDesktop() {
   const heading =
     view === "criteria" ? "Patient List Criteria" : view === "list" ? HEADINGS[list] : view === "selection-file" ? "Selection File" : null;
   const inWorklist = view !== "home";
+  // Home dims the patient-level functions; inside a worklist every function is drawn enabled.
+  const fn = (id: string, label: string, patient: boolean, groupStart?: boolean): ActionItem => ({
+    id,
+    label,
+    groupStart,
+    inactive: true,
+    disabled: patient && !inWorklist,
+  });
   const actions: ActionItem[] = [
     { id: "home", label: "Home", href: viewHref("home"), selected: view === "home" },
-    { id: "workload", label: "Workload", disabled: true },
+    fn("workload", "Workload", false),
     { id: "worklist", label: "Worklist", selected: inWorklist, href: viewHref("list", { list: "recently-accessed" }) },
     { id: "single-mode", label: "Single Mode", onSelect: () => setLookupOpen(true) },
-    { id: "summary", label: "Summary", disabled: true, groupStart: true },
-    { id: "submission-file", label: "Submission File", disabled: true },
-    { id: "check-error-list", label: "Check Error List", disabled: true },
-    { id: "halt-submissions", label: "Halt Submissions", disabled: true },
-    { id: "purge-submissions", label: "Purge Submissions", disabled: true },
-    { id: "check-abstract", label: "Check Abstract", disabled: true, groupStart: true },
-    { id: "abs-inquiries", label: "ABS Inquiries", disabled: true },
-    { id: "batch-unfinalize", label: "Batch Unfinalize", disabled: true },
-    { id: "batch-finalize", label: "Batch Finalize", disabled: true },
-    { id: "reg-info", label: "Reg Info", disabled: true },
-    { id: "echart", label: "Echart", disabled: true, groupStart: true },
-    { id: "emr", label: "EMR", disabled: true },
-    { id: "reports", label: "Reports", disabled: true, groupStart: true },
-    { id: "preferences", label: "Preferences", disabled: true, groupStart: true },
+    fn("summary", "Summary", false, true),
+    fn("submission-file", "Submission File", false),
+    fn("check-error-list", "Check Error List", false),
+    fn("halt-submissions", "Halt Submissions", false),
+    fn("purge-submissions", "Purge Submissions", false),
+    fn("check-abstract", "Check Abstract", true, true),
+    fn("edit-abstract", "Edit Abstract", true),
+    fn("abs-inquiries", "ABS Inquiries", true),
+    fn("batch-unfinalize", "Batch Unfinalize", true),
+    fn("batch-finalize", "Batch Finalize", true),
+    fn("reg-info", "Reg Info", true),
+    fn("echart", "Echart", true, true),
+    fn("emr", "EMR", true),
+    fn("patient-accounting", "Patient Accounting", true),
+    fn("reports", "Reports", false, true),
+    fn("preferences", "Preferences", false, true),
   ];
 
   const listButtons = (
@@ -151,6 +161,22 @@ export function SubmissionDesktop() {
           <Button disabled>Compile</Button>
           <Button onClick={() => void mutate((key) => Array.isArray(key) || (typeof key === "string" && key.startsWith("$inf$")))}>Refresh</Button>
           <Button disabled>Print List</Button>
+        </>
+      ),
+      end: (
+        <>
+          <Button disabled>Add</Button>
+          <Button disabled>Remove</Button>
+          <Button disabled className={styles.twoLine}>
+            Save Selected
+            <br />
+            to New List
+          </Button>
+          <Button aria-disabled="true" className={styles.twoLine}>
+            Save All to
+            <br />
+            New List
+          </Button>
         </>
       ),
     };

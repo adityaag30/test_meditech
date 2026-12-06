@@ -21,13 +21,18 @@ def get_table_columns_from_schema(schema_path: Path) -> dict[str, list[str]]:
     """Get table columns from state_schema.json."""
     with open(schema_path, "r") as f:
         schema = json.load(f)
-    return schema.get("state", {})
+    state = schema.get("state", {}) if isinstance(schema, dict) else {}
+    return {
+        str(table): [str(column) for column in columns]
+        for table, columns in state.items()
+        if isinstance(columns, list)
+    }
 
 
 def get_id_column(table_name: str, columns: list[str]) -> list[str]:
     """Get the primary identifier column(s) for a table."""
     # Tables with composite primary keys
-    composite_keys = {
+    composite_keys: dict[str, list[str]] = {
         # Add composite key tables here if needed
         # "user_team": ["user_id", "team_id"],
     }

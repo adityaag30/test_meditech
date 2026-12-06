@@ -89,10 +89,10 @@ export function RecordLocatorReportPreview({ runId }: { runId: number }) {
         {error ? <p className={sheetStyles.message}>This report is no longer available.</p> : null}
         {run
           ? printed.map((sheet, i) => (
-              <article key={i} className={sheetStyles.sheet} aria-label={`Page ${empty ? 0 : i + 1}`}>
-                <div className={sheetStyles.sheetHeader}>
+              <article key={i} className={`${sheetStyles.sheet} ${styles.reportSheet}`} aria-label={`Page ${empty ? 0 : i + 1}`}>
+                <div className={`${sheetStyles.sheetHeader} ${styles.reportSheetHeader}`}>
                   <span>{run.site}</span>
-                  <h1 className={sheetStyles.sheetTitle}>
+                  <h1 className={`${sheetStyles.sheetTitle} ${styles.reportSheetTitle}`}>
                     {run.title}
                     <br />
                     {run.subtitle}
@@ -106,10 +106,10 @@ export function RecordLocatorReportPreview({ runId }: { runId: number }) {
                   </span>
                 </div>
                 {empty ? (
-                  <p className={sheetStyles.none}>No records found.</p>
+                  <p className={sheetStyles.none}>No records found</p>
                 ) : (
-                  <div className={sheetStyles.table} role="table" aria-label={`${run.title}, page ${i + 1}`}>
-                    <div className={sheetStyles.band} role="row" style={{ gridTemplateColumns: template }}>
+                  <div className={`${sheetStyles.table} ${styles.reportTable}`} role="table" aria-label={`${run.title}, page ${i + 1}`}>
+                    <div className={`${sheetStyles.band} ${styles.reportBand}`} role="row" style={{ gridTemplateColumns: template }}>
                       {columns.map((c) => (
                         <span key={c} role="columnheader">
                           {c}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type CSSProperties } from "react";
+import { useId, useRef, useState, type CSSProperties } from "react";
 import { AccountLookup } from "@/components/CoderDesktop/AccountLookup";
 import { LookupField } from "@/components/common/LookupField";
 import { LookupModal } from "@/components/common/LookupModal";
@@ -55,6 +55,7 @@ export function PatientFields({ value, onChange, onError, labelWidth, valueWidth
   const [question, setQuestion] = useState<string | null>(null);
   const [patientLookup, setPatientLookup] = useState<PatientQuestion | null>(null);
   const [accountLookup, setAccountLookup] = useState(false);
+  const accountRef = useRef<HTMLInputElement>(null);
 
   const setPatient = (mrn: string, name: string) => {
     setMrnText(mrn);
@@ -62,22 +63,27 @@ export function PatientFields({ value, onChange, onError, labelWidth, valueWidth
     onChange({ med_rec_num: mrn, name, account_num: "" });
   };
 
-  const commitMrn = async () => {
+  /** Resolves the typed med rec #; true when a patient is set (focus then moves on to Account Num). */
+  const commitMrn = async (): Promise<boolean> => {
     const text = mrnText.trim().toUpperCase();
-    if (text === value.med_rec_num) return;
+    if (text === value.med_rec_num) return Boolean(text);
     if (!text) {
       setPatient("", "");
-      return;
+      return false;
     }
     const page = await fetcher<{ items: AccountLookupRow[] }>(
       coderDesktopKeys.accounts({ search: text, key: "med_rec_num", cursor: null }),
     );
     const match = page?.items.find((a) => a.mrn === text);
-    if (match) setPatient(match.mrn, match.name);
-    else if (MRN_PATTERN.test(text)) {
+    if (match) {
+      setPatient(match.mrn, match.name);
+      return true;
+    }
+    if (MRN_PATTERN.test(text)) {
       onError("Not a valid med rec #");
       setMrnText(value.med_rec_num);
     } else setQuestion(mrnText.trim());
+    return false;
   };
 
   const pickAccount = async (number: string, keepAccount: boolean) => {
@@ -122,7 +128,9 @@ export function PatientFields({ value, onChange, onError, labelWidth, valueWidth
         onKeyDown={(e) => {
           if (e.key === "Enter") {
             e.preventDefault();
-            void commitMrn();
+            void commitMrn().then((ok) => {
+              if (ok) accountRef.current?.focus();
+            });
           }
         }}
       />
@@ -134,6 +142,7 @@ export function PatientFields({ value, onChange, onError, labelWidth, valueWidth
         Account Num
       </label>
       <LookupField
+        ref={accountRef}
         id={`${id}-acct`}
         className={styles.field}
         value={accountText}
@@ -168,7 +177,7 @@ export function PatientFields({ value, onChange, onError, labelWidth, valueWidth
           onClose={() => setPatientLookup(null)}
           onConfirm={(number) => {
             setPatientLookup(null);
-            void pickAccount(number, false);
+            void pickAccount(number, false).then(() => accountRef.current?.focus());
           }}
         />
       ) : null}

@@ -208,6 +208,8 @@ export function MassEditScreen() {
         }}
       />
       <FacilityLookup
+        hospitalsOnly
+        defaultSort="name"
         open={lookup === "facilities"}
         onClose={() => setLookup(null)}
         initialSelected={facilities.map((f) => ({ id: f.id, mnemonic: f.mnemonic, name: f.name, him_dept: "", acct_prefix: "" }))}

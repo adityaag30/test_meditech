@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import useSWR from "swr";
 import { AppScreen } from "@/components/AppScreen";
@@ -25,7 +25,12 @@ export function GrouperLoadStatusScreen() {
   const [lookupOpen, setLookupOpen] = useState(false);
   const [desc, setDesc] = useState(false);
   const [loadIndex, setLoadIndex] = useState(0);
-  const [dictIndex, setDictIndex] = useState<number | null>(null);
+  const [dictIndex, setDictIndex] = useState(0);
+  const versionRef = useRef<HTMLInputElement>(null);
+  // The routine opens with Upload Version active (green).
+  useEffect(() => {
+    versionRef.current?.focus();
+  }, []);
   const key = version ? `${grouperKeys.versionLoads(version.mnemonic)}?order=${desc ? "desc" : "asc"}` : null;
   const { data, error, isValidating, mutate } = useSWR<GrouperLoadList | undefined>(key, fetcher<GrouperLoadList>);
   const loads = data?.items ?? [];
@@ -34,7 +39,7 @@ export function GrouperLoadStatusScreen() {
 
   const pickLoad = (i: number) => {
     setLoadIndex(i);
-    setDictIndex(null);
+    setDictIndex(0);
   };
 
   return (
@@ -61,6 +66,7 @@ export function GrouperLoadStatusScreen() {
             Upload Version
           </label>
           <LookupField
+            ref={versionRef}
             id="upload-version"
             className={styles.versionField}
             value={version?.name ?? ""}
@@ -146,8 +152,9 @@ export function GrouperLoadStatusScreen() {
           getKey={(r) => r.dictionary_name}
           minRows={14}
           maxRows={14}
-          selected={dictIndex}
+          selected={dictionaries.length ? Math.min(dictIndex, dictionaries.length - 1) : 0}
           onSelect={dictionaries.length ? setDictIndex : undefined}
+          cursorOnEmpty
         />
       </div>
       <VersionLookup
@@ -156,7 +163,7 @@ export function GrouperLoadStatusScreen() {
         onConfirm={(_mnemonic, v) => {
           setVersion({ mnemonic: v.mnemonic, name: v.name });
           setLoadIndex(0);
-          setDictIndex(null);
+          setDictIndex(0);
           setLookupOpen(false);
         }}
       />

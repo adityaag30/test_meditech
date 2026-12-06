@@ -76,7 +76,9 @@ export function GridEditor({ grid, rows, onChange }: GridEditorProps) {
           {grid.title}
         </p>
       ) : null}
-      <div className={styles.recordGrid} style={{ maxHeight: `${(grid.rows + 1) * ROW_H + 2}px` }}>
+      <div
+        className={`${styles.recordGrid} ${grid.plainHeader ? styles.plainHeader : ""} scroll-rail`}
+        style={{ maxHeight: `${(grid.rows + 1) * ROW_H + 2}px` }}>
         <table aria-labelledby={grid.title ? titleId : undefined} aria-label={grid.title ? undefined : label}>
           <colgroup>
             {grid.columns.map((c) => (

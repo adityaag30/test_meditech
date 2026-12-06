@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import useSWR from "swr";
 import useSWRInfinite from "swr/infinite";
 import { dictionaryKeys, type EntryDetail, type HistoryRow, type Page } from "@/lib/dictionaries/api";
-import { displayValue, fieldValue } from "@/lib/dictionaries/format";
+import { displayValue } from "@/lib/dictionaries/format";
 import type { HistoryDef } from "@/lib/dictionaries/types";
 import { fetcher } from "@/lib/fetcher";
 import { formatDateTime } from "@/lib/formatDate";
@@ -30,7 +30,6 @@ export function HistoryActivity({
   const [transaction, setTransaction] = useState<string | null>(null);
   const section = history.sections?.[record];
   const { data, size, setSize, isValidating } = useSWRInfinite<Page<HistoryRow> | undefined>((index, previous) => {
-    if (view !== "transaction") return null;
     if (index > 0 && !previous?.next_cursor) return null;
     // Main lists every transaction on the entry (or only its own rows); a sub-record narrows to its own.
     const filter = record === history.records[0] && !history.mainRecordOnly ? null : record;
@@ -57,15 +56,18 @@ export function HistoryActivity({
   }, [more, isValidating, setSize, size]);
 
   const columns = history.recordColumns?.[record] ?? history.columns;
-  // Sections with instances list the entry's transactions (first page, newest first).
+  const current = view === "current";
+  // The Current view and sections with instances list the entry's transactions (first page, newest first).
+  const listsTransactions = current || (view === "transaction" && Boolean(section?.transactions));
   const { data: allRows } = useSWR<Page<HistoryRow> | undefined>(
-    view === "transaction" && section?.transactions
-      ? dictionaryKeys.history(slug, entry.mnemonic, version, null, null)
-      : null,
+    listsTransactions ? dictionaryKeys.history(slug, entry.mnemonic, version, null, null) : null,
     fetcher,
   );
   const transactions = toTransactions(allRows?.items ?? []);
   const currentTransaction = transactions.find((t) => t.key === transaction)?.key ?? transactions[0]?.key ?? null;
+  // Current view greys the records that hold nothing in the entry's recent transactions.
+  const recordsWithData = new Set((allRows?.items ?? []).map((r) => r.record));
+  const isEmptyRecord = (r: string) => current && Boolean(allRows) && r !== history.records[0] && !recordsWithData.has(r);
 
   return (
     <section className={styles.activity} aria-labelledby="dictionary-history-heading">
@@ -86,7 +88,7 @@ export function HistoryActivity({
         ))}
       </div>
 
-      {view === "transaction" && section?.transactions ? (
+      {listsTransactions ? (
         <HistoryTransactions transactions={transactions} selected={currentTransaction} onSelect={setTransaction} />
       ) : null}
 
@@ -101,7 +103,9 @@ export function HistoryActivity({
                 type="button"
                 role="option"
                 aria-selected={record === r}
-                className={`${styles.recordRow} ${record === r ? styles.recordSelected : ""}`}
+                className={[styles.recordRow, record === r ? styles.recordSelected : "", isEmptyRecord(r) ? styles.recordEmpty : ""]
+                  .filter(Boolean)
+                  .join(" ")}
                 style={history.recordDepth?.[r] ? { paddingLeft: `${4 + 10 * history.recordDepth[r]}px` } : undefined}
                 onClick={() => setRecord(r)}
               >
@@ -112,12 +116,13 @@ export function HistoryActivity({
         </ul>
       </div>
 
-      {view === "transaction" && section ? (
+      {section ? (
         <HistoryInstances
-          key={`${record}|${currentTransaction ?? ""}`}
+          key={`${view}|${record}|${currentTransaction ?? ""}`}
           section={section}
           rows={rows}
-          transaction={section.transactions ? currentTransaction : null}
+          transaction={section.transactions && !current ? currentTransaction : null}
+          hideWho={current}
         />
       ) : (
         renderGrid()
@@ -126,6 +131,8 @@ export function HistoryActivity({
   );
 
   function renderGrid() {
+    // The Current view's version grid names the user / device, so its History drops User / Client.
+    const lead = current ? ["When", "Action"] : ["When", "Action", "User", "Client"];
     return (
       <>
         <h2 className={styles.heading} id="history-grid-heading">
@@ -135,7 +142,7 @@ export function HistoryActivity({
           <table className={styles.grid} aria-labelledby="history-grid-heading">
             <thead>
               <tr>
-                {["When", "Action", "User", "Client"].map((h) => (
+                {lead.map((h) => (
                   <th key={h} scope="col">
                     {h}
                   </th>
@@ -148,39 +155,26 @@ export function HistoryActivity({
               </tr>
             </thead>
             <tbody>
-              {view === "current" ? (
-                <tr>
-                  <td>{formatDateTime(entry.last_edited_at)}</td>
-                  <td />
-                  <td />
-                  <td />
+              {rows.map((row) => (
+                <tr key={row.id}>
+                  <td>{formatDateTime(row.occurred_at)}</td>
+                  <td>{row.action}</td>
+                  {current ? null : (
+                    <>
+                      <td>{row.user_name}</td>
+                      <td>{row.client}</td>
+                    </>
+                  )}
                   {columns.map((c) => (
-                    <td key={c.key}>{displayValue(fieldValue(entry, c.key), c.kind, true)}</td>
+                    <td key={c.key}>{displayValue(row.changed_fields[c.key], c.kind, true)}</td>
                   ))}
                 </tr>
-              ) : (
-                rows.map((row) => (
-                  <tr key={row.id}>
-                    <td>{formatDateTime(row.occurred_at)}</td>
-                    <td>{row.action}</td>
-                    <td>{row.user_name}</td>
-                    <td>{row.client}</td>
-                    {columns.map((c) => (
-                      <td key={c.key}>{displayValue(row.changed_fields[c.key], c.kind, true)}</td>
-                    ))}
-                  </tr>
-                ))
-              )}
-              {view === "transaction" && more ? (
+              ))}
+              {more ? (
                 <tr ref={sentinel} aria-hidden="true">
-                  <td colSpan={4 + columns.length} className={styles.loading} />
+                  <td colSpan={lead.length + columns.length} className={styles.loading} />
                 </tr>
               ) : null}
-              {Array.from({ length: Math.max(0, 6 - (view === "current" ? 1 : rows.length)) }, (_, i) => (
-                <tr key={`filler-${i}`} aria-hidden="true" className={styles.filler}>
-                  <td colSpan={4 + columns.length} />
-                </tr>
-              ))}
             </tbody>
           </table>
         </div>

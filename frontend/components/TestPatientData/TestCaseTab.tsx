@@ -30,6 +30,13 @@ export interface TestCaseTabProps {
   onProcedures: (rows: ProcedureDraft[]) => void;
 }
 
+/** LOS as the product prints it: no trailing ".0" ("2", "2.7"). */
+function losText(value: string | undefined): string {
+  if (!value) return "";
+  const n = Number(value);
+  return Number.isFinite(n) ? String(n) : value;
+}
+
 /** Test Case tab: DRG Version, diagnosis and procedure codes, and the DRG of each grouper after Calculate DRG. */
 export function TestCaseTab({ patient, diagnoses, procedures, onDiagnoses, onProcedures }: TestCaseTabProps) {
   const [lookup, setLookup] = useState<{ kind: "dx" | "px"; index: number } | null>(null);
@@ -118,24 +125,28 @@ export function TestCaseTab({ patient, diagnoses, procedures, onDiagnoses, onPro
         minRows={3}
         maxRows={3}
       />
-      <dl className={styles.detail} aria-label="DRG">
-        {(
-          [
-            ["DRG", detail?.drg],
-            ["DRG Name", detail?.drg_name],
-            ["MDC Name", detail?.mdc_name],
-            ["Arithmetic LOS", detail?.arithmetic_los],
-            ["Geometric LOS", detail?.geometric_los],
-            ["Short Stay Outlier Threshold", detail?.short_stay_outlier_threshold],
-            ["IPPS Comparable Threshold", detail?.ipps_comparable_threshold],
-          ] as const
-        ).map(([label, value]) => (
-          <div key={label} className={styles.detailRow}>
-            <dt>{label}</dt>
-            <dd>{value ?? ""}</dd>
-          </div>
-        ))}
-      </dl>
+      <section className={styles.detailBox} aria-labelledby="tp-drg-caption">
+        <p id="tp-drg-caption" className={styles.gridTitle}>
+          DRG
+        </p>
+        <dl className={styles.detail}>
+          {(
+            [
+              ["DRG Name", detail?.drg_name],
+              ["MDC Name", detail?.mdc_name],
+              ["Arithmetic LOS", losText(detail?.arithmetic_los)],
+              ["Geometric LOS", losText(detail?.geometric_los)],
+              ["Short Stay Outlier Threshold", detail?.short_stay_outlier_threshold],
+              ["IPPS Comparable Threshold", detail?.ipps_comparable_threshold],
+            ] as const
+          ).map(([label, value]) => (
+            <div key={label} className={styles.detailRow}>
+              <dt>{label}</dt>
+              <dd>{value ?? ""}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       <EntryLookup
         open={lookup?.kind === "dx"}

@@ -13,7 +13,6 @@ import { fetcher, putFetcher } from "@/lib/fetcher";
 import { formatDateOnly } from "@/lib/formatDate";
 import { DatedGroupers } from "./EncoderPanels";
 import { ParamGrid } from "./ParamGrid";
-import { FacilityList } from "./ParamLists";
 import { modeActions, ParamScreen, type ParamMode } from "./ParamScreen";
 import { PARAMETERS_DICTIONARY, PARAMETERS_KEY, type AbsParameters, type CodeName, type EncoderFacility, type FacilityItem } from "./types";
 import styles from "./Parameters.module.css";
@@ -152,47 +151,67 @@ export function EncoderScreen({ initialMode = "view" }: { initialMode?: ParamMod
         />
       </>
     );
-  } else if (data && tab === "encoder") {
-    content = (
+  } else if (data && (tab === "encoder" || tab === "patient" || tab === "override")) {
+    const facilityGrid = (
       <ParamGrid
         label="Facility encoders"
         columns={[{ label: "Facility", width: "60%" }, { label: "Interactive Encoder" }]}
         rows={facilityRows}
-        visibleRows={7}
-        width={760}
+        visibleRows={tab === "encoder" ? 7 : 3}
+        width={1000}
         selected={facilityIndex >= 0 ? facilityIndex : null}
-        onSelect={(i) => setFacility(data.facilities[i].mnemonic)}
+        onSelect={(i) => {
+          setFacility(data.facilities[i].mnemonic);
+          setPcIndex(0);
+        }}
       />
     );
-  } else if (data && (tab === "patient" || tab === "override")) {
     content = (
       <>
-        <FacilityList facilities={data.facilities} selected={fac} onSelect={(m) => { setFacility(m); setPcIndex(0); }} editing={false} width={460} />
+        {facilityGrid}
         {tab === "patient" && enc ? (
           <>
-            <ParamGrid
-              label="Patient Class"
-              columns={[{ label: "Patient Class" }]}
-              rows={pcs.map((p) => [pcNames[p.patient_class] ?? p.patient_class])}
-              visibleRows={4}
-              width={460}
-              selected={pc ? pcIndex : null}
-              onSelect={setPcIndex}
-            />
+            <div className={styles.nest1}>
+              <ParamGrid
+                label="Patient Class"
+                columns={[{ label: "Patient Class" }]}
+                rows={pcs.map((p) => [pcNames[p.patient_class] ?? p.patient_class])}
+                visibleRows={3}
+                width={620}
+                selected={pc ? pcIndex : null}
+                onSelect={setPcIndex}
+              />
+            </div>
             {pc ? (
               <>
-                <ParamGrid
-                  title="Grouping Types from Patient Class"
-                  columns={[{ label: "Grouping Type" }, { label: "Grouping Source" }, { label: "Effective Date" }, { label: "Add to Eff Dates", center: true }]}
-                  rows={pc.grouping_types.map((g) => [
-                    g.grouping_type,
-                    g.grouping_source,
-                    g.effective_date ? formatDateOnly(g.effective_date) : "",
-                    g.add_to_eff_dates ? "Y" : "N",
-                  ])}
-                  visibleRows={2}
-                  width={760}
-                />
+                <div className={styles.nest2}>
+                  <ParamGrid
+                    title="Grouping Types from Patient Class"
+                    titleBar
+                    columns={[
+                      { label: "Grouping Type", width: "26%" },
+                      { label: "Grouping Source", width: "26%" },
+                      { label: "Effective Date", width: "26%" },
+                      { label: "Add to Eff Dates", center: true },
+                    ]}
+                    rows={pc.grouping_types.map((g) => [
+                      g.grouping_type,
+                      g.grouping_source,
+                      g.effective_date ? formatDateOnly(g.effective_date) : "",
+                      <input
+                        key="add"
+                        type="checkbox"
+                        className={styles.check}
+                        checked={g.add_to_eff_dates}
+                        readOnly
+                        aria-label={`Add to Eff Dates, ${g.grouping_type}`}
+                      />,
+                    ])}
+                    visibleRows={1}
+                    width={765}
+                    selected={0}
+                  />
+                </div>
                 <DatedGroupers
                   key={`${fac}-${pc.patient_class}`}
                   dates={pc.dates}
@@ -261,6 +280,8 @@ export function EncoderScreen({ initialMode = "view" }: { initialMode?: ParamMod
         )
       ) : null}
       <FacilityLookup
+        hospitalsOnly
+        defaultSort="name"
         open={reportDialog === "facility"}
         onClose={() => setReportDialog(null)}
         initialSelected={reportList.map((f) => ({ id: f.mnemonic, mnemonic: f.mnemonic, name: f.name, him_dept: "", acct_prefix: "" }))}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import useSWR from "swr";
 import useSWRMutation from "swr/mutation";
 import { AppScreen } from "@/components/AppScreen";
@@ -13,6 +13,7 @@ import { PersonLookup, type PersonRow } from "@/components/common/PersonLookup";
 import { PrintDestinationModal, type PrintDestinationChoice } from "@/components/common/PrintDestinationModal";
 import { RadioBox } from "@/components/common/RoutineFields";
 import { EntryListBox } from "@/components/Dictionary/ReportFields";
+import { ChoiceField } from "@/components/ReportPrompt/ChoiceField";
 import { fetcher, mutationFetcher } from "@/lib/fetcher";
 import { parseShortDate } from "@/lib/formatDate";
 import {
@@ -29,21 +30,14 @@ import { LocationLookup, type PickedEntry } from "./lookups";
 import { RecordLocatorTitle } from "./RecordLocatorScreen";
 import styles from "./RecordLocator.module.css";
 
+const PAGE_BREAK_OPTIONS = ["Yes", "No"];
+
 const SORTS: Array<{ value: SignedOutSort; label: string }> = [
   { value: "location_user", label: "Location/User" },
   { value: "name", label: "Name" },
   { value: "terminal_digit", label: "Terminal Digit" },
   { value: "emr_number", label: "EMR Number" },
 ];
-
-/** Default look-back of the productivity From Date (one year less two days, as the prompt opens). */
-const PRODUCTIVITY_LOOKBACK_DAYS = 363;
-
-function minusDays(iso: string, days: number): string {
-  const [y, m, d] = iso.split("-").map(Number);
-  const t = new Date(Date.UTC(y, m - 1, d - days));
-  return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, "0")}-${String(t.getUTCDate()).padStart(2, "0")}`;
-}
 
 /** Report prompt chrome: title bar, no context strip, an empty panel, Cancel / OK → Print Destination. */
 function ReportFrame({
@@ -66,7 +60,13 @@ function ReportFrame({
   const router = useRouter();
   const user = useCurrentUser();
   const [destination, setDestination] = useState(false);
+  const promptRef = useRef<HTMLDivElement>(null);
   const home = recordLocatorRoutes.desktop("reports");
+
+  // The prompt opens with its first entry row active.
+  useEffect(() => {
+    promptRef.current?.querySelector<HTMLInputElement>("input:not([disabled])")?.focus();
+  }, []);
   return (
     <AppScreen
       title={<RecordLocatorTitle screen={screen} />}
@@ -91,7 +91,9 @@ function ReportFrame({
         ),
       }}
     >
-      <div className={styles.prompt}>{children}</div>
+      <div ref={promptRef} className={styles.prompt}>
+        {children}
+      </div>
       <PrintDestinationModal
         open={destination}
         busy={busy}
@@ -105,14 +107,23 @@ function ReportFrame({
   );
 }
 
-function DateRows({ rows, bare = false }: { rows: Array<{ label: string; value: string; set: (v: string) => void }>; bare?: boolean }) {
+function DateRows({
+  rows,
+  bare = false,
+  compact = false,
+}: {
+  rows: Array<{ label: string; value: string; set: (v: string) => void }>;
+  bare?: boolean;
+  /** Inputs start right after the labels instead of in a wide label column. */
+  compact?: boolean;
+}) {
   const id = useId();
   const [picking, setPicking] = useState<number | null>(null);
   const current = picking !== null ? rows[picking] : undefined;
   return (
     <div className={bare ? styles.contents : styles.promptBox}>
       {rows.map((r, i) => (
-        <div key={r.label} className={styles.promptRow}>
+        <div key={r.label} className={compact ? `${styles.promptRow} ${styles.promptRowCompact}` : styles.promptRow}>
           <label htmlFor={`${id}-${i}`}>
             <span aria-hidden="true">* </span>
             {r.label}
@@ -142,7 +153,23 @@ function DateRows({ rows, bare = false }: { rows: Array<{ label: string; value: 
 }
 
 /** Multiple-person list (User / Supervisor) backed by the Person Lookup. */
-function PersonList({ label, people, onChange, wide }: { label: string; people: PersonRow[]; onChange: (p: PersonRow[]) => void; wide?: boolean }) {
+function PersonList({
+  label,
+  people,
+  onChange,
+  wide,
+  rowTools = true,
+  lookupTitle,
+}: {
+  label: string;
+  /** Lookup title naming the field's role ("Supervisor Lookup"); Person Lookup by default. */
+  lookupTitle?: string;
+  people: PersonRow[];
+  onChange: (p: PersonRow[]) => void;
+  wide?: boolean;
+  /** "+ ×" under the list (removing is also done by unselecting in the lookup). */
+  rowTools?: boolean;
+}) {
   const [search, setSearch] = useState<string | null>(null);
   return (
     <div className={wide ? styles.promptListWide : styles.promptList}>
@@ -152,7 +179,7 @@ function PersonList({ label, people, onChange, wide }: { label: string; people: 
         onAdd={(text) => setSearch(text)}
         onRemove={(k) => onChange(people.filter((p) => p.id !== k))}
         onLookup={() => setSearch("")}
-        rowTools
+        rowTools={rowTools}
         wide
       />
       {search !== null ? (
@@ -160,6 +187,7 @@ function PersonList({ label, people, onChange, wide }: { label: string; people: 
           open
           detailed
           multiple
+          title={lookupTitle}
           initialSearch={search}
           initialSelected={people}
           onClose={() => setSearch(null)}
@@ -229,7 +257,7 @@ export function SignedOutReportScreen() {
           onAdd={(text) => setLocSearch(text)}
           onRemove={(k) => setLocations((l) => l.filter((e) => String(e.id) !== k))}
           onLookup={() => setLocSearch("")}
-          rowTools
+          rowTools={false}
           wide
         />
       </div>
@@ -237,14 +265,10 @@ export function SignedOutReportScreen() {
       <div className={styles.promptBox}>
         <DateRows bare rows={[{ label: "Signed Out On/Before", value: onBefore, set: setOnBefore }]} />
         <div className={styles.promptRow}>
-          <label htmlFor={`${id}-break`}>
+          <span id={`${id}-break`}>
             <span aria-hidden="true">* </span>Page Break for New Location/User
-          </label>
-          <select id={`${id}-break`} className={styles.textInput} value={pageBreak} aria-required="true" onChange={(e) => setPageBreak(e.target.value)}>
-            <option value="" />
-            <option value="Yes">Yes</option>
-            <option value="No">No</option>
-          </select>
+          </span>
+          <ChoiceField labelId={`${id}-break`} value={pageBreak} options={PAGE_BREAK_OPTIONS} onChange={setPageBreak} keepCase />
         </div>
       </div>
       <RadioBox legend="Sort By" name={`${id}-sort`} options={SORTS} value={sort} onChange={setSort} />
@@ -263,19 +287,12 @@ export function SignedOutReportScreen() {
 /** Record Locator Productivity Report prompt: Supervisor / User lists and a From–Thru range. */
 export function ProductivityReportScreen() {
   const router = useRouter();
-  const today = useToday();
   const [supervisors, setSupervisors] = useState<PersonRow[]>([]);
   const [users, setUsers] = useState<PersonRow[]>([]);
   const [from, setFrom] = useState("");
   const [thru, setThru] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
   const { trigger, isMutating } = useSWRMutation(recordLocatorKeys.productivityReport, mutationFetcher<ReportRunOut>);
-
-  useEffect(() => {
-    if (!today) return;
-    setFrom((v) => v || shortDate(minusDays(today, PRODUCTIVITY_LOOKBACK_DAYS)));
-    setThru((v) => v || shortDate(today));
-  }, [today]);
 
   const validate = () =>
     [parseShortDate(from) ? null : "From Date on Report", parseShortDate(thru) ? null : "Thru Date on Report"].filter(
@@ -300,9 +317,10 @@ export function ProductivityReportScreen() {
 
   return (
     <ReportFrame screen="Record Locator Productivity Report" errors={errors} setErrors={setErrors} validate={validate} run={run} busy={isMutating}>
-      <PersonList label="Supervisor" people={supervisors} onChange={setSupervisors} />
-      <PersonList label="User" people={users} onChange={setUsers} />
+      <PersonList label="Supervisor" lookupTitle="Supervisor Lookup" people={supervisors} onChange={setSupervisors} />
+      <PersonList label="User" people={users} onChange={setUsers} rowTools={false} />
       <DateRows
+        compact
         rows={[
           { label: "From Date", value: from, set: setFrom },
           { label: "Thru Date", value: thru, set: setThru },

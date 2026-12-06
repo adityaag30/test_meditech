@@ -2,39 +2,42 @@
   background: #8e9ca7;
 }
 
+/* Form ≈1025 px at 1920 (video 470 → 1415), its groups share one label column; every value bar spans its group. */
 .patientForm {
   display: flex;
   flex-direction: column;
-  gap: 26px;
-  width: min(100%, 945px);
+  gap: 10px;
+  width: min(100%, 1025px);
   margin: 14px auto 0;
 }
 
-.patientForm > .versions {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 220px) max-content minmax(0, 120px);
-  column-gap: 8px;
-  row-gap: 1px;
-  align-items: center;
+.patientForm > .group {
+  grid-template-columns: minmax(max-content, 245px) minmax(0, 1fr);
+  padding: 6px 8px 8px 8px;
+}
+
+.gap {
+  grid-column: 1 / -1;
+  height: 18px;
 }
 
 .wide {
-  width: min(100%, 560px);
-}
-
-.date {
-  width: 132px;
-}
-
-.short {
-  width: 140px;
-}
-
-.version {
   width: 100%;
 }
 
-.codeSet {
+/* Birth Sex is a plain MEDITECH value bar; its ▾ shows only while the field is active. */
+.plainSelect {
+  appearance: none;
+}
+
+.plainSelect:focus {
+  background-image: linear-gradient(45deg, transparent 50%, #1d2a1d 50%), linear-gradient(135deg, #1d2a1d 50%, transparent 50%);
+  background-position: calc(100% - 9px) 8px, calc(100% - 5px) 8px;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+}
+
+.version {
   width: 100%;
 }
 
@@ -72,12 +75,11 @@
   text-align: center;
 }
 
+/* Row tools sit under the grid, bottom-left. */
 .tools {
-  position: absolute;
-  top: 0;
-  left: 4px;
   display: flex;
   gap: 2px;
+  padding: 2px 4px;
 }
 
 .tools button {
@@ -166,12 +168,15 @@
   width: 100%;
 }
 
+.detailBox {
+  width: min(100%, 900px);
+  border: 1px solid #8f9aa6;
+}
+
 .detail {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  width: min(100%, 900px);
   margin: 0;
-  border: 1px solid #8f9aa6;
 }
 
 .detailRow {
@@ -197,7 +202,7 @@
 }
 
 @media (max-width: 767px) {
-  .patientForm > .versions {
+  .patientForm > .group {
     grid-template-columns: minmax(0, 1fr);
   }
 }

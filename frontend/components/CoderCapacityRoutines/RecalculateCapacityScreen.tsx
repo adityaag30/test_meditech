@@ -12,6 +12,7 @@ import { errorLines } from "@/components/Dictionary/errors";
 import { dictionaryKeys, type EntrySummary } from "@/lib/dictionaries/api";
 import { mutationFetcher } from "@/lib/fetcher";
 import { formatDateOnly } from "@/lib/formatDate";
+import { GridScrollFrame } from "@/components/CoderDesktop";
 import { useCurrentUser } from "@/lib/useCurrentUser";
 import { STATISTICAL_DESKTOP, StatisticsBanner, capacityRoutes, statisticsActions } from "./statistics";
 import type { CapacityRecalculationPage, RecalculationRequest } from "./types";
@@ -100,6 +101,7 @@ export function RecalculateCapacityScreen() {
       context={{ children: <StatisticsBanner view="other-productivity" /> }}
       actions={statisticsActions("recalculate", "other-productivity")}
       actionsLabel="Statistical Desktop views"
+      panelWidth={190}
       footer={{
         end: (
           <>
@@ -120,31 +122,33 @@ export function RecalculateCapacityScreen() {
           <p id="recalc-coder-title" className={styles.listTitle}>
             Coder
           </p>
-          <ul className={styles.coderList} style={{ maxHeight: `${VISIBLE_ROWS * 22}px` }}>
-            {Array.from({ length: rows }, (_, i) => {
-              const coder = coders[i];
-              const isActive = active === i;
-              return (
-                <li key={coder?.id ?? `empty-${i}`} className={isActive ? styles.active : undefined}>
-                  {i <= coders.length ? (
-                    <button
-                      type="button"
-                      className={styles.rowButton}
-                      aria-label={coder ? `Coder ${coder.name}` : "Coder, add from ABS Coder Lookup"}
-                      onFocus={() => setActive(i)}
-                      onClick={() => {
-                        setActive(i);
-                        setLookupOpen(true);
-                      }}
-                    >
-                      <span>{coder?.name ?? ""}</span>
-                      {isActive ? <span className={styles.arrow} aria-hidden="true" /> : null}
-                    </button>
-                  ) : null}
-                </li>
-              );
-            })}
-          </ul>
+          <GridScrollFrame maxHeight={`${VISIBLE_ROWS * 23 + 1}px`}>
+            <ul className={styles.coderList}>
+              {Array.from({ length: rows }, (_, i) => {
+                const coder = coders[i];
+                const isActive = active === i;
+                return (
+                  <li key={coder?.id ?? `empty-${i}`} className={isActive ? styles.active : undefined}>
+                    {i <= coders.length ? (
+                      <button
+                        type="button"
+                        className={styles.rowButton}
+                        aria-label={coder ? `Coder ${coder.name}` : "Coder, add from ABS Coder Lookup"}
+                        onFocus={() => setActive(i)}
+                        onClick={() => {
+                          setActive(i);
+                          setLookupOpen(true);
+                        }}
+                      >
+                        <span>{coder?.name ?? ""}</span>
+                        {isActive ? <span className={styles.arrow} aria-hidden="true" /> : null}
+                      </button>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          </GridScrollFrame>
           {typeof active === "number" ? (
             <div className={styles.rowTools}>
               <button type="button" className={styles.rowTool} aria-label="Insert coder row" onClick={() => setLookupOpen(true)}>
@@ -167,6 +171,7 @@ export function RecalculateCapacityScreen() {
       <DateModal
         open={picking !== null}
         value={picking === "begin" ? begin : end}
+        minDate={picking === "end" ? begin : null}
         onClose={() => setPicking(null)}
         onConfirm={(iso) => {
           if (picking === "begin") {

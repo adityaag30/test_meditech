@@ -27,13 +27,14 @@ export function CriteriaGrid({ section, rows, minRows, editable = false, current
       <table className={styles.grid} aria-label={caption}>
         <colgroup>
           <col className={styles.seqCol} />
-          <col style={{ width: sort ? "34%" : "33%" }} />
-          {sort ? null : <col style={{ width: "5%" }} />}
-          <col style={{ width: sort ? "10%" : "24%" }} />
-          <col style={{ width: sort ? "19%" : "18%" }} />
-          <col style={{ width: sort ? "19%" : "17%" }} />
-          <col style={{ width: sort ? "6%" : "6%" }} />
-          {sort ? <col style={{ width: "6%" }} /> : null}
+          <col style={{ width: sort ? "31%" : "30%" }} />
+          {sort ? null : <col style={{ width: "72px" }} />}
+          <col style={{ width: sort ? "18.5%" : "22%" }} />
+          <col style={{ width: sort ? "18%" : "16.5%" }} />
+          <col style={{ width: sort ? "18%" : "16.5%" }} />
+          {/* Thru Exact keeps its full caption (fixed); the last column takes what is left. */}
+          {sort ? <col style={{ width: "96px" }} /> : <col />}
+          {sort ? <col /> : null}
         </colgroup>
         <thead>
           <tr>

@@ -5,19 +5,28 @@ import { RecordGrid } from "@/components/Dictionary/RecordGrid";
 import { FieldGrid, FieldText } from "@/components/common/FieldGrid";
 import { Tabs, type TabItem } from "@/components/common/Tabs";
 import { formatBirthdate, type AccountDetail } from "@/lib/coderDesktop";
+import { formatDateTime } from "@/lib/formatDate";
 import styles from "./CoderDesktop.module.css";
 
 const TABS: TabItem[] = [
   { id: "patient", label: "Patient" },
   { id: "address", label: "Address" },
-  { id: "demographics", label: "Demo/Emplr", disabled: true },
+  { id: "demographics", label: "Demo/Emplr" },
   { id: "contacts", label: "Contacts" },
-  { id: "prof-contacts", label: "Prof Contacts", disabled: true },
-  { id: "insurances", label: "Insurances", disabled: true },
-  { id: "guarantor", label: "Guarantor", disabled: true },
-  { id: "provider", label: "Provider", disabled: true },
-  { id: "visit", label: "Visit", disabled: true },
+  { id: "prof-contacts", label: "Prof Contacts" },
+  { id: "insurances", label: "Insurances" },
+  { id: "guarantor", label: "Guarantor" },
+  { id: "provider", label: "Provider" },
+  { id: "visit", label: "Visit" },
 ];
+
+/** Tabs whose registration data this desktop does not hold: an empty-state line. */
+const EMPTY_TABS: Record<string, string> = {
+  demographics: "No demographic or employer details on file.",
+  "prof-contacts": "No professional contacts on file.",
+  guarantor: "No guarantor on file.",
+  provider: "No providers on file.",
+};
 
 type Field = [string, string];
 
@@ -30,9 +39,9 @@ function fields(rows: Field[]) {
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ title, children, className }: { title: string; children: ReactNode; className?: string }) {
   return (
-    <section className={styles.section} aria-label={title}>
+    <section className={[styles.section, className].filter(Boolean).join(" ")} aria-label={title}>
       <h3 className={styles.sectionTitle}>{title}</h3>
       {children}
     </section>
@@ -96,7 +105,7 @@ export function RegInfoView({ account: a }: { account: AccountDetail }) {
       ) : null}
       {tab === "address" ? (
         <div className={styles.stack}>
-          <Section title="Current Address/Phone">
+          <Section title="Current Address/Phone" className={styles.regPanelNarrow}>
             {fields([
               ["Address", a.address],
               ["City", a.city],
@@ -113,7 +122,7 @@ export function RegInfoView({ account: a }: { account: AccountDetail }) {
             ])}
             {phoneGrid(a.phone ? [[a.phone, a.phone_type]] : [])}
           </Section>
-          <Section title="Confidential Communication">
+          <Section title="Confidential Communication" className={styles.regPanelWide}>
             {fields([
               ["Conf Comm Addr", ""],
               ["Address", ""],
@@ -146,17 +155,44 @@ export function RegInfoView({ account: a }: { account: AccountDetail }) {
             }}
             value={[]}
           />
-          {fields(
-            ["Contact Type", "Last Name", "First Name", "Middle", "Suffix", "Address", "City", "State", "Zip",
-              "County", "Country", "Email", "Language", "Rel to Pat"].map((l): Field => [l, ""]),
-          )}
-          {phoneGrid([])}
-          {fields(
-            ["Discuss patient's healthcare", "Appointment (e.g. dates)", "Clinical (e.g. test results)",
-              "Financial (e.g. balance due)"].map((l): Field => [l, ""]),
-          )}
+          <div className={styles.regContactForm}>
+            {fields(
+              ["Contact Type", "Last Name", "First Name", "Middle", "Suffix", "Address", "City", "State", "Zip",
+                "County", "Country", "Email", "Language", "Rel to Pat"].map((l): Field => [l, ""]),
+            )}
+          </div>
+          <div className={styles.regContactPhones}>{phoneGrid([])}</div>
+          <div className={styles.regContactPhones}>
+            {fields(
+              ["Discuss patient's healthcare", "Appointment (e.g. dates)", "Clinical (e.g. test results)",
+                "Financial (e.g. balance due)"].map((l): Field => [l, ""]),
+            )}
+          </div>
         </div>
       ) : null}
+      {tab === "insurances" ? (
+        <div className={`${styles.stack} ${styles.regPanelNarrow}`}>
+          {fields([
+            ["Primary Ins", a.primary_insurance],
+            ["Financial Class", a.financial_class],
+          ])}
+        </div>
+      ) : null}
+      {tab === "visit" ? (
+        <div className={`${styles.stack} ${styles.regPanelNarrow}`}>
+          {fields([
+            ["Facility", a.facility_name],
+            ["Reg Type", a.reg_type],
+            ["Patient Class", a.patient_class_name],
+            ["Location", a.location_name],
+            ["Admit Date/Time", formatDateTime(a.admit_at)],
+            ["Discharge Date/Time", a.discharge_at ? formatDateTime(a.discharge_at) : ""],
+            ["Length of Stay", a.length_of_stay === null ? "" : String(a.length_of_stay)],
+            ["Dis Disposition", a.discharge_disposition],
+          ])}
+        </div>
+      ) : null}
+      {tab in EMPTY_TABS ? <p className={styles.status}>{EMPTY_TABS[tab]}</p> : null}
       </Tabs>
     </div>
   );

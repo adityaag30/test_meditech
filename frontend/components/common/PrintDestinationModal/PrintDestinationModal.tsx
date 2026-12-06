@@ -28,8 +28,14 @@ export interface PrintDestinationModalProps {
   onClose: () => void;
   onConfirm: (choice: PrintDestinationChoice) => void;
   busy?: boolean;
-  /** Adds "Fax" (not offered) and "Schedule", which calls this (report prompts). */
+  /** Makes "Schedule" open the report schedule (report prompts); implies `variant="report"`. */
   onSchedule?: () => void;
+  /**
+   * `report`: the report-prompt form of the dialog (facility-cocknamb 00:06:21) — "Printer:" style
+   * labels and "Fax" (faded) / "Schedule" after Archive. `dictionary` (default): no colons, no Fax /
+   * Schedule (apgar-score / view-complication-comorbidity-exclusion frames).
+   */
+  variant?: "dictionary" | "report";
 }
 
 /** "Print Destination" dialog opened by OK on every report screen. */
@@ -39,7 +45,10 @@ export function PrintDestinationModal({
   onConfirm,
   busy = false,
   onSchedule,
+  variant,
 }: PrintDestinationModalProps) {
+  const report = variant === "report" || Boolean(onSchedule);
+  const colon = report ? ":" : "";
   const copiesId = useId();
   const [destination, setDestination] = useState<PrintDestination>("Preview");
   const [copies, setCopies] = useState("1");
@@ -61,14 +70,16 @@ export function PrintDestinationModal({
       selected: destination === d,
       onSelect: () => setDestination(d),
     })),
-    ...(onSchedule
+    ...(report
       ? [
           { id: "fax", label: "Fax", disabled: true },
-          { id: "schedule", label: "Schedule", onSelect: onSchedule },
+          onSchedule
+            ? { id: "schedule", label: "Schedule", onSelect: onSchedule }
+            : { id: "schedule", label: "Schedule", inactive: true },
         ]
       : []),
-    { id: "preferences", label: "Preferences", groupStart: true, disabled: true },
-    { id: "refresh", label: "Refresh", disabled: true },
+    { id: "preferences", label: "Preferences", groupStart: true, inactive: true },
+    { id: "refresh", label: "Refresh", inactive: true },
   ];
 
   return (
@@ -97,17 +108,17 @@ export function PrintDestinationModal({
           rows={[
             {
               id: "printer",
-              label: "Printer",
+              label: `Printer${colon}`,
               value: <FieldText>{destination}</FieldText>,
             },
             {
               id: "description",
-              label: "Description",
+              label: `Description${colon}`,
               value: <FieldText>{DESCRIPTIONS[destination]}</FieldText>,
             },
             {
               id: "copies",
-              label: "Copies",
+              label: `Copies${colon}`,
               htmlFor: copiesId,
               value: (
                 <input

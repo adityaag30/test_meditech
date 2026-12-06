@@ -124,6 +124,28 @@
   text-align: center;
 }
 
+/* Reg Info panels (abstracting-coder-desktop-ef2 00:18:14, work area 95→1660 video px):
+   Current Address/Phone 345→1053, Confidential Communication 352→1437, contact form 185→1097. */
+.regPanelNarrow {
+  width: 45%;
+  margin-left: 13.5%;
+}
+
+.regPanelWide {
+  width: 69%;
+  margin-left: 13.9%;
+}
+
+.regContactForm {
+  width: 58%;
+  margin-left: 1.5%;
+}
+
+.regContactPhones {
+  width: 44%;
+  margin-left: 2%;
+}
+
 .historyFilters {
   display: grid;
   grid-template-columns: minmax(0, 360px) minmax(0, 360px) minmax(0, 650px);
@@ -271,6 +293,14 @@
   .regGrid,
   .historyBottom {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .regPanelNarrow,
+  .regPanelWide,
+  .regContactForm,
+  .regContactPhones {
+    width: 100%;
+    margin-left: 0;
   }
 }
 

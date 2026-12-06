@@ -27,7 +27,7 @@ export function TitleBar({
 }: TitleBarProps) {
   return (
     <header className={styles.bar}>
-      <Link href={returnHref} className={styles.logo}>
+      <Link href={returnHref} className={styles.logo} aria-label="Return To">
         <span className={styles.logoTile} aria-hidden="true">
           E
         </span>
@@ -44,7 +44,7 @@ export function TitleBar({
           <HelpIcon />
           <span className={styles.tileLabel}>Help</span>
         </button>
-        <button type="button" className={styles.tile}>
+        <button type="button" className={styles.tile} aria-label="User">
           <span className={styles.avatar} aria-hidden="true">
             {userInitials ?? <UserGlyph />}
           </span>

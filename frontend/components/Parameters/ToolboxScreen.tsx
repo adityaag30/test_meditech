@@ -34,7 +34,9 @@ const date = (v: string | null) => (v ? formatDateOnly(v) : "");
 
 function SubTabs({ tabs, selected, onSelect, label }: { tabs: string[]; selected: string; onSelect: (t: string) => void; label: string }) {
   return (
-    <Tabs tabs={tabs.map((t) => ({ id: t, label: t }))} selected={selected} onSelect={onSelect} label={label} />
+    <div className={styles.subTabs}>
+      <Tabs tabs={tabs.map((t) => ({ id: t, label: t }))} selected={selected} onSelect={onSelect} label={label} tabWidth={128} />
+    </div>
   );
 }
 
@@ -74,9 +76,10 @@ function OtherVendorMain({ t, encoder }: { t: ToolboxFacility; encoder: string }
 function OtherVendorHdm({ t }: { t: ToolboxFacility }) {
   return (
     <>
-      <Panel caption="3M HDM Interface" width={600}>
+      <Panel caption="3M HDM Interface" width={800}>
         <Fields
           editing={false}
+          width={690}
           fields={rows([
             ["HDM Interface", yn(t.hdm_interface)],
             ["HDM Charge Interface", yn(t.hdm_charge_interface)],
@@ -88,15 +91,17 @@ function OtherVendorHdm({ t }: { t: ToolboxFacility }) {
           ])}
         />
         <ParamGrid
-          title="Inbound Interface Check Override"
-          columns={[{ label: "Check", width: "70%" }, { label: "Action" }]}
+          label="Inbound Interface Check Override"
+          columns={[{ label: "Inbound Interface Check Override", width: "75%", help: true }, { label: "Action" }]}
           rows={t.inbound_check_overrides.map((o) => [o.check, o.action])}
           selected={0}
+          scrollRail
         />
       </Panel>
-      <Panel caption="3M HDM Optional Inbound Data" width={600}>
+      <Panel caption="3M HDM Optional Inbound Data" width={690}>
         <Fields
           editing={false}
+          helpLabels
           fields={rows([
             ["Read Accident/Occurrence Codes", yn(t.read_accident_occurrence_codes)],
             ["Read Accident State", yn(t.read_accident_state)],
@@ -106,9 +111,10 @@ function OtherVendorHdm({ t }: { t: ToolboxFacility }) {
           ])}
         />
       </Panel>
-      <Panel caption="3M ProFee Interface" width={600}>
+      <Panel caption="3M ProFee Interface" width={920}>
         <Fields
           editing={false}
+          width={855}
           fields={rows([
             ["ProFee Interface", yn(t.profee_interface)],
             ["HL7 Version", t.profee_hl7_version],
@@ -122,6 +128,7 @@ function OtherVendorHdm({ t }: { t: ToolboxFacility }) {
           label="ProFee locations"
           columns={[{ label: "Location", width: "50%" }, { label: "Default Sending Facility" }]}
           rows={t.profee_locations.map((l) => [l.location, l.sending_facility])}
+          scrollRail
         />
       </Panel>
     </>
@@ -179,10 +186,10 @@ function StatisticalDesktop({ t, names, sub, onSub }: { t: ToolboxFacility; name
 }
 
 /** ABS Toolbox Parameters: interface, vendor and statistics options of the parameter record (view only). */
-export function ToolboxScreen() {
+export function ToolboxScreen({ initialTab = "main", initialSub = "Main" }: { initialTab?: string; initialSub?: string }) {
   const { data, error } = useSWR<AbsParameters | undefined>(PARAMETERS_KEY, fetcher);
-  const [tab, setTab] = useState("main");
-  const [vendorSub, setVendorSub] = useState("Main");
+  const [tab, setTab] = useState(TABS.some((x) => x.id === initialTab) ? initialTab : "main");
+  const [vendorSub, setVendorSub] = useState(initialSub);
   const [statsSub, setStatsSub] = useState("Productivity");
   const [facility, setFacility] = useState<string | null>(null);
   const fac = facility ?? data?.facilities[0]?.mnemonic ?? "";
@@ -192,8 +199,8 @@ export function ToolboxScreen() {
   if (data && tab === "main") {
     content = (
       <>
-        <Fields editing={false} width={600} fields={rows([["Utilize Submission File Correction Queue Routines", yn(data.main.utilize_subm_correction_queue)]])} />
-        <Panel caption="Grouper Version Updates" width={600}>
+        <Fields editing={false} width={865} fields={rows([["Utilize Submission File Correction Queue Routines", yn(data.main.utilize_subm_correction_queue)]])} />
+        <Panel caption="Grouper Version Updates" width={690}>
           <Fields
             editing={false}
             fields={rows([
@@ -208,7 +215,7 @@ export function ToolboxScreen() {
   } else if (data && (tab === "vendor" || tab === "stats")) {
     content = (
       <>
-        <FacilityList facilities={data.facilities} selected={fac} onSelect={setFacility} editing={false} />
+        <FacilityList facilities={data.facilities} selected={fac} onSelect={setFacility} editing={false} width={590} />
         {tab === "vendor" ? (
           <SubTabs tabs={["Main", "3M HDM/ProFee"]} selected={vendorSub} onSelect={setVendorSub} label="Other Vendor sections" />
         ) : null}
@@ -233,7 +240,7 @@ export function ToolboxScreen() {
       {data ? (
         <Tabs tabs={TABS} selected={tab} onSelect={setTab} label="ABS Toolbox Parameters sections">
           <div className={styles.workspace}>
-            <div className={styles.column} style={{ "--form-left": "10.5vw" } as CSSProperties}>
+            <div className={styles.column} style={{ "--form-left": tab === "main" ? "26vw" : "10.5vw" } as CSSProperties}>
               {content}
             </div>
           </div>

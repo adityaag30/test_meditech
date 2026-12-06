@@ -91,8 +91,11 @@ export function HistoryInstances({
   section,
   rows,
   transaction,
+  hideWho = false,
 }: {
   section: HistorySectionDef;
+  /** Current view: the selected version names the user / device, so the History drops User / Client. */
+  hideWho?: boolean;
   /** The section's history rows, newest first. */
   rows: HistoryRow[];
   /** Selected transaction key, when the section lists transactions. */
@@ -112,7 +115,8 @@ export function HistoryInstances({
   const current = instances.find((x) => x.join("|") === picked) ?? instances[0];
   const currentKey = current?.join("|") ?? null;
   const history = scoped.filter((r) => instanceOf(r).join("|") === currentKey);
-  const lead = section.who ? ["When", "Action", "User", "Client"] : ["When", "Action"];
+  const who = section.who && !hideWho;
+  const lead = who ? ["When", "Action", "User", "Client"] : ["When", "Action"];
 
   return (
     <>
@@ -178,7 +182,7 @@ export function HistoryInstances({
               <tr key={row.id}>
                 <td>{formatDateTime(row.occurred_at)}</td>
                 <td>{row.action}</td>
-                {section.who ? (
+                {who ? (
                   <>
                     <td>{row.user_name}</td>
                     <td>{row.client}</td>

@@ -153,7 +153,8 @@ export function RegistrationAccountLookup({ onClose, onSelect, initialSearch = "
         visitOf
           ? {
               body: <VisitDataView accountNumber={visitOf} />,
-              footerCenter: <Button onClick={() => onSelect(visitOf)}>Select Account</Button>,
+              // The product closes the lookup here and returns to the Account Identifier prompt.
+              footerCenter: <Button onClick={onClose}>Select Account</Button>,
               footerEnd: <Button onClick={() => setVisitOf(null)}>Back</Button>,
             }
           : undefined

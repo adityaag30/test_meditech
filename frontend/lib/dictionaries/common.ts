@@ -100,7 +100,13 @@ export const activeLookup: LookupDef = {
 export function listReport(
   label: string,
   slug: string,
-  opts: { version?: "shown" | "required"; rowTools?: boolean; radios?: RadioDef[] } = {},
+  opts: {
+    version?: "shown" | "required";
+    rowTools?: boolean;
+    radios?: RadioDef[];
+    listWidth?: number;
+    rangeInputWidth?: number;
+  } = {},
 ): ReportItem[] {
   const items: ReportItem[] = [];
   if (opts.version) items.push({ kind: "version", editable: opts.version === "required" });
@@ -120,6 +126,8 @@ export function listReport(
       dictionary: slug,
       includeKey: "include",
       rowTools: opts.rowTools,
+      listWidth: opts.listWidth,
+      rangeInputWidth: opts.rangeInputWidth,
     },
     { kind: "radios", groups: [formatRadio] },
   );
@@ -230,6 +238,7 @@ export function standardDefinition(
         | "report"
         | "summaryAction"
         | "extraActions"
+        | "reportNeedsEntry"
       >
     > & {
       reportLabel: string;
@@ -255,6 +264,7 @@ export function standardDefinition(
     report: def.report ?? compactReport(def.reportLabel, def.slug, { facilities: Boolean(def.facilities) }),
     summaryAction: def.summaryAction,
     extraActions: def.extraActions,
+    reportNeedsEntry: def.reportNeedsEntry,
   };
 }
 

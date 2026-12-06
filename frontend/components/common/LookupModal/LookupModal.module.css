@@ -26,20 +26,33 @@
   background: var(--color-field-focus-bg);
 }
 
+/* One grid for header and rows (subgrid), so the header spans exactly the row width and every
+   column takes the width of its widest value. Result text is 15 px with an 18 px pitch
+   (apc-dictionary modal-apc-version-lookup: "July 1, 2026 APC Version" ≈189 CSS px, rows ≈19 px). */
 .table {
+  display: grid;
+  grid-template-columns: var(--lookup-cols);
   width: fit-content;
-  min-width: min(430px, 100%);
   max-width: 100%;
   margin: 0 auto;
   border: 1px solid var(--color-field-border);
+  background: var(--color-field-border);
   overflow-x: auto;
+  font-size: 15px;
+  line-height: 18px;
+}
+
+.table[hidden] {
+  display: none;
 }
 
 .headerRow,
+.list,
 .row {
   display: grid;
-  grid-template-columns: var(--lookup-cols);
-  gap: 1px;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  column-gap: 1px;
 }
 
 .headerRow {
@@ -55,9 +68,8 @@
 }
 
 .list {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
+  row-gap: 1px;
+  padding-top: 1px;
   background: var(--color-field-border);
   cursor: default;
 }
@@ -73,6 +85,11 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Greyed rows (ICD category codes); the highlight keeps its own colours. */
+.dimRow:not(.activeRow) .cell {
+  color: var(--color-button-disabled-text);
 }
 
 .activeRow .cell,

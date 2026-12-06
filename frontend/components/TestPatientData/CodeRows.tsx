@@ -37,7 +37,7 @@ export function CodeRows<T extends CodeRow>({
   lookupLabel,
   extra = [],
   tools = false,
-  minRows = 3,
+  minRows = 5,
 }: CodeRowsProps<T>) {
   const [current, setCurrent] = useState(0);
   const shown = [...rows, blank];
@@ -60,40 +60,6 @@ export function CodeRows<T extends CodeRow>({
   return (
     <section className={styles.codeGrid} aria-label={title}>
       <p className={styles.gridTitle}>{title}</p>
-      {tools ? (
-        <div className={styles.tools} role="toolbar" aria-label={`${title} row tools`}>
-          <button
-            type="button"
-            aria-label="Insert row"
-            disabled={!hasRow}
-            onClick={() => onChange([...rows.slice(0, current), { ...blank }, ...rows.slice(current)])}
-          >
-            +
-          </button>
-          <button type="button" aria-label="Move row up" disabled={!hasRow || current === 0} onClick={() => move(current, current - 1)}>
-            ↑
-          </button>
-          <button
-            type="button"
-            aria-label="Move row down"
-            disabled={!hasRow || current >= rows.length - 1}
-            onClick={() => move(current, current + 1)}
-          >
-            ↓
-          </button>
-          <button
-            type="button"
-            aria-label="Remove row"
-            disabled={!hasRow}
-            onClick={() => {
-              onChange(rows.filter((_, k) => k !== current));
-              setCurrent(Math.max(0, current - 1));
-            }}
-          >
-            ×
-          </button>
-        </div>
-      ) : null}
       <table className={styles.table}>
         <colgroup>
           <col style={{ width: "48px" }} />
@@ -152,6 +118,40 @@ export function CodeRows<T extends CodeRow>({
           ))}
         </tbody>
       </table>
+      {tools ? (
+        <div className={styles.tools} role="toolbar" aria-label={`${title} row tools`}>
+          <button
+            type="button"
+            aria-label="Insert row"
+            disabled={!hasRow}
+            onClick={() => onChange([...rows.slice(0, current), { ...blank }, ...rows.slice(current)])}
+          >
+            +
+          </button>
+          <button type="button" aria-label="Move row up" disabled={!hasRow || current === 0} onClick={() => move(current, current - 1)}>
+            ↑
+          </button>
+          <button
+            type="button"
+            aria-label="Move row down"
+            disabled={!hasRow || current >= rows.length - 1}
+            onClick={() => move(current, current + 1)}
+          >
+            ↓
+          </button>
+          <button
+            type="button"
+            aria-label="Remove row"
+            disabled={!hasRow}
+            onClick={() => {
+              onChange(rows.filter((_, k) => k !== current));
+              setCurrent(Math.max(0, current - 1));
+            }}
+          >
+            ×
+          </button>
+        </div>
+      ) : null}
     </section>
   );
 }

@@ -59,7 +59,9 @@ radio helpers): `frontend/lib/dictionaries/common.ts`.
   versioned dictionary is kept by grouper version — the entries of the `grouper-version` dictionary
   (read through `grouper_versions()` in `backend/app/services/reference_service.py`). `dictionary_entries.category` is a lookup partition:
   HCPCS level (`I` / `II`) on HCPCS/CPT and Modifier entries, code-edit type (`DX` / `HCPCS`).
-- `facilities` (MIS Facility), `staff_users`. Grouper versions 39 … 43.1 are Grouper Version
+- `facilities` (MIS Facility; `is_hospital` marks the inpatient hospitals that the abstracting
+  routines' lookups list with `GET /api/facilities?hospitals=true`), `staff_users` (Person Lookup,
+  `GET /api/staff`, keyset-paged 20 per page, max 100). Grouper versions 39 … 43.1 are Grouper Version
   Dictionary entries (`attributes.effective_date` / `code_set`; current = latest effective on or
   before today).
 
@@ -75,14 +77,20 @@ facilities, staff users, grouper versions, queue status.
   Main, current user, user's default device as Client) in one transaction; no row when nothing
   changed; 409 on a non-editable dictionary (ICD Diagnosis, Field Map Type).
 - History: Record "Main" lists every transaction; another record narrows to that section.
-  Booleans print as `Y` / `N`. "Current" shows the record's current values as one row.
+  Booleans print as `Y` / `N`. "Current" adds the Date/Time · User · Device transaction grid above
+  the Record list, greys records with no rows in the entry's recent transactions, and drops the
+  User / Client columns from the History grid. No filler rows under the History grid.
 - Report: Include = Range makes From / Thru Mnemonic required — client and server answer
   "N fields need to be filled in." (one field: "A field needs to be filled in.") with "From Mnemonic
   on Report" / "Thru Mnemonic on Report".
   Only the Preview destination produces a run (others 422). Printed rows follow the
   `(sort_mnemonic, id)` keyset, so numeric keys print in numeric order. Printed title is
   `<dictionary title> (<Summary|Detail>)`, site `EFS TEST`; Detail of a facility dictionary
-  lists every facility of the entry one per line.
+  lists every facility of the entry one per line. Seeded runs (`_REPORT_RUNS` in
+  `backend/scripts/seeds/seed_dictionaries.py`): Color Scheme Summary (08/01/26 11:10) and Hold Reason
+  Detail (08/01/26 10:52), the two previews the recording shows.
+- Seeded timestamps are the recording's US Eastern wall-clock times converted with DST
+  (`eastern_to_utc` in `backend/scripts/seeds/seed_utils.py`): EDT +4 h, EST +5 h.
 - Customer dictionaries (APGAR Score, File Format, Hold Reason) label the View action "Summary View"
   on the report screen only (`reportViewLabel`); their record screens say "View".
 - APGAR Score and Hold Reason are view-only (no Edit action; `editable` false) and show a centred
@@ -111,6 +119,22 @@ facilities, staff users, grouper versions, queue status.
 - Lookups that find nothing replace the grid with "No matches found".
 - Definition options: `hideTabStrip`, `formWidth` (centred form), `keyBoxWidth`, field-block
   `gap`, Main-tab `grids`, lookup `sortLabels` and the `source` column.
+- Empty screens: a versioned dictionary's Version field (and Code Set) opens empty and focused, also
+  on the report ("* Version", required); a version is chosen with `?version=`. Change Version is greyed
+  until then and once a record is loaded. The footer always shows Cancel (greyed with no record).
+  `reportNeedsEntry` greys Report on the empty screen (APC, Color Scheme, Diagnosis Source,
+  Readmission, Special Study, ABS Worklist). Summary and extra actions without a route are offered
+  inactive (normal colour, no action). Report arrival focus falls on the first chosen radio option,
+  drawn green while focused. Grids and report list boxes always draw their scroll column.
+- Layout options: `formWidth` is CSS px at 1920 and scales with the viewport; `formInset` sets a
+  left-aligned form's insets (Grouper, HCPCS/CPT); report `entryList.listWidth` / `rangeInputWidth`
+  (default list width fits its header on one line); the wide report column sits ≈2.6% right of
+  centre; grid `firstRowCurrent` (first row green), `boldHeader`; panel `weights`; field
+  `required: "always"` (Field Map keeps its "*" with a record loaded); `keyShowsNameValue` and dated
+  values `joinKey` (DRG Reimbursement Rate: key shows the class name, Effective Date shares its frame).
+- Report preview (`frontend/components/DictionaryReportPreview/`): columns pack to their printed
+  width (last column takes the rest), plain 15 px lines on Summary, ruled sections on Detail, regular
+  weight title.
 
 - DRG dictionaries (`frontend/lib/dictionaries/drg.ts`, seeds `backend/scripts/seeds/drg_data.py`,
   `seed_drg_dictionaries.py`). No per-dictionary tables: each fits `dictionary_entries.attributes`.
@@ -127,7 +151,8 @@ facilities, staff users, grouper versions, queue status.
   - Non-CMS DRG: versioned, qualified by Grouper Name (`attributes.grouper`); footer "Change
     Grouper". It has no entries, and its lookup shows "No matches found".
   - Grouper: Main tab (3M Payer, Medicare Grouper, Facility / Program / Active and DRG Related
-    Data / HL7 grids); the lookup adds a Payer column. Grouper Version: Code Set and Effective Date,
+    Data / HL7 grids); the lookup adds a Payer column (mnemonics as recorded, e.g. `AP NY` with a
+    space, which sorts before `APC`). Grouper Version: Code Set and Effective Date,
     plus history instances `DictDownloadFileVersion` (`[version, file]`).
 - Dated values (`DatedValuesDef`, `backend/app/services/dictionary_dated.py`):
   `GET /entries/{mnemonic}/effective-dates?version&qualifier` lists a record's dates newest
@@ -154,7 +179,8 @@ facilities, staff users, grouper versions, queue status.
     block, wrapping Long Description; 0005F's long description exists only in 20260101 and arrived
     as LongDescription history rows (instance 20260101). Lookup: info icon per row, Level filter
     (`?category=`), greyed Test Name / Lab Name / Manufacturer / All options.
-  - HCPCS/CPT Modifier: Level, Anesthesia, Long Description; unversioned.
+  - HCPCS/CPT Modifier: Level, Anesthesia, Long Description; unversioned. `2P` is loaded inactive
+    (`INACTIVE_MODIFIERS`), so the default Active lookup runs 1P … 27, 32 as recorded.
   - APC: entries in 20251001 … 20260701; rate = weight × 89.169, copayments 20 % of rate; 709 is a
     fixed-rate status-G drug (3710.000, national copayment 0.00, VersionData edit 06/25/26 14:46 EDT).
   - APG, APG MDC, ASC Group and APG Version have dictionary rows but no content loaded.
@@ -263,9 +289,10 @@ facilities, staff users, grouper versions, queue status.
 - Desktop setup dictionaries (`frontend/lib/dictionaries/desktop-setup.ts`, seeds
   `backend/scripts/seeds/desktop_setup_data.py`, `seed_desktop_setup.py`). No new tables; only User Preferences
   is editable.
-  - Readmission, Referral Source (HIM Dept), Special Study (Facility grid), Submission Schedule (key "Schedule";
-    File Format, Output) and Custom Output (Program Type, Custom Report, then the fixed "Report Designer
-    Specifications for Selection File Reports" text, definition `note`) are set up without entries.
+  - Readmission, Special Study (Facility grid), Submission Schedule (key "Schedule"; File Format, Output) and
+    Custom Output (Program Type, Custom Report, then the fixed "Report Designer Specifications for Selection
+    File Reports" text, definition `note`) are set up without entries. Referral Source (HIM Dept) has 11
+    Customer entries (`REFERRAL_SOURCES`; HMO inactive).
   - ABS Worklist: 20 worklists (16 Standard `.ACCT CHCKS` … `.UNDEFINED ACCT`, 4 User-Defined `AMB.PATLIST`,
     `DIVEST.*`); attributes `criteria_type`, `auto_compile`, `generate_file_number`, `suppress_viewed_worked`,
     `copy_from`, `desktop_coder`, `desktop_sub_file` (Use for Desktop Coder / Sub File). Lookup Mnemonic | Active
@@ -275,7 +302,8 @@ facilities, staff users, grouper versions, queue status.
     each group's worklist mnemonics in Coder Desktop home-tree order (General: `.LIST FORMS QUEUE` …
     `.RCR REVIEW`; Daily: `.CANCEL ACCT`, `.HCPCS DISCR`) — the source for the desktop worklist tree.
   - ABS User Preferences: key "User" = a staff user (Person Lookup, `personKey` without `newPrompt`); one entry
-    per seeded user (mnemonic / name from `staff_users`). Main is a framed panel with plain labels; Active is
+    per `USER_PREFERENCES` user (mnemonic / name from `staff_users`; KTE3659 Ackland,Marisela is the person the
+    recording picks). Main is a framed panel with plain labels; Active is
     edited in Edit mode.
   - Submission Schedule Audit (`/test/dictionaries/[dictionary]/audit`, definition `audit`): * From / Thru
     Date/Time (Date / Time dialog), Action / Run checkboxes, Include, the schedule list. OK posts a report run
@@ -292,7 +320,8 @@ facilities, staff users, grouper versions, queue status.
     `Encoder`), `allow_multiple_maps`; centred form, Source / Allow Multiple Maps block below the identity block;
     action panel adds Initialize (greyed). Its "MIS Field Map Type Lookup" opens on Name / Active; over a Field Map
     record the same lookup lists Name | Mnemonic without the Active keys (grid-column lookup override).
-  - Field Map (editable, key "Map"): 24 maps (SURGHXMAP Active Problem Surgical Events, Last Edit 12/10/25 15:44, plus
+  - Field Map (editable, key "Map"): 24 maps (SURGHXMAP Active Problem Surgical Events, Type Authorization, Last Edit
+    12/10/25 15:44, plus
     ADM / CL / COND / CONV maps). Attributes `allow_reverse_map`, `from_dictionary`, `to_dictionary`,
     `maximum_length`, `types` / `values` / `ranges` (rows), `for_other_data_values` (Use Default Value | Return
     Original Value), `other_data_default_value`, `no_data_value_use`. In Edit the Type list, the value map and the

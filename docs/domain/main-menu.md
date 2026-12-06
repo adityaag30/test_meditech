@@ -22,7 +22,8 @@
   node `id` is its stable **item key** (launch log, Recent / Frequent, last-used highlight).
 - Targets: `route` (app route) or `dictionary` (slug → `/test/dictionaries/<slug>`, only when
   `getDefinition(slug)` knows the screen; otherwise the row is shown aria-disabled — e.g. APG Version,
-  DRG/CMG). Rows with no known target stay visible and aria-disabled; `submenu: true` rows draw the
+  DRG/CMG; `dictionaryMode: "edit"` appends `?mode=edit` — User Preferences opens in Edit, as
+  recorded). Rows with no known target stay visible and aria-disabled; `submenu: true` rows draw the
   ▸ arrow without contents (Clinical, Ancillary, Info Systems, Registration,
   HIM Reports / System Management / Dictionaries, View Background Jobs).
 - Observed lists: Abstracting/Case Mix (8; its System Management (3): System Status →

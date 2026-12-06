@@ -46,6 +46,7 @@ export const hcpcsCpt: DictionaryDefinition = {
     { id: "main", label: "Main" },
     { id: "code-edits-asc-groups", label: "Code Edits and ASC Groups", disabled: true },
   ],
+  formInset: [86, 90],
   versionCodeSet: false,
   versionBoxWidth: 562,
   keyBoxWidth: 562,
@@ -308,7 +309,7 @@ function versionDefinition(slug: string, title: string, reportLabel: string): Di
     ],
     lookup: {
       ...activeLookup,
-      columnWidths: { mnemonic: "82px", name: "minmax(180px, max-content)" },
+      columnWidths: { mnemonic: "100px", name: "minmax(180px, 1fr)" },
     },
     history: {
       records: ["Main", "Identifiers"],
@@ -335,13 +336,14 @@ export const apcVersion = versionDefinition("apc-version", "APC Version Dictiona
 
 export const apc: DictionaryDefinition = {
   slug: "apc",
+  reportNeedsEntry: true,
   title: "APC Dictionary",
   himDept: true,
   tabs: [{ id: "main", label: "Main" }],
   hideTabStrip: true,
   versionCodeSet: false,
-  versionBoxWidth: 609,
-  keyBoxWidth: 609,
+  versionBoxWidth: 1057,
+  keyBoxWidth: 1057,
   keyInputWidth: 185,
   groups: [
     readOnly({ ...standardGroup, labelWidth: 642, valueWidth: 887, gap: 4 }),
@@ -405,7 +407,7 @@ function apgDefinition(
   slug: string,
   title: string,
   label: string,
-  size: { formWidth: number; box: number; labelWidth: number; valueWidth: number },
+  size: { formWidth: number; box: number; labelWidth: number; valueWidth: number; listWidth?: number },
   groups: (base: FieldGroupDef) => FieldGroupDef[],
 ): DictionaryDefinition {
   const base = readOnly({
@@ -437,7 +439,7 @@ function apgDefinition(
     },
     report: {
       layout: "wide",
-      items: listReport(label, slug, { version: "required" }),
+      items: listReport(label, slug, { version: "required", listWidth: size.listWidth }),
       columns: {
         Summary: summaryColumns,
         Detail: [...summaryColumns, { key: "source", label: "Source", width: 2 }],
@@ -471,7 +473,7 @@ export const apgMdc = apgDefinition(
   "apg-mdc",
   "APG MDC Dictionary",
   "APG MDC",
-  { formWidth: 1085, box: 554, labelWidth: 184, valueWidth: 893 },
+  { formWidth: 1085, box: 554, labelWidth: 184, valueWidth: 893, listWidth: 105 },
   (base) => [base],
 );
 

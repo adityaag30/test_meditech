@@ -20,10 +20,12 @@ export interface TabsProps {
   wrap?: boolean;
   /** Lays the tabs out as a grid of this many equal columns (Patient Class: two rows of four). */
   columns?: number;
+  /** Least width of each boxed tab at 1920 px; longer captions widen their tab. Defaults to 104. */
+  tabWidth?: number;
 }
 
 /** Bordered tab buttons above a screen's content ("Main | Code Edits | View PCS PDPM"). */
-export function Tabs({ tabs, selected, onSelect, label, children, wrap = false, columns }: TabsProps) {
+export function Tabs({ tabs, selected, onSelect, label, children, wrap = false, columns, tabWidth }: TabsProps) {
   const baseId = useId();
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -61,7 +63,12 @@ export function Tabs({ tabs, selected, onSelect, label, children, wrap = false, 
         role="tablist"
         aria-label={label}
         className={[styles.list, wrap ? styles.wrap : "", columns ? styles.grid : ""].join(" ")}
-        style={columns ? ({ "--tab-columns-wide": columns } as CSSProperties) : undefined}
+        style={
+          {
+            ...(columns ? { "--tab-columns-wide": columns } : {}),
+            ...(tabWidth ? { "--tab-min-w": `${tabWidth}px` } : {}),
+          } as CSSProperties
+        }
       >
         {tabs.map((t, i) => {
           const isSelected = t.id === selected;

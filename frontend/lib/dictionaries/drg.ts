@@ -42,6 +42,7 @@ const listReport = (
   dictionary: string,
   includeDefault: string,
   extra: ReportItem[] = [],
+  size: { listWidth?: number; rangeInputWidth?: number } = {},
 ): ReportItem[] => [
   ...extra,
   {
@@ -55,6 +56,7 @@ const listReport = (
     dictionary,
     includeKey: "include",
     rowTools: true,
+    ...size,
   },
   { kind: "radios", groups: [formatRadio] },
 ];
@@ -174,9 +176,12 @@ export const drgReimbursementRate: DictionaryDefinition = {
   tabs: [{ id: "main", label: "Main" }],
   hideTabStrip: true,
   formWidth: 714,
+  keyBoxWidth: 714,
   keyRequired: true,
+  keyShowsNameValue: true,
   datedValues: {
     attribute: "rates",
+    joinKey: true,
     dateColumn: 0,
     dateLookupTitle: "DRG Reimbursement Rate Lookup",
     dateHeader: "Date",
@@ -188,6 +193,7 @@ export const drgReimbursementRate: DictionaryDefinition = {
   lookup: {
     ...absFinancialClassLookup,
     columns: ["name", "mnemonic"],
+    nameColumns: ["name", "mnemonic"],
     defaultSort: "name",
   },
   history: {
@@ -276,7 +282,7 @@ export const nonCmsDrg: DictionaryDefinition = {
     items: listReport("Non-CMS Diagnostic Related Group", "non-cms-drg", "all", [
       { kind: "version" },
       { kind: "qualifier" },
-    ]),
+    ], { rangeInputWidth: 90 }),
     columns: {
       Summary: summaryColumns("Mnemonic"),
       Detail: [...summaryColumns("Mnemonic"), { key: "mdc", label: "MDC", width: 1 }],
@@ -292,6 +298,7 @@ export const grouper: DictionaryDefinition = {
     { id: "main", label: "Main" },
     { id: "payer", label: "Payer Specific Info", disabled: true },
   ],
+  formInset: [250, 126],
   keyBoxWidth: 584,
   groups: [
     readOnly({ ...standardGroup, labelWidth: 263, valueWidth: 513 }),
@@ -320,24 +327,25 @@ export const grouper: DictionaryDefinition = {
       ],
       rows: 3,
       maxWidth: 1215,
+      firstRowCurrent: true,
     },
     {
       attribute: "drg_related_data",
       columns: [
-        { label: "DRG Related Data", width: 525 },
-        { label: "HL7 Segment and Field", width: 180 },
+        { label: "DRG Related Data", width: 490 },
+        { label: "HL7 Segment and Field", width: 266 },
       ],
       rows: 3,
-      maxWidth: 720,
+      maxWidth: 756,
       indent: 22,
     },
   ],
   lookup: {
     columns: ["mnemonic", "name", { attr: "payer", label: "Payer", width: "90px" }],
     nameColumns: ["name", "mnemonic", { attr: "payer", label: "Payer", width: "90px" }],
-    columnWidths: { mnemonic: "214px", name: "272px" },
+    columnWidths: { mnemonic: "214px", name: "345px" },
     sortOptions: ["identifier", "mnemonic", "name"],
-    defaultSort: "mnemonic",
+    defaultSort: "name",
     statusFilter: false,
     defaultStatus: "both",
   },
@@ -352,7 +360,7 @@ export const grouper: DictionaryDefinition = {
   },
   report: {
     layout: "wide",
-    items: listReport("Grouper Name", "grouper", "all"),
+    items: listReport("Grouper Name", "grouper", "all", [], { listWidth: 425 }),
     columns: {
       Summary: summaryColumns("Mnemonic"),
       Detail: [...summaryColumns("Mnemonic"), { key: "payer", label: "3M Payer", width: 1 }],

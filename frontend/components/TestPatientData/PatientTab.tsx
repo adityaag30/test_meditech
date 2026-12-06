@@ -51,7 +51,7 @@ export function PatientTab({ form, onChange, calculatedVersion }: PatientTabProp
   const dateField = (id: string, key: "admitDate" | "dischargeDate", open: Picker) => (
     <LookupField
       id={id}
-      className={styles.date}
+      className={styles.wide}
       value={form[key]}
       maxLength={10}
       placeholder="MM/DD/YY"
@@ -63,7 +63,7 @@ export function PatientTab({ form, onChange, calculatedVersion }: PatientTabProp
 
   return (
     <div className={styles.patientForm}>
-      <div className={`${routine.frame} ${routine.rows}`}>
+      <div className={`${routine.frame} ${routine.rows} ${styles.group}`}>
         <Row id="tp-facility" label="Facility" required>
           {lookup("tp-facility", "Facility", form.facility?.name ?? "", "facility", "MIS Facility Lookup")}
         </Row>
@@ -77,7 +77,7 @@ export function PatientTab({ form, onChange, calculatedVersion }: PatientTabProp
           {lookup("tp-patient-class", "Patient Class", form.patientClass?.name ?? "", "patientClass", "Patient Class Lookup")}
         </Row>
       </div>
-      <div className={`${routine.frame} ${routine.rows}`}>
+      <div className={`${routine.frame} ${routine.rows} ${styles.group}`}>
         <Row id="tp-admit" label="Admit Date" required>
           {dateField("tp-admit", "admitDate", "admit")}
         </Row>
@@ -87,18 +87,19 @@ export function PatientTab({ form, onChange, calculatedVersion }: PatientTabProp
         <Row id="tp-disposition" label="Disch Disposition" required>
           <input
             id="tp-disposition"
-            className={`${routine.input} ${styles.short}`}
+            className={`${routine.input} ${styles.wide}`}
             value={form.dischDisposition}
             maxLength={2}
             onChange={(e) => onChange({ dischDisposition: e.target.value })}
           />
         </Row>
       </div>
-      <div className={`${routine.frame} ${styles.versions}`}>
+      <div className={`${routine.frame} ${routine.rows} ${styles.group}`}>
         <span className={routine.label}>Calculated Grouper Version</span>
-        <span className={`${routine.text} ${routine.readonly} ${styles.version}`}>{calculatedVersion?.mnemonic ?? ""}</span>
+        <span className={`${routine.text} ${routine.readonly}`}>{calculatedVersion?.mnemonic ?? ""}</span>
         <span className={routine.label}>Code Set</span>
-        <span className={`${routine.text} ${routine.readonly} ${styles.codeSet}`}>{calculatedVersion?.code_set ?? ""}</span>
+        <span className={`${routine.text} ${routine.readonly}`}>{calculatedVersion?.code_set ?? ""}</span>
+        <span className={styles.gap} aria-hidden="true" />
         <label htmlFor="tp-override" className={routine.label}>
           Override Grouper Version
         </label>
@@ -115,13 +116,13 @@ export function PatientTab({ form, onChange, calculatedVersion }: PatientTabProp
           }}
         />
         <span className={routine.label}>Code Set</span>
-        <span className={`${routine.text} ${routine.readonly} ${styles.codeSet}`}>{form.overrideVersion?.code_set ?? ""}</span>
+        <span className={`${routine.text} ${routine.readonly}`}>{form.overrideVersion?.code_set ?? ""}</span>
       </div>
-      <div className={`${routine.frame} ${routine.rows}`}>
+      <div className={`${routine.frame} ${routine.rows} ${styles.group}`}>
         <Row id="tp-sex" label="Birth Sex" required>
           <select
             id="tp-sex"
-            className={`${routine.input} ${styles.short}`}
+            className={`${routine.input} ${styles.wide} ${styles.plainSelect}`}
             value={form.birthSex}
             onChange={(e) => onChange({ birthSex: e.target.value as PatientForm["birthSex"] })}
           >
@@ -134,7 +135,7 @@ export function PatientTab({ form, onChange, calculatedVersion }: PatientTabProp
         <Row id="tp-age" label="Age" required>
           <input
             id="tp-age"
-            className={`${routine.input} ${styles.short}`}
+            className={`${routine.input} ${styles.wide}`}
             inputMode="numeric"
             value={form.age}
             maxLength={3}
@@ -144,6 +145,7 @@ export function PatientTab({ form, onChange, calculatedVersion }: PatientTabProp
       </div>
 
       <FacilityLookup
+        selectOne
         open={picker === "facility"}
         onClose={close}
         onConfirm={(rows) => {

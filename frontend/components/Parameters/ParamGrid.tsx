@@ -9,6 +9,8 @@ export interface GridColumn {
   width?: string;
   required?: boolean;
   center?: boolean;
+  /** Draws the (?) field-help marker before the label. */
+  help?: boolean;
 }
 
 export interface ParamGridProps {
@@ -30,6 +32,10 @@ export interface ParamGridProps {
   tools?: { onAdd?: () => void; onRemove?: () => void };
   /** Hides the header row (lists whose title is the only caption). */
   hideHeader?: boolean;
+  /** Draws the title as a bold blue bar on top of the header row ("Grouping Types from Patient Class"). */
+  titleBar?: boolean;
+  /** Always draws the vertical scroll column with its arrows, even when the rows fit. */
+  scrollRail?: boolean;
 }
 
 const ROW_H = 21;
@@ -46,6 +52,8 @@ export function ParamGrid({
   onSelect,
   tools,
   hideHeader = false,
+  titleBar = false,
+  scrollRail = false,
 }: ParamGridProps) {
   const titleId = useId();
   const fillers = Math.max(0, visibleRows - rows.length);
@@ -54,11 +62,14 @@ export function ParamGrid({
   return (
     <div className={styles.grid} style={style}>
       {title ? (
-        <p id={titleId} className={styles.gridTitle}>
+        <p id={titleId} className={titleBar ? styles.gridTitleBar : styles.gridTitle}>
           {title}
         </p>
       ) : null}
-      <div className={styles.gridScroll} style={{ maxHeight: `${header + visibleRows * ROW_H + 2}px` }}>
+      <div
+        className={`${styles.gridScroll}${scrollRail ? " scroll-rail" : ""}`}
+        style={{ maxHeight: `${header + visibleRows * ROW_H + 2}px` }}
+      >
         <table aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : label}>
           <colgroup>
             {columns.map((c) => (
@@ -71,6 +82,7 @@ export function ParamGrid({
                 {columns.map((c) => (
                   <th key={c.label} scope="col">
                     {c.required ? <span aria-hidden="true">* </span> : null}
+                    {c.help ? <span className={styles.helpMark} aria-hidden="true" /> : null}
                     {c.label}
                   </th>
                 ))}

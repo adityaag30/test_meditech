@@ -1,7 +1,7 @@
 /**
  * The coder desktop's right-hand function menu (screen definition). Items with a `view` open that
- * sub-screen of the loaded account (`?view=<id>`); items without one are drawn disabled.
- * A later screen enables its item by adding the view id here and its component in AccountWorkspace.
+ * sub-screen of the loaded account (`?view=<id>`). Which items are drawn enabled depends on the
+ * current screen (see `enabledMenuItems`).
  */
 
 export type CoderView =
@@ -67,4 +67,33 @@ export function menuView(view: CoderView | undefined): CoderView | undefined {
 
 export function isCoderView(value: string | null): value is CoderView {
   return PATIENT_FUNCTIONS.some((f) => f.view === value) || (value !== null && value in SUB_VIEWS);
+}
+
+const NAVIGATION = ["home", "workload", "worklist", "single-mode"];
+const DESKTOP_ITEMS = ["reports", "forms-management", "preferences"];
+const ALL_ITEMS = [...NAVIGATION, ...PATIENT_FUNCTIONS.map((f) => f.id), ...DESKTOP_FUNCTIONS.map((f) => f.id)];
+const except = (...ids: string[]) => ALL_ITEMS.filter((id) => !ids.includes(id));
+
+/** Menu items drawn enabled per screen, as recorded on each coder desktop screen. */
+const ENABLED_BY_VIEW: Record<CoderView, string[]> = {
+  summary: ALL_ITEMS,
+  "edit-abstract": except(
+    "summary", "view-abstract", "projects", "special-studies", "fix-event", "reports", "forms-management",
+  ),
+  projects: except("reports", "forms-management"),
+  "special-studies": except("reports", "forms-management"),
+  "reg-info": [...NAVIGATION, "reg-info", ...DESKTOP_ITEMS],
+  history: [...NAVIGATION, "history", ...DESKTOP_ITEMS],
+  "record-inquiry": [...NAVIGATION, "record-inquiry", ...DESKTOP_ITEMS],
+  "check-abstract": ["single-mode", "check-abstract"],
+  "abs-inquiries": ["single-mode", "abs-inquiries"],
+  "edit-diagnoses": ["single-mode", "summary"],
+  "edit-hcpcs": ["single-mode", "summary"],
+};
+
+const HOME_ENABLED = ["home", "workload", "single-mode", ...DESKTOP_ITEMS];
+
+/** Ids of the menu items drawn enabled on the Home view (no account) or on an account's sub-screen. */
+export function enabledMenuItems(view: CoderView | undefined, hasAccount: boolean): ReadonlySet<string> {
+  return new Set(hasAccount && view ? ENABLED_BY_VIEW[view] : HOME_ENABLED);
 }

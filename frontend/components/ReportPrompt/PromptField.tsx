@@ -10,6 +10,21 @@ import { ChoiceField } from "./ChoiceField";
 import type { FieldDef } from "./reports";
 import styles from "./ReportPrompt.module.css";
 
+const FIELD_SELECTOR = 'input:not([disabled]):not([readonly]):not([tabindex="-1"]), [role="combobox"]';
+
+/** First editable prompt field inside `root` (the field that has focus when a prompt opens). */
+export function firstField(root: ParentNode | null): HTMLElement | null {
+  return root?.querySelector<HTMLElement>(FIELD_SELECTOR) ?? null;
+}
+
+/** Moves focus to the prompt field after `from` in its form, as Enter does on these screens. */
+export function focusNextField(from: HTMLElement) {
+  const form = from.closest("form");
+  if (!form) return;
+  const fields = Array.from(form.querySelectorAll<HTMLElement>(FIELD_SELECTOR));
+  fields[fields.indexOf(from) + 1]?.focus();
+}
+
 /** "0700" / "07:00" → "07:00"; null when not a 24-hour time. */
 export function parseTime(text: string): string | null {
   const m = /^(\d{1,2}):?(\d{2})$/.exec(text.trim());
@@ -54,15 +69,17 @@ export function PromptField({ field, value, onChange, onError, alignEnd, rowClas
 
   useEffect(() => setText(displayValue(field.kind, value)), [field.kind, value]);
 
-  const commit = () => {
+  /** Stores the typed text; false when it is not valid for the field. */
+  const commit = (): boolean => {
     const parsed = parseValue(field.kind, text);
     if (parsed === null) {
       onError(field.kind === "time" ? "Invalid time" : "Invalid date");
       setText(displayValue(field.kind, value));
-      return;
+      return false;
     }
     if (parsed !== value) onChange(parsed);
     else setText(displayValue(field.kind, value));
+    return true;
   };
 
   const label = (
@@ -91,6 +108,12 @@ export function PromptField({ field, value, onChange, onError, alignEnd, rowClas
         autoComplete="off"
         onChange={(e) => setText(e.target.value)}
         onBlur={commit}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            if (commit()) focusNextField(e.currentTarget);
+          }
+        }}
       />
     );
   } else {
@@ -109,7 +132,7 @@ export function PromptField({ field, value, onChange, onError, alignEnd, rowClas
         onKeyDown={(e) => {
           if (e.key === "Enter") {
             e.preventDefault();
-            commit();
+            if (commit()) focusNextField(e.currentTarget);
           }
         }}
       />
@@ -124,6 +147,7 @@ export function PromptField({ field, value, onChange, onError, alignEnd, rowClas
       </div>
       {field.kind === "date" || field.kind === "time" ? (
         <DateModal
+          variant="boxed"
           open={picking}
           timeOnly={field.kind === "time"}
           value={value || null}

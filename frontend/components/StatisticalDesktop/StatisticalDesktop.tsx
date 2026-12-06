@@ -91,7 +91,7 @@ export function StatisticalDesktop() {
           </p>
         ),
       }}
-      panelWidth={170}
+      panelWidth={190}
       actionsLabel="Statistical desktop views"
       actions={[
         { id: "daily", label: "Daily", selected: period === "Daily", onSelect: () => setPeriod("Daily") },
@@ -142,7 +142,7 @@ export function StatisticalDesktop() {
         <TabRow
           label="Group by"
           rows={[DIMENSION_TABS.slice(0, 6), DIMENSION_TABS.slice(6)].map((row) =>
-            row.map((t) => ({ id: t.id, label: t.label, disabled: !t.available })),
+            row.map((t) => ({ id: t.id, label: t.label })),
           )}
           selected={dimension}
           onSelect={(id) => {
@@ -159,7 +159,7 @@ export function StatisticalDesktop() {
                 label="Drill down by"
                 rows={(() => {
                   const rest = DIMENSION_TABS.filter((t) => t.id !== dimension);
-                  return [rest.slice(0, 6), rest.slice(6)].map((row) => row.map((t) => ({ id: t.id, label: t.label, disabled: !t.available })));
+                  return [rest.slice(0, 6), rest.slice(6)].map((row) => row.map((t) => ({ id: t.id, label: t.label })));
                 })()}
                 selected={drillBy ?? ""}
                 onSelect={(id) => isDimension(id) && setBy(id)}

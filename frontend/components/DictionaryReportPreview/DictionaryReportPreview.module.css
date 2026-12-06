@@ -58,7 +58,7 @@
 }
 
 .sheet {
-  width: min(100%, 890px);
+  width: min(100%, 820px);
   min-height: min(1150px, 129vw);
   padding: 4px 4px 24px;
   background: #fff;
@@ -82,7 +82,7 @@
   margin: 0;
   font: inherit;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 400;
   text-align: center;
 }
 
@@ -91,15 +91,23 @@
   min-width: 180px;
 }
 
+/* Columns pack to their printed width (fixed-pitch report); the last takes the rest of the line. */
 .table {
+  display: grid;
   border: 1px solid #555;
 }
 
 .band,
 .row {
   display: grid;
-  column-gap: 8px;
-  padding: 2px 4px;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  column-gap: 3ch;
+  padding: 0 4px;
+}
+
+.band {
+  padding-block: 1px;
 }
 
 .band {
@@ -107,11 +115,13 @@
   color: #fff;
 }
 
-.row {
+/* Detail sections are ruled off; Summary rows are plain lines. */
+.detail .row {
+  padding-block: 2px;
   border-top: 1px solid #b5b9c0;
 }
 
-.row:first-of-type {
+.detail .row:first-of-type {
   border-top: 0;
 }
 
@@ -122,6 +132,7 @@
 }
 
 .none {
+  grid-column: 1 / -1;
   margin: 0;
   padding: 8px 4px;
 }

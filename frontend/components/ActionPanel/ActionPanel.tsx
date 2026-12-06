@@ -10,6 +10,8 @@ export interface ActionItem {
   /** The current mode / sort key: drawn on the light band. */
   selected?: boolean;
   disabled?: boolean;
+  /** Drawn in the normal colour, as the product shows it, but offers no action (announced as unavailable). */
+  inactive?: boolean;
   /** Leaves a blank gap above the item, separating groups. */
   groupStart?: boolean;
 }
@@ -44,6 +46,13 @@ function ActionEntry({ item }: { item: ActionItem }) {
       <Link href={item.href} className={cls} aria-current={item.selected ? "page" : undefined}>
         {item.label}
       </Link>
+    );
+  }
+  if (item.inactive && !item.disabled) {
+    return (
+      <button type="button" className={`${cls} ${styles.inactive}`} aria-disabled="true">
+        {item.label}
+      </button>
     );
   }
   return (

@@ -134,11 +134,16 @@ export function FormBody(props: FormBodyProps) {
             {panel.items.map((item) => renderItem(item, false))}
           </div>
         ) : panel.row && panel.boxed ? (
-          <div key={panel.items.join(",")} className={panelStyles.itemRow}>
-            {panel.items.map((item) => (
+          <div
+            key={panel.items.join(",")}
+            className={panelStyles.itemRow}
+            style={panel.maxWidth ? { maxWidth: `${panel.maxWidth}px` } : undefined}
+          >
+            {panel.items.map((item, i) => (
               <section
                 key={item}
                 className={panelStyles.panel}
+                style={panel.weights?.[i] ? { flex: `${panel.weights[i]} 1 300px` } : undefined}
                 aria-label={panelLabel({ items: [item] }, groups, props.keyLabel ?? "")}
               >
                 {renderItem(item, true)}
@@ -233,7 +238,7 @@ function FieldBlock({
     return {
       id: field.key,
       label: field.label,
-      required: Boolean(field.required && editing && !entry),
+      required: field.required === "always" ? editing : Boolean(field.required && editing && !entry),
       htmlFor: canEdit && !field.radios ? id : undefined,
       value: canEdit ? (
         <FieldEditor id={id} field={field} value={draft[field.key]} onChange={(v) => onDraftChange(field.key, v)} />

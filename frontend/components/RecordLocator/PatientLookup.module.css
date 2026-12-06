@@ -129,8 +129,9 @@
   background: #eef1f4;
 }
 
+/* Column widths from the s7 00:00:52 frame (grid ≈1050 px inside the 1240 px dialog). */
 .grid {
-  width: min(100%, 770px);
+  width: min(100%, 1050px);
   margin: 0 auto;
   overflow-x: auto;
 }
@@ -138,8 +139,8 @@
 .head,
 .row {
   display: grid;
-  grid-template-columns: 22px 30px 44px 112px 74px 116px 120px 104px 140px;
-  min-width: 762px;
+  grid-template-columns: 20px 28px 48px 118px minmax(120px, 232px) 112px 220px 106px 162px;
+  min-width: 934px;
 }
 
 .head {

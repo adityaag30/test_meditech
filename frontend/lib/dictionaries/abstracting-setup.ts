@@ -631,7 +631,7 @@ export const program: DictionaryDefinition = {
       { gap: 4 },
     ),
   ],
-  lookup: { ...standardLookup, defaultStatus: "active" },
+  lookup: { ...standardLookup, defaultStatus: "active", columnWidths: { mnemonic: "130px" } },
   history: {
     records: ["Main", "Records", "RecordIdentifiers", "FieldsZold", "FieldIdentifiersZold"],
     columns: [
@@ -697,6 +697,7 @@ export const project: DictionaryDefinition = {
       rows: 5,
       maxWidth: 570,
       selectable: true,
+      firstRowCurrent: true,
       gap: 4,
     },
   ],

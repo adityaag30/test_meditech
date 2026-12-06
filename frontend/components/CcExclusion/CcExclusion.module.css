@@ -7,47 +7,55 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 14px;
-  width: min(100%, 1150px);
-  margin-left: clamp(0px, 14vw, 270px);
+  width: min(100%, 1345px);
+  margin-left: clamp(0px, 16.5vw, 320px);
 }
 
+/* Sizes at 1920 (video ×1.087): Version box 425 / input 315; DX group 1345 with full-width values. */
 .versionBox {
   display: flex;
   align-items: center;
   gap: 8px;
+  width: min(100%, 425px);
 }
 
 .version {
-  width: 80px;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 315px;
 }
 
 .dx {
   width: 100%;
 }
 
-.dx > :nth-child(4n + 2) {
-  width: 185px;
-}
-
-.dx > :nth-child(4n) {
-  width: min(100%, 420px);
-}
-
 .code {
-  width: 185px;
+  width: 100%;
+}
+
+.spacer {
+  grid-column: 1 / -1;
+  height: 18px;
 }
 
 .result {
-  width: 290px;
+  width: min(100%, 460px);
 }
 
-.result > :nth-child(even) {
-  width: 84px;
+.result:last-child {
+  width: min(100%, 370px);
 }
 
 .reportForm {
-  width: min(100%, 434px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(100%, 470px);
   margin: 8px auto 0;
+}
+
+.reportVersion {
+  width: min(100%, 300px);
 }
 
 .error {

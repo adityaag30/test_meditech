@@ -38,9 +38,8 @@ from .grouper_routines_data import (
 )
 from .seed_dictionaries import _EntrySeeder
 from .seed_drg_dictionaries import _cost_rows
+from .seed_utils import eastern_to_utc
 
-# Product dates are shown in EDT; the DB stores naive UTC.
-_EDT = timedelta(hours=4)
 _STATUS_DAY = date(2026, 8, 1)
 _DEVICE = "MCWQBGC02EFL2"
 _HOSPITALS = ["MCBV", "MCCH", "MCHL", "MCNG", "MCLU", "MCOM", "MCWB"]
@@ -49,7 +48,7 @@ _DAILY_STEPS = ["Coding Stats: Finalized", "Coding Stats: Unfinalized", "Coding 
 
 
 def _utc(day: date, hour: int, minute: int) -> datetime:
-    return datetime(day.year, day.month, day.day, hour, minute) + _EDT
+    return eastern_to_utc(datetime(day.year, day.month, day.day, hour, minute))
 
 
 def seed_grouper_routines(db: Session, ctx: dict[str, Any]) -> None:
@@ -171,7 +170,7 @@ def _seed_loads(db: Session) -> None:
     users = {u.name: u for u in db.scalars(select(StaffUser))}
     for mnemonic, local, seconds, user, load_programs, gems in _LOADS:
         version = versions[mnemonic]
-        started = datetime.strptime(local, "%m/%d/%y %H:%M") + _EDT
+        started = eastern_to_utc(datetime.strptime(local, "%m/%d/%y %H:%M"))
         load = GrouperLoad(
             grouper_version_id=version.id, user_id=users[user].id, started_at=started,
             ended_at=started + timedelta(seconds=seconds), status="Complete" if load_programs else "Downloaded",
@@ -278,7 +277,7 @@ def _seed_test_patients(db: Session) -> None:
     facilities = {f.mnemonic: f for f in db.scalars(select(Facility))}
     versions = {v.mnemonic: v for v in grouper_versions(db)}
     for (user, fac, reg, fin, pclass, admit, disch, dispo, override, sex, age, dx, px, local) in _TEST_CASES:
-        stamp = datetime.strptime(local, "%m/%d/%y %H:%M") + _EDT
+        stamp = eastern_to_utc(datetime.strptime(local, "%m/%d/%y %H:%M"))
         patient = TestPatient(
             user_id=users[user].id, facility_id=facilities[fac].id, reg_type=reg, financial_class=fin,
             patient_class=pclass, admit_date=admit, discharge_date=disch, disch_disposition=dispo,

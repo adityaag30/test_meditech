@@ -52,7 +52,7 @@ export const hccRxhccVersion: DictionaryDefinition = {
   },
   lookup: {
     ...activeLookup,
-    columnWidths: { mnemonic: "82px", name: "minmax(180px, max-content)" },
+    columnWidths: { mnemonic: "100px", name: "minmax(180px, 1fr)" },
   },
   history: {
     records: ["Main", "Hierarchy"],
@@ -119,7 +119,7 @@ function categoryDefinition(slug: string, title: string, reportLabel: string | n
     grids: [factorsGrid],
     lookup: {
       ...activeLookup,
-      columnWidths: { mnemonic: "70px", name: "minmax(320px, max-content)" },
+      columnWidths: { mnemonic: "70px", name: "minmax(320px, 1fr)" },
     },
     history: {
       records: ["Main", "Factors"],
@@ -245,7 +245,7 @@ export const msaCbsa: DictionaryDefinition = {
   lookup: {
     ...activeLookup,
     defaultSort: "name",
-    columnWidths: { mnemonic: "82px", name: "minmax(260px, max-content)" },
+    columnWidths: { mnemonic: "100px", name: "minmax(260px, 1fr)" },
   },
   history: {
     records: ["Main", "WageIndex"],

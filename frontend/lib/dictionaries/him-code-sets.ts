@@ -260,6 +260,7 @@ export const icdDiagnosisClassification = standardDefinition({
 
 export const diagnosisSource = standardDefinition({
   slug: "diagnosis-source",
+  reportNeedsEntry: true,
   title: "Diagnosis Source Dictionary",
   himDept: true,
   hideTabStrip: true,

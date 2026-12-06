@@ -22,6 +22,8 @@ export interface PersonLookupProps {
   initialSelected?: PersonRow[];
   /** The desktop layout: All / Provider keys, Phone key, detail grid, Filter buttons. */
   detailed?: boolean;
+  /** Title-bar caption naming the field's role ("Supervisor Lookup"); defaults to "Person Lookup". */
+  title?: string;
 }
 
 /** Person Lookup: staff members by Name / Mnemonic (Coder, User and Supervisor fields). */
@@ -34,11 +36,12 @@ export function PersonLookup({
   onConfirmMany,
   initialSelected,
   detailed = false,
+  title = "Person Lookup",
 }: PersonLookupProps) {
   return (
     <LookupModal<PersonRow, StaffUser>
       open={open}
-      title="Person Lookup"
+      title={title}
       onClose={onClose}
       defaultSort="name"
       sortOptions={detailed ? ["identifier", "mnemonic", "name", "phone"] : ["identifier", "mnemonic", "name"]}
@@ -63,9 +66,10 @@ export function PersonLookup({
       rowIcon
       width={detailed ? 1120 : undefined}
       initialSearch={initialSearch}
-      buildKey={({ search, sort, filters }) =>
+      buildKey={({ search, sort, filters, cursor }) =>
         dictionaryKeys.staff({
           search,
+          cursor,
           sort: sort === "mnemonic" || sort === "identifier" ? sort : "name",
           providers: filters.who === "provider" ? "true" : undefined,
         })

@@ -20,8 +20,11 @@ export interface FieldDef {
   editable?: boolean;
   /** The value wraps over several lines (Long Description) instead of being cut off. */
   wrap?: boolean;
-  /** Marked "*" on the empty Edit screen (the product drops the mark once a record is loaded). */
-  required?: boolean;
+  /**
+   * Marked "*" on the empty Edit screen (the product drops the mark once a record is loaded);
+   * `always`: marked throughout Edit mode (Field Map).
+   */
+  required?: boolean | "always";
   /** Listed only on the empty screen (Check Level "Field"). */
   emptyOnly?: boolean;
   /** Values of a `text` field picked with radio buttons in Edit mode ("Home" / "Single" / "Worklist"). */
@@ -86,12 +89,16 @@ export interface RecordGridDef {
   title?: string;
   /** Space above the grid in CSS px (default 10). */
   gap?: number;
+  /** Column headers drawn bold (Code Edit "Code Edit Warning Message"). */
+  boldHeader?: boolean;
   /** Column headers drawn as plain text above the cells (Check "State", "From Effective Date"). */
   plainHeader?: boolean;
   /** The + / × row buttons under the grid. */
   rowTools?: boolean;
   /** The first row is the current row (drawn selected). */
   currentFirst?: boolean;
+  /** With a record loaded, the first row is the grid's current row and drawn green. */
+  firstRowCurrent?: boolean;
   /** Rows can be picked; the picked row turns green (Facility grid). */
   selectable?: boolean;
   /**
@@ -144,6 +151,8 @@ export interface PanelDef {
   row?: boolean;
   /** With `row`: each item gets its own frame (Field Map settings beside the Type list). */
   boxed?: boolean;
+  /** With `row`: relative widths of the items (equal by default). */
+  weights?: number[];
 }
 
 /**
@@ -213,6 +222,8 @@ export type LookupColumnDef = LookupColumn | AttributeLookupColumn;
 export interface LookupDef {
   /** Columns after the optional checkbox, in order. */
   columns: LookupColumnDef[];
+  /** Boolean attribute that draws a row greyed when true (ICD category codes: `descriptor_only`). */
+  dimmedAttr?: string;
   /** Columns of the multi-select variant (report lists), when they differ. */
   multiColumns?: LookupColumnDef[];
   /** Columns when the lookup is sorted by Name (the product moves Name first). */
@@ -285,6 +296,10 @@ export type ReportItem =
       showNames?: boolean;
       /** The list box spans its section's width. */
       wideList?: boolean;
+      /** List box width at 1920 (CSS px, default 290; the product sizes it to the key's length). */
+      listWidth?: number;
+      /** From / Thru Mnemonic input width at 1920 (CSS px, default 256). */
+      rangeInputWidth?: number;
       /** Look up only entries of this category (e.g. code edits of type `HCPCS`). */
       category?: string;
       /** Sort key the list's lookup opens on (default: the looked-up dictionary's). */
@@ -375,6 +390,8 @@ export interface DatedValuesDef {
   /** Rows of the value tables: label and row column (compare layout). */
   values: Array<{ label: string; column: number }>;
   required?: boolean;
+  /** The Effective Date row shares the key's frame (one bordered group). */
+  joinKey?: boolean;
 }
 
 /** Static guidance text: a bold centred title, then paragraphs (indented ones are lists of values). */
@@ -395,6 +412,8 @@ export interface DictionaryDefinition {
   panels?: PanelDef[];
   /** Centre the Main-tab form in a column this wide (CSS px at 1920); left-aligned by default. */
   formWidth?: number;
+  /** Left / right inset of a left-aligned Main-tab form (CSS px at 1920, default 139 / 126). */
+  formInset?: [number, number];
   /** Width of the key field box (CSS px at 1920, default 522). */
   keyBoxWidth?: number;
   /** Width of the key input inside its box (CSS px at 1920, default 371). */
@@ -405,6 +424,8 @@ export interface DictionaryDefinition {
   versionCodeSet?: boolean;
   /** Each key box (Version, qualifier, key, Effective Date) spans the form width. */
   wideBoxes?: boolean;
+  /** A loaded record's key field shows its name instead of its mnemonic (ABS Financial Class). */
+  keyShowsNameValue?: boolean;
   /** The key box also shows the record's Name under the key. */
   keyShowsName?: boolean;
   /** Mark the key field required ("*"). */
@@ -425,6 +446,8 @@ export interface DictionaryDefinition {
   versionLabel?: string;
   /** The action panel offers no Report (CMS-HCC). */
   hideReport?: boolean;
+  /** Report is offered greyed on the empty screen until a record (or, versioned, a version) is chosen. */
+  reportNeedsEntry?: boolean;
   /** The action panel lists a Summary item above View (offered greyed out). */
   summaryAction?: boolean;
   lookup: LookupDef;

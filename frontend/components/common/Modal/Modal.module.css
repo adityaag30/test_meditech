@@ -5,7 +5,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-3);
+  /* Dialogs open over the workspace, below the title bar and above the bottom bar
+     (apc-dictionary modal-apc-version-lookup: top ≈126 CSS px, under the context strip). */
+  padding: calc(var(--size-titlebar-h) + var(--space-3)) var(--space-3) var(--size-bottombar-h);
 }
 
 .backdrop {
@@ -23,6 +25,16 @@
   background: var(--color-modal-body-bg);
   border: 1px solid #1d1f24;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.fitContent {
+  width: fit-content;
+  min-width: min(var(--modal-w), 100%);
+  max-width: 100%;
+}
+
+.fitContent .frame {
+  min-width: 0;
 }
 
 .fixedHeight {

@@ -4,6 +4,8 @@
  * so sizes are video px × ~1.05–1.09. Colours are the cleanest representative value
  * per role (camera-blended values vary by exposure).
  */
+@import "./controls.css";
+
 :root {
   /* --- Chrome --- */
   --color-titlebar-bg: #231f20; /* main-menu-efs-test t-main-menu-efs-test-ef2-test on #211d1e; icd b-1653-59 #212429 */
@@ -29,7 +31,7 @@
   --color-bottombar-bg: #6b8660; /* main-menu-efs-test bottom bar = panel green */
 
   /* --- Workspace --- */
-  --color-page-bg: #a5b3c0; /* main-menu-efs-test page background #98a2ab, icd #6d7f93 (dim) — screenshot mid value */
+  --color-page-bg: #9aa6b1; /* main-menu-efs-test page background #98a2ab; other recordings #8f9da8–#9ba7b1, #919da7 (icd #6d7f93 is a dimmed frame) */
   --color-page-text: #1f2a38; /* field text on light cells (screenshot) */
   --color-section-bg: #b9c5d0; /* bordered group boxes (icd Version/Code Set box, screenshot) */
   --color-section-border: #8693a2;

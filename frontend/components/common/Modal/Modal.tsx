@@ -14,6 +14,23 @@ import styles from "./Modal.module.css";
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+/** Open dialogs, innermost last: only the top one answers Esc / Tab (a lookup over Print Destination). */
+const openStack: symbol[] = [];
+
+/**
+ * Returns focus to the control that opened the dialog. A lookup arrow is only drawn while its field
+ * has focus, so when it cannot take focus directly its field is focused first, which shows it again.
+ */
+function restoreFocus(el: HTMLElement | null) {
+  if (!el || !el.isConnected) return;
+  el.focus();
+  if (document.activeElement === el) return;
+  const field = el.parentElement?.querySelector<HTMLElement>("input:not([disabled]), select, textarea");
+  field?.focus();
+  el.focus();
+  if (document.activeElement !== el) field?.focus();
+}
+
 export interface ModalProps {
   open: boolean;
   title: string;
@@ -35,6 +52,8 @@ export interface ModalProps {
   height?: number;
   /** Element to focus first; defaults to the first focusable element in the body. */
   initialFocusRef?: React.RefObject<HTMLElement | null>;
+  /** Grows past `width` to fit its content (message boxes whose text stays on one line). */
+  fitContent?: boolean;
 }
 
 /** Dialog with the dark title bar and red close box; traps focus, Esc / backdrop close. */
@@ -52,6 +71,7 @@ export function Modal({
   width = 940,
   height,
   initialFocusRef,
+  fitContent = false,
 }: ModalProps) {
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -67,11 +87,13 @@ export function Modal({
 
   useEffect(() => {
     if (!open) return undefined;
+    const token = Symbol("dialog");
+    openStack.push(token);
     // Listening on the document keeps the dialog element itself free of handlers
     // while still trapping Tab and closing on Esc.
     const onKeyDown = (e: globalThis.KeyboardEvent) => {
       const dialog = dialogRef.current;
-      if (!dialog) return;
+      if (!dialog || openStack[openStack.length - 1] !== token) return;
       if (e.key === "Escape") {
         e.stopPropagation();
         onCloseRef.current();
@@ -95,7 +117,11 @@ export function Modal({
       }
     };
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      const at = openStack.indexOf(token);
+      if (at >= 0) openStack.splice(at, 1);
+    };
   }, [open, mounted]);
 
   useEffect(() => {
@@ -106,7 +132,7 @@ export function Modal({
       bodyRef.current?.querySelector<HTMLElement>(FOCUSABLE) ??
       dialogRef.current;
     target?.focus();
-    return () => previouslyFocused?.focus?.();
+    return () => restoreFocus(previouslyFocused);
   }, [open, mounted, initialFocusRef]);
 
   if (!open || !mounted) return null;
@@ -126,7 +152,9 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={[styles.dialog, height ? styles.fixedHeight : ""].filter(Boolean).join(" ")}
+        className={[styles.dialog, height ? styles.fixedHeight : "", fitContent ? styles.fitContent : ""]
+          .filter(Boolean)
+          .join(" ")}
         style={style}
       >
         <div className={styles.titleBar}>

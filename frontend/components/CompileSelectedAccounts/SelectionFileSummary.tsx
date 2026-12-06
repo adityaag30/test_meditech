@@ -1,5 +1,6 @@
 "use client";
 
+import { GridScrollFrame } from "@/components/CoderDesktop";
 import { formatDateTime } from "@/lib/formatDate";
 import { CriteriaGrid } from "./CriteriaGrid";
 import type { SelectionFileDetail } from "./types";
@@ -64,8 +65,8 @@ export function CompileHeader({ file }: { file: SelectionFileDetail | undefined 
 export function SelectionFileSummary({ file }: { file: SelectionFileDetail }) {
   return (
     <div className={styles.stack}>
-      <div className={styles.facilityRow}>
-        <div className={styles.scroll}>
+      <div className={`${styles.facilityRow} ${styles.loadedFacilities}`}>
+        <GridScrollFrame maxHeight="110px">
           <table className={styles.grid} aria-label="Facilities">
             <colgroup>
               <col />
@@ -88,7 +89,7 @@ export function SelectionFileSummary({ file }: { file: SelectionFileDetail }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </GridScrollFrame>
         <table className={styles.grid} aria-label="Compile Type">
           <thead>
             <tr>
@@ -104,10 +105,10 @@ export function SelectionFileSummary({ file }: { file: SelectionFileDetail }) {
           </tbody>
         </table>
       </div>
-      <div className={styles.w78}>
+      <GridScrollFrame className={styles.loadedSort}>
         <CriteriaGrid section="sort" rows={file.sort_fields} minRows={4} />
-      </div>
-      <table className={`${styles.grid} ${styles.w78}`} aria-label="Limits">
+      </GridScrollFrame>
+      <table className={`${styles.grid} ${styles.loadedLimits}`} aria-label="Limits">
         <colgroup>
           <col style={{ width: "36%" }} />
           <col />
@@ -133,7 +134,9 @@ export function SelectionFileSummary({ file }: { file: SelectionFileDetail }) {
           </tr>
         </tbody>
       </table>
-      <CriteriaGrid section="data" rows={file.data_fields} minRows={5} />
+      <GridScrollFrame className={styles.loadedData}>
+        <CriteriaGrid section="data" rows={file.data_fields} minRows={5} current={file.data_fields.length ? 0 : null} />
+      </GridScrollFrame>
     </div>
   );
 }

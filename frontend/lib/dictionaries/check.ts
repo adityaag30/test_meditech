@@ -205,7 +205,7 @@ export const claimDataSet: DictionaryDefinition = {
       fields: [
         { key: "mnemonic", label: "Mnemonic" },
         { key: "active", label: "Active", kind: "yesno", editable: true, required: true },
-        { key: "name", label: "Name", editable: true },
+        { key: "name", label: "Name", editable: true, required: true },
       ],
     },
     {

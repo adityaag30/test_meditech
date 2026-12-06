@@ -6,7 +6,7 @@
   `selection_files`, `selection_file_fields`, `selection_file_facilities`,
   `selection_file_accounts`, `statistics_criteria`, `/api/selection-files`,
   `/api/submission-desktop`, `/api/abstracting-statistics`
-- **Last verified:** 2026-12-05
+- **Last verified:** 2026-12-06
 - **Reference app version verified against:** recordings dated 08/01/2026
 - **Covers:** `/test/submission-management-desktop`, `/test/compile-selected-accounts`,
   `/test/abstracting-statistical-desktop`; tables `selection_files`, `selection_file_fields`,
@@ -50,6 +50,21 @@
   ABS status. Index `ix_accounts_abs_status_admit` backs the query.
 - `GET /api/abstracting-statistics/breakdown` drills one cell (or column) into patient-class
   counts; titled e.g. "… Unfinalized Patient Class Count  For 07/28/26".
+
+## Screens
+
+- Submission desktop (`components/SubmissionDesktop/`): green band caption centred bold; Home
+  worklist list inset ≈5.7% with blue group rows; on Home the rail dims the patient functions
+  (Check Abstract … Patient Accounting), inside a worklist every function draws enabled. The
+  account list is centred (≈67% wide) with a check-box column, a left ▲/▼ scroll column and the
+  footer Add / Remove / Save Selected to New List / Save All to New List. Attending Provider opens
+  the multi-select "MIS Provider Lookup" (`mis-provider` dictionary; Name / Active / Mnemonic /
+  Type / Service / On Staff); Selected Locations opens the Location Lookup at once.
+- Compile Selected Accounts loaded view starts at the work area's left edge; the File Number
+  field has focus on load; Sort / Data Field grids ≈85% / ≈88% wide with ▲/▼ scroll columns and
+  a fixed-width Thru Exact column; the first Data Field row is highlighted.
+- Statistical desktop grid: day columns snap to the sticky row heading, and the grid opens on
+  the newest columns with the first visible one adjoining the heading (`StatGridTable.tsx`).
 
 ## Seed
 

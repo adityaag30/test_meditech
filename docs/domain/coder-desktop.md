@@ -19,8 +19,8 @@
   worklists come from the `worklist-group` dictionary (`attributes.worklists` = worklist mnemonics in
   tree order) resolved to `worklist` names; standard groups lead in the order General, Daily, My
   Saved (`STANDARD_GROUP_ORDER` in `backend/app/services/account_service.py`). Groups collapse /
-  expand; a clicked row is selected (green Last Accessed/Saved + Status cells). Patient functions are
-  disabled until an account is loaded.
+  expand; a clicked row is selected (green Last Accessed/Saved + Status cells). The tree has the
+  product's ▲/▼ scroll column (`GridScrollFrame.tsx`, shared by the desktops' grids).
 - **Reports** (`/test/abstracting-coder-desktop/reports`, s1 18:55 / 23:16): empty green strip and a
   centred "Abstracting Reports" menu (shared `components/common/ReportsMenu`, also used by the
   Record Locator). Selection File opens `/test/compile-selected-accounts?from=coder-desktop`; that
@@ -32,8 +32,14 @@
   Stay, Primary Ins | account number, patient class name, ABS status | MRN, EMR number). Opening an
   account stamps `accounts.last_accessed_at` (`POST /api/accounts/{n}/accessed`), which feeds the
   lookup's Accessed key.
-- **Function menu** is a screen definition in `frontend/components/CoderDesktop/functionMenu.ts`;
-  an entry with a `view` is enabled and opens that sub-screen, rendered from the `VIEWS` map in
+- **Function menu** is a screen definition in `frontend/components/CoderDesktop/functionMenu.ts`.
+  Which items draw enabled depends on the screen (`enabledMenuItems`, as recorded): Home → Home,
+  Workload, Single Mode, Reports, Forms Management, Preferences; Summary → everything; Edit Abstract
+  → all but Summary, View Abstract, Projects, Special Studies, Fix Event, Reports, Forms Management;
+  Projects / Special Studies → all but Reports, Forms Management; Reg Info / History / Record
+  Inquiry → Home, Workload, Worklist, Single Mode, the item itself, Reports, Forms Management,
+  Preferences; Check Abstract, ABS Inquiries and the Summary Edit screens → only Single Mode and the
+  current item. An enabled entry with a `view` opens that sub-screen, rendered from the `VIEWS` map in
   `AccountWorkspace.tsx` (view + its bottom-bar buttons). Default view: Summary. Built views:
   - `summary` — Patient's Reason for Visit Diagnosis / Diagnosis / HCPCS/CPT / APC grids; Cancel → Home.
   - `history` — From/Thru Activity Date/Time (from = discharge, thru = now), Include Data Fields For
@@ -43,7 +49,10 @@
   - `record-inquiry` — Permanent Record Locations, Signed Out Portions, Pending Requests, Incomplete
     Records grids; the first three read `GET /api/record-locator/patients/{mrn}` (see
     [`record-locator.md`](record-locator.md)); Back → Summary.
-  - `reg-info` — tabs Patient, Address, Contacts (patient fields from `GET /api/accounts/{n}`); Back → Summary.
+  - `reg-info` — tabs Patient, Address, Demo/Emplr, Contacts, Prof Contacts, Insurances, Guarantor,
+    Provider, Visit (fields from `GET /api/accounts/{n}`); Current Address/Phone panel ≈45% wide,
+    Confidential Communication ≈69%; Edit opens the account in Registration Management
+    (`/test/registration-management/<account>`); Back → Summary.
 
 ## Account Lookup
 

@@ -23,7 +23,22 @@ DESKTOP_SETUP_DICTIONARIES: dict[str, tuple[str, str, str, bool, bool, bool, dic
 }
 
 # Dictionaries this site has not set up yet (their lookups list no entries).
-EMPTY_DICTIONARIES = ["readmission", "referral-source", "special-study", "submission-schedule", "custom-output"]
+EMPTY_DICTIONARIES = ["readmission", "special-study", "submission-schedule", "custom-output"]
+
+# Referral Source entries (mnemonic, name, active, created 'MM/DD/YY HH:MM').
+REFERRAL_SOURCES: list[tuple[str, str, bool, str]] = [
+    ("CLINIC", "Clinic Referral", True, "12/10/25 13:05"),
+    ("COURT", "Court/Law Enforcement", True, "12/10/25 13:05"),
+    ("ED", "Emergency Department", True, "12/10/25 13:06"),
+    ("HMO", "HMO Referral", False, "12/10/25 13:06"),
+    ("NONHC", "Non-Health Care Facility Point of Origin", True, "12/10/25 13:07"),
+    ("PHYS", "Physician Referral", True, "12/10/25 13:07"),
+    ("SELF", "Self Referral", True, "12/10/25 13:08"),
+    ("SNF", "Transfer From a Skilled Nursing Facility", True, "12/10/25 13:08"),
+    ("TRANHOSP", "Transfer From a Hospital", True, "12/10/25 13:09"),
+    ("TRANOTH", "Transfer From Another Health Care Facility", True, "01/06/26 09:22"),
+    ("UNKNOWN", "Information Not Available", True, "01/06/26 09:23"),
+]
 
 STANDARD_LOAD = "11/20/25 10:10"
 
@@ -91,4 +106,5 @@ USER_PREFERENCES: list[tuple[str, str]] = [
     ("Vance,Cormac", "03/02/26 10:07"),
     ("Ashby,Noor", "05/11/26 14:22"),
     ("Delacroix,Rafe", "06/23/26 09:51"),
+    ("Ackland,Marisela", "07/14/26 10:26"),
 ]

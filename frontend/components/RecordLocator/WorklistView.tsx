@@ -94,15 +94,17 @@ export function WorklistView() {
   };
 
   const locationBox = (
-    <EntryListBox
-      label="Location"
-      items={entryItems(locations)}
-      onAdd={open("location")}
-      onRemove={(k) => setLocations((l) => l.filter((e) => String(e.id) !== k))}
-      onLookup={open("location")}
-      rowTools
-      wide
-    />
+    <div className={styles.listFrame}>
+      <EntryListBox
+        label="Location"
+        items={entryItems(locations)}
+        onAdd={open("location")}
+        onRemove={(k) => setLocations((l) => l.filter((e) => String(e.id) !== k))}
+        onLookup={open("location")}
+        rowTools
+        wide
+      />
+    </div>
   );
   const dateBox = (
     <div className={styles.dateBox}>
@@ -164,24 +166,28 @@ export function WorklistView() {
             {locationBox}
             {source === "appointments" ? (
               <>
-                <EntryListBox
-                  label="Reg Type"
-                  items={entryItems(regTypes)}
-                  onAdd={open("reg-type")}
-                  onRemove={(k) => setRegTypes((l) => l.filter((e) => String(e.id) !== k))}
-                  onLookup={open("reg-type")}
-                  rowTools
-                  wide
-                />
-                <EntryListBox
-                  label="Service"
-                  items={entryItems(services)}
-                  onAdd={open("service")}
-                  onRemove={(k) => setServices((l) => l.filter((e) => String(e.id) !== k))}
-                  onLookup={open("service")}
-                  rowTools
-                  wide
-                />
+                <div className={styles.listFrame}>
+                  <EntryListBox
+                    label="Reg Type"
+                    items={entryItems(regTypes)}
+                    onAdd={open("reg-type")}
+                    onRemove={(k) => setRegTypes((l) => l.filter((e) => String(e.id) !== k))}
+                    onLookup={open("reg-type")}
+                    rowTools
+                    wide
+                  />
+                </div>
+                <div className={styles.listFrame}>
+                  <EntryListBox
+                    label="Service"
+                    items={entryItems(services)}
+                    onAdd={open("service")}
+                    onRemove={(k) => setServices((l) => l.filter((e) => String(e.id) !== k))}
+                    onLookup={open("service")}
+                    rowTools
+                    wide
+                  />
+                </div>
                 {dateBox}
                 <div className={`${styles.dateBox} ${styles.excludeBox}`}>
                   <div className={styles.dateRow}>
@@ -201,38 +207,44 @@ export function WorklistView() {
               </>
             ) : (
               <>
-                <EntryListBox
-                  label="User"
-                  items={users.map((u) => ({ key: u.id, label: u.name }))}
-                  onAdd={open("user")}
-                  onRemove={(k) => setUsers((l) => l.filter((u) => u.id !== k))}
-                  onLookup={open("user")}
-                  rowTools
-                  wide
-                />
+                <div className={styles.listFrame}>
+                  <EntryListBox
+                    label="User"
+                    items={users.map((u) => ({ key: u.id, label: u.name }))}
+                    onAdd={open("user")}
+                    onRemove={(k) => setUsers((l) => l.filter((u) => u.id !== k))}
+                    onLookup={open("user")}
+                    rowTools
+                    wide
+                  />
+                </div>
                 {source === "requests" ? (
                   <>
-                    <EntryListBox
-                      label="Reason"
-                      items={entryItems(reasons)}
-                      onAdd={open("reason")}
-                      onRemove={(k) => setReasons((l) => l.filter((e) => String(e.id) !== k))}
-                      onLookup={open("reason")}
-                      rowTools
-                      wide
-                    />
-                    <EntryListBox
-                      label="Priority"
-                      items={priorities.map((p) => ({ key: String(p), label: String(p) }))}
-                      onAdd={(text) => {
-                        const n = Number(text);
-                        if (Number.isInteger(n) && n >= 1 && n <= 9) setPriorities((l) => (l.includes(n) ? l : [...l, n]));
-                      }}
-                      onRemove={(k) => setPriorities((l) => l.filter((p) => String(p) !== k))}
-                      onLookup={open("priority")}
-                      rowTools
-                      wide
-                    />
+                    <div className={styles.listFrame}>
+                      <EntryListBox
+                        label="Reason"
+                        items={entryItems(reasons)}
+                        onAdd={open("reason")}
+                        onRemove={(k) => setReasons((l) => l.filter((e) => String(e.id) !== k))}
+                        onLookup={open("reason")}
+                        rowTools
+                        wide
+                      />
+                    </div>
+                    <div className={styles.listFrame}>
+                      <EntryListBox
+                        label="Priority"
+                        items={priorities.map((p) => ({ key: String(p), label: String(p) }))}
+                        onAdd={(text) => {
+                          const n = Number(text);
+                          if (Number.isInteger(n) && n >= 1 && n <= 9) setPriorities((l) => (l.includes(n) ? l : [...l, n]));
+                        }}
+                        onRemove={(k) => setPriorities((l) => l.filter((p) => String(p) !== k))}
+                        onLookup={open("priority")}
+                        rowTools
+                        wide
+                      />
+                    </div>
                   </>
                 ) : null}
                 {dateBox}

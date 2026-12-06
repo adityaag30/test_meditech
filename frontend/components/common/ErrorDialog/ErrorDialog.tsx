@@ -20,12 +20,24 @@ export interface ErrorDialogProps {
   icon?: "error" | "info" | "question" | "warning";
   /** Caption of the single button ("Close" on Message boxes); defaults to "OK". */
   buttonLabel?: string;
-  /** Dialog width at 1920 px for long messages. */
+  /** Least dialog width at 1920 px; the box grows to keep each line on one line. */
   width?: number;
+  /** With `onYes`: "No" is the default (green, focused) button instead of "Yes". */
+  defaultNo?: boolean;
 }
 
 /** Small "Error" message box with a red icon and a single OK button, or a Yes / No confirmation. */
-export function ErrorDialog({ open, onClose, lines, title, onYes, icon, buttonLabel = "OK", width }: ErrorDialogProps) {
+export function ErrorDialog({
+  open,
+  onClose,
+  lines,
+  title,
+  onYes,
+  icon,
+  buttonLabel = "OK",
+  width,
+  defaultNo = false,
+}: ErrorDialogProps) {
   const okRef = useRef<HTMLButtonElement>(null);
   const confirm = Boolean(onYes);
   const mark = icon ?? (confirm ? "question" : "error");
@@ -35,14 +47,17 @@ export function ErrorDialog({ open, onClose, lines, title, onYes, icon, buttonLa
       title={title ?? (confirm ? "Confirmation" : "Error")}
       onClose={onClose}
       width={width ?? (confirm ? 256 : 260)}
+      fitContent
       initialFocusRef={okRef}
       footerCenter={
         confirm ? (
           <>
-            <Button ref={okRef} className={styles.ok} onClick={onYes}>
+            <Button ref={defaultNo ? undefined : okRef} className={defaultNo ? undefined : styles.ok} onClick={onYes}>
               Yes
             </Button>
-            <Button onClick={onClose}>No</Button>
+            <Button ref={defaultNo ? okRef : undefined} className={defaultNo ? styles.ok : undefined} onClick={onClose}>
+              No
+            </Button>
           </>
         ) : (
           <Button ref={okRef} className={styles.ok} onClick={onClose}>
@@ -84,7 +99,9 @@ export function ErrorDialog({ open, onClose, lines, title, onYes, icon, buttonLa
         )}
         <p className={styles.text}>
           {lines.map((line, i) => (
-            <span key={line} className={i === 0 && mark === "error" ? styles.headline : styles.line}>
+            // A red headline leads a list of fields ("2 fields need to be filled in."); a single
+            // message reads as one dark line (abs-conversion-initialize "Can only run …").
+            <span key={line} className={i === 0 && mark === "error" && lines.length > 1 ? styles.headline : styles.line}>
               {line}
             </span>
           ))}

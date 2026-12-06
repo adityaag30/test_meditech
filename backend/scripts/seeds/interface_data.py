@@ -46,7 +46,7 @@ PATIENT_PROBLEMS = [
 # (mnemonic, name, from dictionary, types, value rows, created 'MM/DD/YY HH:MM', user)
 FIELD_MAPS: list[tuple[str, str, str, list[str], list[list[str]], str, str]] = [
     (
-        "SURGHXMAP", "Active Problem Surgical Events", "MIS Patient Problem Dict", [],
+        "SURGHXMAP", "Active Problem Surgical Events", "MIS Patient Problem Dict", ["Authorization"],
         [["IMO-PROB-49763343", "4331463000"], ["IMO-PROB-710398", "236435004"], ["IMO-PROB-810356", "161665007"]],
         "12/10/25 15:44", "Lowell,Juniper",
     ),

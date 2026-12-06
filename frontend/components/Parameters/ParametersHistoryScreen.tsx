@@ -25,6 +25,15 @@ const FAC = "Facility";
 const PARAMETERS_HISTORY: HistoryDef = {
   records: [
     "Main",
+    "Encoder",
+    "OvEncoder",
+    "EncoderFacilities",
+    "OvEncoderFacilities",
+    "OvEncoderOverGrpr",
+    "SelectionFiles",
+    "AgeRangesZold",
+    "BarLateEditFinClasses",
+    "BarCollectionNotesCats",
     "AgeRanges",
     "DischDispCategories",
     "Queries",
@@ -34,27 +43,22 @@ const PARAMETERS_HISTORY: HistoryDef = {
     "FacNewbornRegTypes",
     "FacEchartDocuments",
     "FacRestrictPtClasses",
-    "BarLateEditFinClasses",
-    "BarCollectionNotesCats",
     "CorrTaskTypes",
     "CorrQueryForms",
-    "Encoder",
-    "EncoderFacilities",
-    "OvEncoder",
-    "OvEncoderFacilities",
-    "OvEncoderOverGrpr",
   ],
   mainRecordOnly: true,
   columns: [
     tx("attending_provider_display_duration", "Attending Provider Display Duration"),
     tx("auto_calculate_main_provider", "Auto Calculate Main Provider"),
-    yn("suppress_pre_status", "Suppress PRE Status Accounts"),
+    yn("suppress_pre_status", "Suppress PRE Status Accounts from Name Lookup"),
     tx("rank_sort_order", "Default Sort Order for Rank List"),
     tx("standard_los", "Standard LOS"),
+    yn("utilize_subm_correction_queue", "Utilize Submission File Correction Queue"),
     tx("age_range_for_reports", "Age Range for Reports"),
-    yn("utilize_subm_correction_queue", "Utilize Submission Correction Queue"),
   ],
   recordColumns: {
+    SelectionFiles: [],
+    AgeRangesZold: [],
     Queries: [
       tx("apgar_1_min", "Apgar 1 Min"),
       tx("apgar_5_min", "Apgar 5 Min"),
@@ -82,9 +86,11 @@ const PARAMETERS_HISTORY: HistoryDef = {
     CorrTaskTypes: 1,
     CorrQueryForms: 1,
     EncoderFacilities: 1,
-    OvEncoder: 2,
-    OvEncoderFacilities: 3,
-    OvEncoderOverGrpr: 2,
+    OvEncoder: 1,
+    OvEncoderFacilities: 2,
+    OvEncoderOverGrpr: 3,
+    SelectionFiles: 1,
+    AgeRangesZold: 1,
   },
   sections: {
     AgeRanges: section(["Lower Age Limit"], [tx("name", "Name")]),
@@ -109,7 +115,7 @@ const PARAMETERS_HISTORY: HistoryDef = {
     ),
     FacRestrictPtClasses: section([FAC, "Patient Class"]),
     BarLateEditFinClasses: section([FAC, "Financial Class"], [yn("unfinalize", "Unfinalize")]),
-    BarCollectionNotesCats: section([FAC, "Category"]),
+    BarCollectionNotesCats: section([FAC, "Restrict to Categories for New Notes"]),
     CorrTaskTypes: section([FAC, "Task Type"]),
     CorrQueryForms: section([FAC, "Provider Query Form"]),
     EncoderFacilities: section([FAC], [tx("interactive_encoder", "Interactive Encoder")]),
@@ -155,7 +161,9 @@ export function ParametersHistoryScreen({
     >
       {error ? <p className={styles.status}>{errorLines(error)[0]}</p> : null}
       {entry ? (
-        <HistoryActivity slug={PARAMETERS_DICTIONARY} entry={entry} version={null} history={PARAMETERS_HISTORY} />
+        <div className={styles.historyInset}>
+          <HistoryActivity slug={PARAMETERS_DICTIONARY} entry={entry} version={null} history={PARAMETERS_HISTORY} />
+        </div>
       ) : null}
     </ParamScreen>
   );

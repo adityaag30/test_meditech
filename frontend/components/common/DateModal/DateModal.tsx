@@ -17,6 +17,13 @@ export interface DateModalProps {
   withTime?: boolean;
   /** "Time" dialog: only the Hour / Min lists, the Time field and Now; `value` and the result are "HH:MM". */
   timeOnly?: boolean;
+  /**
+   * `boxed`: the report-prompt calendar (facility-cocknamb 00:05:55): compact dialog, boxed day cells,
+   * icon navigation buttons, a blue "Date" caption and "Ok". `flat` (default): dictionary / routine form.
+   */
+  variant?: "flat" | "boxed";
+  /** Earliest ISO date offered (an End Date after its Begin Date): the calendar opens on its month when empty and earlier days are greyed. */
+  minDate?: string | null;
 }
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -39,7 +46,17 @@ function iso(d: Date): string {
  * "Date" dialog: month calendar with << < Today > >> and a required *Date field; `withTime` makes it
  * the "Date / Time" dialog with Hour / Min lists, a Time field and Now.
  */
-export function DateModal({ open, value, onClose, onConfirm, withTime = false, timeOnly = false }: DateModalProps) {
+export function DateModal({
+  open,
+  value,
+  onClose,
+  onConfirm,
+  withTime = false,
+  timeOnly = false,
+  variant = "flat",
+  minDate = null,
+}: DateModalProps) {
+  const boxed = variant === "boxed" && !withTime && !timeOnly;
   const inputId = useId();
   const timeId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -55,13 +72,15 @@ export function DateModal({ open, value, onClose, onConfirm, withTime = false, t
       return;
     }
     const [day, time] = (value ?? "").split("T");
-    const start = day ? new Date(`${day}T00:00:00`) : new Date();
+    const start = day ? new Date(`${day}T00:00:00`) : minDate ? new Date(`${minDate}T00:00:00`) : new Date();
     setMonth(new Date(start.getFullYear(), start.getMonth(), 1));
     setText(day ? formatDateOnly(day) : "");
     setTimeText(time ? time.slice(0, 5) : "");
-  }, [open, value, timeOnly]);
+  }, [open, value, timeOnly, minDate]);
 
-  const parsed = parseShortDate(text);
+  const typed = parseShortDate(text);
+  // ISO dates compare correctly as strings.
+  const parsed = typed && minDate && typed < minDate ? null : typed;
   const time = timeText.trim() ? parseTime(timeText) : "00:00";
   const complete = timeOnly ? Boolean(timeText.trim() && time) : Boolean(parsed && (!withTime || time));
   const confirm = (date: string | null = parsed) => {
@@ -94,13 +113,18 @@ export function DateModal({ open, value, onClose, onConfirm, withTime = false, t
   while (cells.length % 7) cells.push(null);
   const weeks = Array.from({ length: cells.length / 7 }, (_, w) => cells.slice(w * 7, w * 7 + 7));
   const caption = month.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  const goToday = () => {
+    const today = new Date();
+    setMonth(new Date(today.getFullYear(), today.getMonth(), 1));
+    setText(formatDateOnly(iso(today)));
+  };
 
   return (
     <Modal
       open={open}
       title={timeOnly ? "Time" : withTime ? "Date / Time" : "Date"}
       onClose={onClose}
-      width={timeOnly ? 330 : withTime ? 645 : 608}
+      width={timeOnly ? 330 : withTime ? 645 : boxed ? 400 : 608}
       initialFocusRef={timeOnly ? timeRef : inputRef}
       footerCenter={
         withTime || timeOnly ? (
@@ -126,7 +150,7 @@ export function DateModal({ open, value, onClose, onConfirm, withTime = false, t
         <>
           <Button onClick={onClose}>Cancel</Button>
           <Button disabled={!complete} onClick={() => confirm()}>
-            OK
+            {boxed ? "Ok" : "OK"}
           </Button>
         </>
       }
@@ -168,7 +192,7 @@ export function DateModal({ open, value, onClose, onConfirm, withTime = false, t
       ) : (
         <div className={styles.body}>
           <div className={withTime ? styles.top : styles.topDateOnly}>
-            <table className={styles.calendar}>
+            <table className={boxed ? `${styles.calendar} ${styles.boxed}` : styles.calendar}>
               <caption className={styles.caption}>{caption}</caption>
               <thead>
                 <tr>
@@ -189,6 +213,7 @@ export function DateModal({ open, value, onClose, onConfirm, withTime = false, t
                         <td key={i}>
                           <button
                             type="button"
+                            disabled={Boolean(minDate && date < minDate)}
                             className={`${styles.day} ${parsed === date ? styles.dayOn : ""}`}
                             aria-pressed={parsed === date}
                             aria-label={new Date(`${date}T00:00:00`).toLocaleDateString("en-US", { dateStyle: "long" })}
@@ -203,44 +228,37 @@ export function DateModal({ open, value, onClose, onConfirm, withTime = false, t
                   </tr>
                 ))}
               </tbody>
-              <tfoot>
-                <tr>
-                  <td>
-                    <button type="button" className={styles.nav} aria-label="Previous year" onClick={() => shift(-12)}>
-                      &lt;&lt;
-                    </button>
-                  </td>
-                  <td>
-                    <button type="button" className={styles.nav} aria-label="Previous month" onClick={() => shift(-1)}>
-                      &lt;
-                    </button>
-                  </td>
-                  <td colSpan={3}>
-                    <button
-                      type="button"
-                      className={styles.nav}
-                      onClick={() => {
-                        const today = new Date();
-                        setMonth(new Date(today.getFullYear(), today.getMonth(), 1));
-                        setText(formatDateOnly(iso(today)));
-                      }}
-                    >
-                      Today
-                    </button>
-                  </td>
-                  <td>
-                    <button type="button" className={styles.nav} aria-label="Next month" onClick={() => shift(1)}>
-                      &gt;
-                    </button>
-                  </td>
-                  <td>
-                    <button type="button" className={styles.nav} aria-label="Next year" onClick={() => shift(12)}>
-                      &gt;&gt;
-                    </button>
-                  </td>
-                </tr>
-              </tfoot>
+              {boxed ? null : (
+                <tfoot>
+                  <tr>
+                    <td>
+                      <NavButton kind="year-back" boxed={false} onClick={() => shift(-12)} />
+                    </td>
+                    <td>
+                      <NavButton kind="month-back" boxed={false} onClick={() => shift(-1)} />
+                    </td>
+                    <td colSpan={3}>
+                      <NavButton kind="today" boxed={false} onClick={goToday} />
+                    </td>
+                    <td>
+                      <NavButton kind="month-next" boxed={false} onClick={() => shift(1)} />
+                    </td>
+                    <td>
+                      <NavButton kind="year-next" boxed={false} onClick={() => shift(12)} />
+                    </td>
+                  </tr>
+                </tfoot>
+              )}
             </table>
+            {boxed ? (
+              <div className={styles.navRow}>
+                <NavButton kind="year-back" boxed onClick={() => shift(-12)} />
+                <NavButton kind="month-back" boxed onClick={() => shift(-1)} />
+                <NavButton kind="today" boxed onClick={goToday} />
+                <NavButton kind="month-next" boxed onClick={() => shift(1)} />
+                <NavButton kind="year-next" boxed onClick={() => shift(12)} />
+              </div>
+            ) : null}
             {withTime ? (
               <>
                 <ClockList
@@ -260,9 +278,9 @@ export function DateModal({ open, value, onClose, onConfirm, withTime = false, t
               </>
             ) : null}
           </div>
-          <div className={`${styles.field} ${withTime ? styles.fieldRows : ""}`}>
+          <div className={`${styles.field} ${withTime ? styles.fieldRows : ""} ${boxed ? styles.fieldBoxed : ""}`}>
             <label htmlFor={inputId} className={styles.label}>
-              <span aria-hidden="true">*</span>Date
+              {boxed ? null : <span aria-hidden="true">*</span>}Date
             </label>
             <input
               ref={inputRef}
@@ -307,6 +325,37 @@ export function DateModal({ open, value, onClose, onConfirm, withTime = false, t
         </div>
       )}
     </Modal>
+  );
+}
+
+type NavKind = "year-back" | "month-back" | "today" | "month-next" | "year-next";
+
+const NAV: Record<NavKind, { label: string; text: string; path?: string }> = {
+  "year-back": { label: "Previous year", text: "<<", path: "M7 1 2 6l5 5zM12 1 7 6l5 5z" },
+  "month-back": { label: "Previous month", text: "<", path: "M9 1 4 6l5 5z" },
+  today: { label: "Today", text: "Today" },
+  "month-next": { label: "Next month", text: ">", path: "M5 1l5 5-5 5z" },
+  "year-next": { label: "Next year", text: ">>", path: "M2 1l5 5-5 5zM7 1l5 5-5 5z" },
+};
+
+/** Calendar navigation: text ("<< < Today > >>") in the flat dialog, icon buttons in the boxed one. */
+function NavButton({ kind, boxed, onClick }: { kind: NavKind; boxed: boolean; onClick: () => void }) {
+  const nav = NAV[kind];
+  return (
+    <button
+      type="button"
+      className={boxed ? styles.navBoxed : styles.nav}
+      aria-label={nav.path ? nav.label : undefined}
+      onClick={onClick}
+    >
+      {boxed && nav.path ? (
+        <svg viewBox="0 0 14 12" width="11" height="10" aria-hidden="true">
+          <path d={nav.path} fill="currentColor" />
+        </svg>
+      ) : (
+        nav.text
+      )}
+    </button>
   );
 }
 

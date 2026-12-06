@@ -52,6 +52,9 @@ FACILITIES = [
     ("PATH", "PTH Historical", "LAB", "XP"),
 ]
 
+# Inpatient hospitals (the facility lookups of the abstracting routines list only these).
+HOSPITAL_FACILITIES = ["MCBV", "MCCH", "MCHL", "MCNG", "MCOM", "MCLU", "MCWB"]
+
 ACUTE_FACILITIES = ["MCBV", "MCCH", "MCCHAMB", "MCHL", "MCHLAMB", "MCNG", "MCOM", "MCLU", "MCWB"]
 
 ACCESS_EDIT_CONTROLS = {

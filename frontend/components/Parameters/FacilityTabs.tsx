@@ -127,7 +127,7 @@ export function GeneralTab(props: ParamTabProps) {
         <>
           <Fields
             editing={editing}
-            width={560}
+            width={810}
             fields={[
               yesNoField("birthweight", "Capture Birthweight from Clinicals", s.capture_birthweight, (v) =>
                 set({ capture_birthweight: v }),

@@ -109,9 +109,10 @@ export function ConversionDesktop() {
     { id: "validation", label: "Validation", onSelect: () => go("validation"), selected: view === "validation" },
     { id: "view-abstract", label: "View Abstract", disabled: true },
     { id: "initialize", label: "Initialize", href: INITIALIZE_ROUTE, groupStart: true },
-    { id: "parameters", label: "Parameters", disabled: true, groupStart: true },
-    { id: "specification", label: "Specification", disabled: true },
-    { id: "single-mode", label: "Single Mode", disabled: true, groupStart: true },
+    // Readable (but without a recorded action) on Home; greyed in the other views.
+    { id: "parameters", label: "Parameters", inactive: view === "home", disabled: view !== "home", groupStart: true },
+    { id: "specification", label: "Specification", inactive: view === "home", disabled: view !== "home" },
+    { id: "single-mode", label: "Single Mode", inactive: view === "home", disabled: view !== "home", groupStart: true },
   ];
 
   const footer =
@@ -146,6 +147,7 @@ export function ConversionDesktop() {
       context={{}}
       actions={actions}
       actionsLabel="ABS Conversion Desktop views"
+      panelWidth={137}
       footer={footer}
     >
       <h2 className={styles.srOnly}>{actions.find((a) => a.id === view)?.label}</h2>
@@ -212,6 +214,7 @@ export function ConversionDesktop() {
           if (compiledError) setCompiled(null);
         }}
         lines={errors ?? errorLines(compiledError)}
+        width={395}
       />
     </AppScreen>
   );

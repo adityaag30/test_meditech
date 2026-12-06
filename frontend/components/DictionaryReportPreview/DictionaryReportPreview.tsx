@@ -40,7 +40,7 @@ export function DictionaryReportPreview({ slug, runId }: { slug: string; runId: 
     return () => observer.disconnect();
   }, [complete, isValidating, setSize, size]);
 
-  const template = columns.map((c) => `minmax(0, ${c.width}fr)`).join(" ");
+  const template = columns.map((_, i) => (i === columns.length - 1 ? "minmax(0, 1fr)" : "auto")).join(" ");
   const pageCount = complete ? String(sheets.length) : `${sheets.length}+`;
   const printedSheets = sheets.length ? sheets : run && complete ? [[]] : [];
 
@@ -71,8 +71,13 @@ export function DictionaryReportPreview({ slug, runId }: { slug: string; runId: 
                     {run.run_by}
                   </span>
                 </div>
-                <div className={styles.table} role="table" aria-label={`${run.title}, page ${i + 1}`}>
-                  <div className={styles.band} role="row" style={{ gridTemplateColumns: template }}>
+                <div
+                  className={`${styles.table} ${format === "Detail" ? styles.detail : ""}`}
+                  style={{ gridTemplateColumns: template }}
+                  role="table"
+                  aria-label={`${run.title}, page ${i + 1}`}
+                >
+                  <div className={styles.band} role="row">
                     {columns.map((c) => (
                       <span key={c.key} role="columnheader">
                         {c.label}
@@ -80,7 +85,7 @@ export function DictionaryReportPreview({ slug, runId }: { slug: string; runId: 
                     ))}
                   </div>
                   {sheet.map((row) => (
-                    <div key={row.key} className={styles.row} role="row" style={{ gridTemplateColumns: template }}>
+                    <div key={row.key} className={styles.row} role="row">
                       {row.cells.map((lines, ci) => (
                         <span key={columns[ci]?.key ?? ci} role="cell">
                           {lines.map((line, li) => (

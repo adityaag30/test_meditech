@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { LookupField } from "@/components/common/LookupField";
 import { formatDateOnly, parseShortDate } from "@/lib/formatDate";
 import styles from "./Report.module.css";
@@ -19,17 +19,24 @@ export function KeyFieldRow({
   value,
   onSubmit,
   onLookup,
+  autoFocusEmpty = false,
 }: {
   label: string;
   /** Text shown (e.g. "Version 43.1"). */
   value: string;
+  /** Take focus on arrival while empty (the product opens on the first empty field, green). */
+  autoFocusEmpty?: boolean;
   /** Typed text confirmed with Enter. */
   onSubmit: (text: string) => void;
   onLookup: () => void;
 }) {
   const id = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [text, setText] = useState(value);
   useEffect(() => setText(value), [value]);
+  useEffect(() => {
+    if (autoFocusEmpty && !value) inputRef.current?.focus();
+  }, [autoFocusEmpty, value]);
   return (
     <div className={styles.versionRow}>
       <label htmlFor={id} className={styles.versionLabel}>
@@ -37,6 +44,7 @@ export function KeyFieldRow({
         {label}
       </label>
       <LookupField
+        ref={inputRef}
         id={id}
         lookupLabel={`Look up ${label}`}
         value={text}

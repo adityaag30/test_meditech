@@ -18,7 +18,7 @@ import { FILE_TYPES } from "./lookups";
 import styles from "./Gems.module.css";
 
 const MAIN_MENU = "/test";
-type Mode = "view" | "report";
+type Mode = "view" | "report" | "overrides";
 
 /** General Equivalency Mappings (GEMs): view a code's ICD-9 / ICD-10 mapping or print a GEMs report. */
 export function GemsScreen() {
@@ -56,12 +56,13 @@ export function GemsScreen() {
       actions={[
         { id: "view", label: "View", selected: mode === "view", onSelect: () => setMode("view") },
         { id: "report", label: "Report", selected: mode === "report", onSelect: () => setMode("report") },
-        { id: "overrides", label: "GEMs Overrides", disabled: true },
+        { id: "overrides", label: "GEMs Overrides", selected: mode === "overrides", onSelect: () => setMode("overrides") },
       ]}
+      panelWidth={150}
       footer={{
         start: <Button disabled>Change Code</Button>,
         end:
-          mode === "view" ? (
+          mode !== "report" ? (
             <Button onClick={() => router.push(MAIN_MENU)}>Cancel</Button>
           ) : (
             <Button disabled={run.isMutating} onClick={ok}>
@@ -75,7 +76,9 @@ export function GemsScreen() {
           className={styles.fileType}
           legend={
             <>
-              <span className={styles.heading}>{mode === "view" ? "View GEMs" : "GEMs Report"}</span>
+              <span className={styles.heading}>
+                {mode === "view" ? "View GEMs" : mode === "report" ? "GEMs Report" : "GEMs Override"}
+              </span>
               <span className={styles.subHeading}>Select File Type</span>
             </>
           }
@@ -84,8 +87,8 @@ export function GemsScreen() {
           onChange={changeFileType}
           options={FILE_TYPES}
         />
-        {mode === "view" ? (
-          <GemsView key={fileType} fileType={fileType} />
+        {mode !== "report" ? (
+          <GemsView key={`${mode}-${fileType}`} fileType={fileType} />
         ) : (
           <GemsReport fileType={fileType} state={report} onChange={(patch) => setReport((r) => ({ ...r, ...patch }))} />
         )}

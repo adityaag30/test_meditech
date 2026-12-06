@@ -121,7 +121,7 @@ GROUPERS = [
     ("ALABAMA BCBS EAPG", "Alabama BCBS EAPG", "181"),
     ("ALABAMA MEDICAID APR", "Alabama Medicaid APR", "183"),
     ("ALASKA APR-DRG APR", "Alaska APR-DRG APR", "200"),
-    ("APNY", "All Patient DRG NY", "2"),
+    ("AP NY", "All Patient DRG NY", "2"),
     ("APC", "APC", "23"),
     ("APR", "All Patient Refined", "12"),
     ("APR ALL VERSION", "APR All Version", "36"),

@@ -38,6 +38,7 @@ export const icdDiagnosis: DictionaryDefinition = {
   ],
   lookup: {
     columns: ["mnemonic", "active", "name"],
+    dimmedAttr: "descriptor_only",
     multiColumns: ["mnemonic", "name"],
     sortOptions: ["identifier", "mnemonic", "name", "any_word", "component"],
     unavailableSorts: ["component"],

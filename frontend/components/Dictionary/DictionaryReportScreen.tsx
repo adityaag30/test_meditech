@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import useSWRMutation from "swr/mutation";
 import { Button } from "@/components/common/Button";
 import { DateModal } from "@/components/common/DateModal";
@@ -50,10 +50,18 @@ export function DictionaryReportScreen({
   const router = useRouter();
   const { info, version, versionInfo, versions } = useDictionary(slug, requested ?? null);
   const items = (audit ? def.audit?.items : undefined) ?? def.report.items;
-  const form = useReportCriteria(items, def.qualifier?.label, Boolean(version));
+  // The report's Version opens empty (focused) until one is picked (`?version=`).
+  const versionChosen = Boolean(requested);
+  const form = useReportCriteria(items, def.qualifier?.label, versionChosen);
   const [lookup, setLookup] = useState<LookupState>(null);
   const [dialog, setDialog] = useState<string[] | null>(null);
   const [printing, setPrinting] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  // Arrival focus: the empty "* Version" takes it itself; otherwise the first group's chosen option.
+  useEffect(() => {
+    if (document.activeElement && document.activeElement !== document.body) return;
+    formRef.current?.querySelector<HTMLInputElement>('input[type="radio"]:checked')?.focus();
+  }, []);
   const { trigger: runReport, isMutating } = useSWRMutation(dictionaryKeys.reports(slug), mutationFetcher<ReportRun>);
 
   const onOk = () => {
@@ -94,7 +102,8 @@ export function DictionaryReportScreen({
             <KeyFieldRow
               key={i}
               label="Version"
-              value={versionInfo?.name ?? ""}
+              value={versionChosen ? (versionInfo?.name ?? "") : ""}
+              autoFocusEmpty
               onSubmit={changeVersion}
               onLookup={() => setLookup({ kind: "version" })}
             />
@@ -172,8 +181,10 @@ export function DictionaryReportScreen({
               }
               rowTools={Boolean(item.rowTools)}
               wide={item.wideList}
+              width={item.listWidth}
             />
             <RangeFields
+              inputWidth={item.rangeInputWidth}
               label={item.label}
               required={form.values[item.includeKey] === "range"}
               from={range.from}
@@ -218,7 +229,11 @@ export function DictionaryReportScreen({
       mode={audit ? "audit" : "report"}
       version={version}
       footer={{
-        start: info?.versioned ? <Button onClick={() => setLookup({ kind: "version" })}>Change Version</Button> : null,
+        start: info?.versioned ? (
+          <Button disabled={!versionChosen} onClick={() => setLookup({ kind: "version" })}>
+            Change Version
+          </Button>
+        ) : null,
         end: (
           <Button onClick={onOk} disabled={isMutating}>
             OK
@@ -227,6 +242,7 @@ export function DictionaryReportScreen({
       }}
     >
       <form
+        ref={formRef}
         className={`${styles.criteria} ${audit ? styles.audit : def.report.layout === "wide" ? styles.wide : styles.compact}`}
         aria-label={`${info?.title ?? def.title} ${audit ? "audit" : "report"} criteria`}
         onSubmit={(e) => {

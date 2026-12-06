@@ -35,6 +35,25 @@ const nameFirst: Partial<LookupDef> = {
   height: 690,
 };
 
+/** MIS Provider Lookup layout (Name / Mnemonic / Type / Service / On Staff, entry icons). */
+export const PROVIDER_LOOKUP: Partial<LookupDef> = {
+  columns: [
+    "name",
+    "mnemonic",
+    { attr: "type", label: "Type", width: "minmax(0, 220px)" },
+    { attr: "service", label: "Service", width: "minmax(0, 150px)" },
+    { attr: "on_staff", label: "On Staff", width: "70px" },
+  ],
+  columnWidths: { name: "minmax(0, 220px)", mnemonic: "80px" },
+  sortOptions: ["identifier", "mnemonic", "name", "phone"],
+  unavailableSorts: ["phone"],
+  defaultSort: "name",
+  statusFilter: false,
+  rowIcon: true,
+  width: 1040,
+  height: 760,
+};
+
 const SETUP: Record<AbstractLookupKind, LookupSetup> = {
   icd: { slug: "icd-diagnosis", title: (v) => `ICD Diagnosis Lookup - ${v}`, multiple: false, versioned: true },
   hcpcs: { slug: "hcpcs-cpt", title: () => "HCPCS/CPT Lookup", multiple: false, versioned: true },
@@ -62,29 +81,7 @@ const SETUP: Record<AbstractLookupKind, LookupSetup> = {
     },
   },
   anesthesia: { slug: "anesthesia-type", title: () => "Anesthesia Type Lookup", multiple: true, versioned: false, override: nameFirst },
-  provider: {
-    slug: "mis-provider",
-    title: () => "MIS Provider Lookup",
-    multiple: false,
-    versioned: false,
-    override: {
-      columns: [
-        "name",
-        "mnemonic",
-        { attr: "type", label: "Type", width: "minmax(0, 220px)" },
-        { attr: "service", label: "Service", width: "minmax(0, 150px)" },
-        { attr: "on_staff", label: "On Staff", width: "70px" },
-      ],
-      columnWidths: { name: "minmax(0, 220px)", mnemonic: "80px" },
-      sortOptions: ["identifier", "mnemonic", "name", "phone"],
-      unavailableSorts: ["phone"],
-      defaultSort: "name",
-      statusFilter: false,
-      rowIcon: true,
-      width: 1040,
-      height: 760,
-    },
-  },
+  provider: { slug: "mis-provider", title: () => "MIS Provider Lookup", multiple: false, versioned: false, override: PROVIDER_LOOKUP },
   reason: {
     slug: "reason-for-visit",
     title: () => "Reason For Visit Lookup",

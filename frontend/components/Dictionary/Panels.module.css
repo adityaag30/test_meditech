@@ -136,6 +136,11 @@
 }
 
 @media (max-width: 767px) {
+  .checkListItem,
+  .checkListTitleItem {
+    white-space: normal;
+  }
+
   .checkColumns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

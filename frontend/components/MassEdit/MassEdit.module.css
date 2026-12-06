@@ -10,9 +10,8 @@
   align-items: flex-start;
   gap: 10px;
   box-sizing: border-box;
-  width: min(100%, 1180px);
-  margin: 12px 0 16px max(8px, 7.6%);
-  padding-right: 8px;
+  max-width: 1180px;
+  margin: 12px 8px 16px max(8px, 7.6%);
 }
 
 .panel {
@@ -30,7 +29,7 @@
 
 .selections {
   display: grid;
-  grid-template-columns: minmax(0, 590px) minmax(0, 550px);
+  grid-template-columns: minmax(0, 590px) minmax(0, 575px);
   gap: 15px;
   width: 100%;
 }
@@ -159,9 +158,22 @@
   font: inherit;
 }
 
+/* Option fields are drawn as plain boxes; the ▾ shows only while the field is active (green). */
+.select {
+  appearance: none;
+  padding-right: 18px;
+}
+
 .input:focus,
 .select:focus {
   background: var(--color-field-focus-bg);
+}
+
+.select:focus {
+  background-image: linear-gradient(45deg, transparent 50%, #1d2a1d 50%), linear-gradient(135deg, #1d2a1d 50%, transparent 50%);
+  background-position: calc(100% - 9px) 8px, calc(100% - 5px) 8px;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
 }
 
 .input.readonlyCell,
@@ -207,7 +219,7 @@
 }
 
 .existing {
-  width: min(100%, 332px);
+  width: min(100%, 372px);
   margin-left: 52px;
   padding: 0 0 4px;
 }

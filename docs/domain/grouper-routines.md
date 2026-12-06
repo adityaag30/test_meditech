@@ -34,6 +34,8 @@
 - Statistics: the newest Daily Statistics run opens expanded (Coding Stats: Finalized /
   Unfinalized / Other, Productivity: Other); summaries Last Compiled / Last Purged Date, Last
   Compiled Calendar Month ("Jul 2026") / Fiscal Month ("JUL 2026"), Calendar / Fiscal Year.
+  Monthly / Yearly grids have no Job Description column; each grid and its summary sit in a
+  bordered panel, Monthly / Yearly / Capacity at 90% of the Daily panel's width.
 - While the Statistics tab loads, the bottom bar reads "Importing Daily Statistics job data for
   Facility: <mnemonic>". Refresh revalidates the open tab.
 
@@ -45,12 +47,14 @@
   Prior / Next disabled). Steps: Download Grouper programs and files, Load Grouper programs and
   files, Download instructions (checked by default), Load GEMs if available.
 - Load is disabled until a version is entered; it opens a Warning: "All steps must be completed
-  in the TEST system first, and then in the LIVE system." / "Proceed?". Yes posts
+  in the TEST system first, and then in the LIVE system." / "Proceed?" (yellow warning icon). Yes posts
   `POST /api/grouper-updates/loads` and returns to the Main Menu. 422 when no step is checked or the
   version is outside Earliest–Latest; 404 when it is not on WEB.
 - A load stores one `grouper_loads` row (status Complete, or Downloaded when Load programs is not
   checked) and one `grouper_load_dictionaries` row per grouper dictionary.
-- Grouper Load Status: "* Upload Version" → Grouper Version Lookup; field shows the version name.
+- Grouper Load Status: "* Upload Version" (framed, active on entry) → Grouper Version Lookup;
+  field shows the version name. The dictionary grid keeps its green cursor on the first row, even
+  when it is empty (`StatusGrid cursorOnEmpty`).
   `GET /api/grouper-updates/versions/{v}/loads?order=asc|desc` (max 100). Start Date/Time header
   toggles the sort. Selecting a load fills the dictionary grid (14 rows tall). Version 42 has no
   loads in the seed (as in the recording).
@@ -81,17 +85,19 @@
 - `GET /api/cc-exclusions/check?version=&prin_dx=&sec_dx=` returns Prin DX Exclusion Group, Sec DX
   Exclusion Index (the code itself when it is a CC/MCC) and Complication/Comorbidity Yes/No.
   Data: `cc_diagnoses` (per version: code, MDC, CC level, PDX group) and `cc_exclusions`.
-- Report: Version (read-only), * From / * Thru Principal Dx; Thru before From →
+- Report: Version (read-only, own box), then a box with * From / * Thru Principal Dx (From active on
+  entry); Thru before From →
   "Cannot be less than From Prin Dx."; then Print Destination → `POST /api/cc-exclusions/reports`.
 
 ## General Equivalency Mappings (GEMs)
 
 - File types: ICD-9 to ICD-10 Diagnosis (`dx_9_10`), ICD-10 to ICD-9 Diagnosis, ICD-9 to ICD-10
   Procedures, ICD-10 to ICD-9 Procedures. Labels follow the type (ICD-9 Dx Code, ICD-10 Proc Code).
-- Rail: View, Report, GEMs Overrides. View: From Grouper Version ("GEMs Grouper Versions",
+- Rail: View, Report, GEMs Overrides (the View form under a "GEMs Override" heading). View: From Grouper Version ("GEMs Grouper Versions",
   `GET /api/gems/versions`), To version read-only, source code (keyset `GET /api/gems/codes`) and
   its targets (`GET /api/gems/mappings`, flags Approx / No Map / Combo / Scenario / Choice).
 - Report: * From Grouper Version, Include All / Selected / Range, Active Yes / No / All, Include
-  Override Yes / No (defaults All, Yes, No), code list, From / Thru Mnemonic; OK → Print
+  Override Yes / No (defaults All, Yes, No), code list (its next empty row opens the code lookup)
+  with From / Thru Mnemonic in the same box; OK → Print
   Destination → `POST /api/gems/reports`.
 - Seed: real CMS diagnosis GEM pairs for the seeded ICD codes, version 42 → 43 (`gem_mappings`).

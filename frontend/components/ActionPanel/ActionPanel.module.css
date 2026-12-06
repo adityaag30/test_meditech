@@ -59,3 +59,9 @@
   background: var(--color-panel-selected-bg);
   color: var(--color-panel-selected-text);
 }
+
+.item.inactive,
+.item.inactive:hover {
+  text-decoration: none;
+  cursor: default;
+}

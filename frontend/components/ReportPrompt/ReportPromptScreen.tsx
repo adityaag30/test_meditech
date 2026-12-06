@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import useSWR, { useSWRConfig } from "swr";
 import { TitleBar } from "@/components/TitleBar";
 import { Button } from "@/components/common/Button";
@@ -13,7 +13,7 @@ import { mainMenuKeys, type SessionContext } from "@/lib/mainMenu";
 import { useCurrentUser } from "@/lib/useCurrentUser";
 import { CHART_GRID_ROWS, ChartDocumentGrid } from "./ChartDocumentGrid";
 import { PatientFields } from "./PatientFields";
-import { PromptField } from "./PromptField";
+import { firstField, PromptField } from "./PromptField";
 import { REPORTS, reportFields, type Block } from "./reports";
 import { RestrictList } from "./RestrictList";
 import { ScheduleDialog } from "./ScheduleDialog";
@@ -49,11 +49,17 @@ export function ReportPromptScreen({ report }: { report: ReportPromptKey }) {
   const user = useCurrentUser();
   const { mutate } = useSWRConfig();
   const { data: session } = useSWR<SessionContext | undefined>(mainMenuKeys.sessionContext(), fetcher<SessionContext>);
-  const [values, setValues] = useState<Record<string, string>>({});
+  const [values, setValues] = useState<Record<string, string>>(() => ({ ...def.defaults }));
   const [lists, setLists] = useState<Record<string, string[]>>({});
   const [rows, setRows] = useState<ChartDocumentRow[]>(() => Array.from({ length: CHART_GRID_ROWS }, () => EMPTY_ROW));
   const [dialog, setDialog] = useState<Dialog>(null);
   const [busy, setBusy] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // The prompt opens with its first field focused.
+  useEffect(() => {
+    firstField(formRef.current)?.focus();
+  }, []);
 
   const setValue = (id: string, value: string) => setValues((v) => ({ ...v, [id]: value }));
   const showError = (message: string) => setDialog({ kind: "error", lines: [message] });
@@ -72,8 +78,12 @@ export function ReportPromptScreen({ report }: { report: ReportPromptKey }) {
     return out;
   };
 
+  const missingCount = reportFields(def.blocks).filter((f) => f.required && !values[f.id]).length;
+  const okDisabled =
+    busy || (def.needsAccount && !values.account_num) || (def.okNeedsRequired && missingCount > 0);
+
   const onOk = () => {
-    const missing = reportFields(def.blocks).filter((f) => f.required && !values[f.id]).length;
+    const missing = missingCount;
     const gridMissing =
       hasGrid && !completeRows.length ? Object.values(rows[0]).filter((v) => !v).length : 0;
     if (missing + gridMissing) {
@@ -183,6 +193,7 @@ export function ReportPromptScreen({ report }: { report: ReportPromptKey }) {
           <div className={styles.band} />
           <main className={styles.body}>
             <form
+              ref={formRef}
               className={styles.stack}
               aria-label={def.name}
               onSubmit={(e) => {
@@ -197,7 +208,7 @@ export function ReportPromptScreen({ report }: { report: ReportPromptKey }) {
           </div>
           <footer className={styles.footer} aria-label="Report actions">
             <Button onClick={() => router.push(MAIN_MENU)}>Cancel</Button>
-            <Button disabled={busy || (def.needsAccount && !values.account_num)} onClick={onOk}>
+            <Button disabled={okDisabled} onClick={onOk}>
               OK
             </Button>
           </footer>
@@ -229,6 +240,7 @@ export function ReportPromptScreen({ report }: { report: ReportPromptKey }) {
       />
       <PrintDestinationModal
         open={dialog?.kind === "print"}
+        variant="report"
         busy={busy}
         onClose={() => setDialog(null)}
         onConfirm={(choice) => void run(choice)}

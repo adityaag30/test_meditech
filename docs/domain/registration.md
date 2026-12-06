@@ -59,7 +59,8 @@ Footer: Prior, Next, Filter (inactive), More Detail; no Cancel / OK (Enter or do
 
 **More Detail** (`LookupModal` `subview`): Visit Data, Guarantor, Reason for Visit / Visit Comment,
 Insurance (seq order), Registration Type History (`GET /api/registration/accounts/{n}/visit`);
-footer Select Account (opens the account) and Back. The side-panel modes go inactive.
+footer Select Account (closes the lookup and returns to the Account Identifier prompt, as
+recorded) and Back. The side-panel modes go inactive.
 
 ## Data
 

@@ -97,6 +97,8 @@ export interface LookupModalProps<T, R = T> {
   filterGroups?: LookupFilterGroup[];
   /** Captions drawn greyed out after the sort keys (filters the lookup does not offer). */
   disabledOptions?: string[];
+  /** Rows drawn with greyed text (still selectable), e.g. ICD category codes. */
+  rowDimmed?: (row: T) => boolean;
   /** Start each row with the round entry-information icon (decorative). */
   rowIcon?: boolean;
   showUnselectAll?: boolean;
@@ -108,6 +110,8 @@ export interface LookupModalProps<T, R = T> {
   searchLabel?: string | ((sort: LookupSort) => string);
   /** No side panel of sort / filter keys. */
   hidePanel?: boolean;
+  /** No Search field: the lookup only lists its rows (GEMs Grouper Versions). */
+  hideSearch?: boolean;
   /** Footer buttons before Prior / Next that are offered greyed ("View Hierarchy"). */
   inactiveButtons?: string[];
   /** Footer buttons after Next ("Filter", "Remove Filter", "More Detail"); a function receives the highlighted row. */
@@ -116,7 +120,10 @@ export interface LookupModalProps<T, R = T> {
   filterGroupsFirst?: boolean;
   /** Detail grid under the result list for the highlighted row (Account / Person Lookup). */
   detail?: (row: T | undefined) => ReactNode;
-  /** No OK button: a row is chosen by double-click or Enter (Query Lookup). */
+  /**
+   * No OK button: a row is chosen by double-click or Enter. Defaults to true for single-select
+   * lookups (their footer shows Cancel only) and false for multi-select ones.
+   */
   hideOk?: boolean;
   /** Text in the green strip under the title ("Types: Department, Inpatient, Outpatient"). */
   stripText?: string;
@@ -179,6 +186,7 @@ export function LookupModal<T, R = T>({
   filterGroups = [],
   disabledOptions = [],
   rowIcon = false,
+  rowDimmed,
   showUnselectAll = true,
   initialSearch = "",
   initialSelected = [],
@@ -186,15 +194,17 @@ export function LookupModal<T, R = T>({
   height = 736,
   searchLabel = "Search",
   hidePanel = false,
+  hideSearch = false,
   inactiveButtons = [],
   extraButtons,
   filterGroupsFirst = false,
   detail,
-  hideOk = false,
+  hideOk: hideOkProp,
   stripText,
   hideCancel = false,
   subview,
 }: LookupModalProps<T, R>) {
+  const hideOk = hideOkProp ?? !multiple;
   const searchId = useId();
   const listId = useId();
   const searchRef = useRef<HTMLInputElement>(null);
@@ -305,12 +315,18 @@ export function LookupModal<T, R = T>({
     });
   };
 
+  // Choosing a key hands the cursor back to the search field, ready for the next value.
+  const refocusSearch = () => window.requestAnimationFrame(() => searchRef.current?.focus());
+
   const filterItems: ActionItem[] = filterGroups.flatMap((g) =>
     g.options.map((o, i) => ({
       id: `filter-${g.id}-${o.value}`,
       label: o.label,
       selected: filters[g.id] === o.value,
-      onSelect: () => setFilters((f) => ({ ...f, [g.id]: o.value })),
+      onSelect: () => {
+        setFilters((f) => ({ ...f, [g.id]: o.value }));
+        refocusSearch();
+      },
       groupStart: i === 0 && !filterGroupsFirst,
     })),
   );
@@ -321,7 +337,10 @@ export function LookupModal<T, R = T>({
       label: sortLabels?.[s] ?? SORT_LABELS[s],
       selected: sort === s,
       disabled: unavailableSorts.includes(s),
-      onSelect: () => setSort(s),
+      onSelect: () => {
+        setSort(s);
+        refocusSearch();
+      },
       groupStart: filterGroupsFirst && i === 0 && filterItems.length > 0,
     })),
     ...disabledOptions.map((label, i) => ({
@@ -337,7 +356,10 @@ export function LookupModal<T, R = T>({
           id: `status-${s}`,
           label: STATUS_LABELS[s],
           selected: status === s,
-          onSelect: () => setStatus(s),
+          onSelect: () => {
+            setStatus(s);
+            refocusSearch();
+          },
           groupStart: i === 0,
         }))
       : []),
@@ -375,7 +397,10 @@ export function LookupModal<T, R = T>({
   const template = [
     multiple ? "22px" : null,
     rowIcon ? "18px" : null,
-    ...columns.map((c) => c.width ?? "minmax(0, 1fr)"),
+    // A fixed width is the column's least width: a longer value widens it rather than being cut.
+    ...columns.map((c) =>
+      c.width && /^\d+px$/.test(c.width) ? `minmax(${c.width}, max-content)` : (c.width ?? "minmax(0, 1fr)"),
+    ),
   ]
     .filter(Boolean)
     .join(" ");
@@ -395,7 +420,7 @@ export function LookupModal<T, R = T>({
       height={height}
       headerStrip
       headerStripText={stripText}
-      initialFocusRef={searchRef}
+      initialFocusRef={hideSearch ? undefined : searchRef}
       panel={hidePanel ? undefined : <ActionPanel items={panelItems} label={`${title} options`} align="center" />}
       footerCenter={
         subview ? (
@@ -437,28 +462,30 @@ export function LookupModal<T, R = T>({
     >
       {subview ? subview.body : null}
       <div hidden={Boolean(subview)} className={styles.mainBody}>
-        <div className={styles.search}>
-          <label htmlFor={searchId} className={styles.searchLabel}>
-            {typeof searchLabel === "function" ? searchLabel(sort) : searchLabel}
-          </label>
-          <input
-            ref={searchRef}
-            id={searchId}
-            className={styles.searchInput}
-            value={search}
-            autoComplete="off"
-            onChange={(e) => setSearch(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                setDebounced(search);
-              } else if (e.key === "ArrowDown") {
-                e.preventDefault();
-                document.getElementById(listId)?.focus();
-              }
-            }}
-          />
-        </div>
+        {hideSearch ? null : (
+          <div className={styles.search}>
+            <label htmlFor={searchId} className={styles.searchLabel}>
+              {typeof searchLabel === "function" ? searchLabel(sort) : searchLabel}
+            </label>
+            <input
+              ref={searchRef}
+              id={searchId}
+              className={styles.searchInput}
+              value={search}
+              autoComplete="off"
+              onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  setDebounced(search);
+                } else if (e.key === "ArrowDown") {
+                  e.preventDefault();
+                  document.getElementById(listId)?.focus();
+                }
+              }}
+            />
+          </div>
+        )}
 
         {noMatches ? (
           <p className={styles.noMatches} role="status">
@@ -506,7 +533,9 @@ export function LookupModal<T, R = T>({
                   role="option"
                   aria-selected={isSelected}
                   data-index={i}
-                  className={[styles.row, i === active ? styles.activeRow : ""].filter(Boolean).join(" ")}
+                  className={[styles.row, i === active ? styles.activeRow : "", rowDimmed?.(row) ? styles.dimRow : ""]
+                    .filter(Boolean)
+                    .join(" ")}
                 >
                   {multiple ? (
                     <span className={styles.checkCell} aria-hidden="true">

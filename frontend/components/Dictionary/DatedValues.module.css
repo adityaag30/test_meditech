@@ -5,6 +5,15 @@
   max-width: none;
 }
 
+/* Shares the key box's frame: overlaps the form gap and the key box's bottom border. */
+.joined {
+  position: relative;
+  margin-top: -10px;
+  padding-top: 0;
+  border-top: 0;
+  border-radius: 0 0 3px 3px;
+}
+
 /* --- Values for DRG Data / View Latest Data --- */
 .compare {
   display: grid;

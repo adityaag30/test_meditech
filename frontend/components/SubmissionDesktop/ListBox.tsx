@@ -3,7 +3,7 @@
 import { useId, type ReactNode } from "react";
 import useSWR from "swr";
 import { fetcher } from "@/lib/fetcher";
-import { dictionaryKeys, type EntrySummary, type Page, type StaffUser } from "@/lib/dictionaries/api";
+import { dictionaryKeys, type EntryDetail, type EntrySummary, type Page, type StaffUser } from "@/lib/dictionaries/api";
 import styles from "./SubmissionDesktop.module.css";
 
 export interface ListBoxProps {
@@ -52,4 +52,10 @@ export function useDictionaryNames(slug: string): Map<string, string> {
 export function StaffName({ mnemonic }: { mnemonic: string }) {
   const { data } = useSWR<Page<StaffUser> | undefined>(dictionaryKeys.staff({ search: mnemonic, sort: "mnemonic" }), fetcher<Page<StaffUser>>);
   return <>{data?.items.find((u) => u.mnemonic === mnemonic)?.name ?? mnemonic}</>;
+}
+
+/** Name of an MIS provider by mnemonic (saved Attending Provider values). */
+export function ProviderName({ mnemonic }: { mnemonic: string }) {
+  const { data } = useSWR<EntryDetail | undefined>(dictionaryKeys.entry("mis-provider", mnemonic, null), fetcher<EntryDetail>);
+  return <>{data?.name ?? mnemonic}</>;
 }

@@ -61,6 +61,15 @@
   background: #e1e7ec;
 }
 
+.day:disabled {
+  color: var(--color-button-disabled-text);
+  cursor: default;
+}
+
+.day:disabled:hover {
+  background: transparent;
+}
+
 .dayOn {
   background: var(--color-field-focus-bg);
   color: var(--color-row-highlight-text);
@@ -142,4 +151,83 @@
 
 .fieldRows .label {
   text-align: right;
+}
+
+/* Boxed report-prompt calendar (facility-cocknamb drawer-hca, s? frames × 1.05): body ≈400 px,
+   day cells ≈46×32 boxed (empty ones too), five ≈47×25 navigation buttons, blue "Date" caption. */
+.boxed {
+  width: min(100%, 352px);
+  border-collapse: separate;
+  border-spacing: 3px;
+  background: transparent;
+  border: 0;
+}
+
+.boxed .caption {
+  border: 0;
+  background: #6f95c4;
+}
+
+.boxed th {
+  border: 0;
+  background: #6f95c4;
+}
+
+.boxed td {
+  height: 30px;
+  background: #b4bfc9;
+  border: 1px solid #93a2b0;
+}
+
+.boxed .day {
+  min-height: 28px;
+  line-height: 28px;
+}
+
+.navRow {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.navBoxed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 50px;
+  height: 25px;
+  padding: 0 8px;
+  font: inherit;
+  color: #23364f;
+  background: #8ea8c0;
+  border: 1px solid #5f7690;
+  cursor: pointer;
+}
+
+.navBoxed:hover {
+  background: #a9bdd0;
+}
+
+.navBoxed:focus-visible {
+  outline: 2px solid #1d3157;
+  outline-offset: 1px;
+}
+
+.fieldBoxed {
+  gap: 2px;
+  margin-top: 18px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.fieldBoxed .label {
+  padding: 0 22px;
+  background: #6f95c4;
+  color: var(--color-field-label-text);
+  border: 1px solid #5f7fa8;
+}
+
+.fieldBoxed .input {
+  width: 118px;
 }

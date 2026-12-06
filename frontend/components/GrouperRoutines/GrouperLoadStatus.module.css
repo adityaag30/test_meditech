@@ -1,12 +1,20 @@
+/* "* Upload Version" sits in its own frame (≈675 px at 1920). */
 .versionRow {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 28px;
+  gap: 8px;
+  width: min(100%, 675px);
+  margin-bottom: 20px;
+  padding: 6px 10px 8px;
+  background: var(--color-section-bg);
+  border: 1px solid var(--color-section-border);
 }
 
 .versionField {
-  width: min(100%, 450px);
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 500px;
 }
 
 .loads {

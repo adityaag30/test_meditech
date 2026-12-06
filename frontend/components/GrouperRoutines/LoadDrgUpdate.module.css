@@ -1,22 +1,27 @@
+/* Column ≈805 px at 1920 (video 600 → 1302); the info grid, version frame and step list are narrower. */
 .column {
   display: flex;
   flex-direction: column;
-  width: min(100%, 720px);
+  align-items: flex-start;
+  width: min(100%, 805px);
   margin: 0 auto;
 }
 
 .intro {
+  box-sizing: border-box;
+  width: 100%;
   margin: 0;
-  padding: 4px 8px;
+  padding: 1px 6px 3px;
   background: #c9ccd2;
   border: 1px solid #8f9aa6;
   color: #313a3f;
-  line-height: 22px;
+  line-height: 18px;
 }
 
 .info {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-columns: minmax(max-content, 33%) minmax(0, 1fr);
+  width: min(100%, 560px);
   margin: 0 0 17px;
   border: 1px solid #8f9aa6;
   border-top: 0;
@@ -40,19 +45,25 @@
 }
 
 .versionFrame {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 17px;
+  gap: 8px;
+  width: min(100%, 550px);
+  margin-bottom: 12px;
 }
 
 .versionField {
-  width: 168px;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .steps {
+  box-sizing: border-box;
+  width: min(100%, 360px);
+  max-height: calc(20px * 5 + 4px);
   margin: 0;
-  padding: 0 0 4px;
+  padding: 0;
   background: #c9ccd2;
   border: 1px solid #8f9aa6;
 }
@@ -60,22 +71,29 @@
 .stepsTitle {
   float: left;
   width: 100%;
-  margin: 0 0 2px;
+  margin: 0;
   padding: 0 6px;
   background: #829abc;
   color: #17304f;
-  line-height: 22px;
+  line-height: 20px;
+  text-align: center;
 }
 
 .step {
   display: flex;
   clear: both;
   align-items: center;
-  gap: 6px;
-  padding: 0 6px;
+  gap: 4px;
+  padding: 0 4px;
   color: #313a3f;
-  line-height: 20px;
+  line-height: 19px;
+  border-top: 1px solid #a9b0b8;
   cursor: pointer;
+}
+
+.step:first-of-type {
+  background: var(--color-row-highlight-bg);
+  color: var(--color-row-highlight-text);
 }
 
 .step input {

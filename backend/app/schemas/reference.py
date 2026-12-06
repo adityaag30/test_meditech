@@ -20,6 +20,7 @@ class FacilityOut(BaseModel):
     him_dept: str = Field(description="HIM department the facility belongs to.", examples=["SEFHIM"], max_length=16)
     acct_prefix: str = Field(description="Account number prefix of the facility.", examples=["V"], max_length=4)
     active: bool = Field(description="Whether the facility is active.", examples=[True])
+    is_hospital: bool = Field(description="Whether the facility is an inpatient hospital.", examples=[True])
 
 
 class FacilityPage(BaseModel):

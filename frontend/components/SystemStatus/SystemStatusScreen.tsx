@@ -68,7 +68,7 @@ export function SystemStatusScreen() {
             <p id="status-facility-label" className={styles.facilityHead}>
               Facility
             </p>
-            <ul className={styles.facilityList} aria-labelledby="status-facility-label">
+            <ul className={`${styles.facilityList} scroll-rail`} aria-labelledby="status-facility-label">
               {(facilities ?? []).map((f) => (
                 <li key={f.mnemonic}>
                   <button
@@ -92,6 +92,7 @@ export function SystemStatusScreen() {
               ]}
               selected={tab}
               onSelect={(id) => setTab(id as TabId)}
+              tabWidth={120}
             />
           </div>
         </div>

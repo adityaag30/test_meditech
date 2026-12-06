@@ -85,7 +85,9 @@ export function DictionaryScreen({
   useEffect(() => setQualifierCode(requestedQualifier ?? null), [requestedQualifier]);
   useEffect(() => setQualifierText(qualifierEntry?.name ?? ""), [qualifierEntry]);
 
-  useEffect(() => setVersionText(versionInfo?.name ?? ""), [versionInfo]);
+  // The Version field opens empty until a version is picked (`?version=`).
+  const versionChosen = Boolean(requested);
+  useEffect(() => setVersionText(versionChosen ? (versionInfo?.name ?? "") : ""), [versionInfo, versionChosen]);
   useEffect(() => {
     if (!entry) return;
     const next: Record<string, AttributeValue> = {};
@@ -268,10 +270,11 @@ export function DictionaryScreen({
           grids={def.grids}
           hierarchy={def.hierarchy}
           formWidth={def.formWidth}
+          formInset={def.formInset}
           keyBoxWidth={def.keyBoxWidth}
           note={def.note}
           info={info}
-          versionInfo={versionInfo}
+          versionInfo={versionChosen || entry ? versionInfo : undefined}
           entry={entry}
           editing={editing}
           draft={draft}
@@ -290,6 +293,7 @@ export function DictionaryScreen({
             versionCodeSet: def.versionCodeSet,
             wideBoxes: def.wideBoxes,
             keyShowsName: def.keyShowsName,
+            keyShowsNameValue: def.keyShowsNameValue,
             keyRequired: def.keyRequired,
             versionBoxWidth: def.versionBoxWidth,
             keyInputWidth: def.keyInputWidth,
@@ -342,15 +346,16 @@ export function DictionaryScreen({
       def={def}
       info={info}
       mode={editing ? "edit" : "view"}
-      version={version}
+      version={entry || versionChosen ? version : null}
       entry={entry}
+      reportDisabled={Boolean(def.reportNeedsEntry && !entry && !(info?.versioned && versionChosen))}
       onClose={entry && editing ? () => confirmExit("/test") : undefined}
       footer={{
         start:
           qualifierDef?.changeLabel && (entry || !qualifierDef.changeOnRecordOnly) ? (
             <Button onClick={() => setLookup("qualifier")}>{qualifierDef.changeLabel}</Button>
           ) : info?.versioned ? (
-            <Button disabled={Boolean(entry)} onClick={() => setLookup("version")}>
+            <Button disabled={Boolean(entry) || !versionChosen} onClick={() => setLookup("version")}>
               Change Version
             </Button>
           ) : null,
@@ -390,7 +395,9 @@ export function DictionaryScreen({
               </Button>
             ) : null}
           </>
-        ) : null,
+        ) : (
+          <Button disabled>Cancel</Button>
+        ),
       }}
     >
       <div className={styles.workspace}>

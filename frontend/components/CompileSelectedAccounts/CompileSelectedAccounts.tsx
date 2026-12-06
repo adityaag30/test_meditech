@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useId, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import useSWR from "swr";
 import { Button } from "@/components/common/Button";
 import { ErrorDialog } from "@/components/common/ErrorDialog";
@@ -36,6 +36,11 @@ function LoadView({ file, fileNumber, notFound }: { file: SelectionFileDetail | 
   const [text, setText] = useState(fileNumber ? String(fileNumber) : "");
   const [lookupOpen, setLookupOpen] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
 
   const load = (value: string) => {
     const n = Number(value.trim());
@@ -54,11 +59,13 @@ function LoadView({ file, fileNumber, notFound }: { file: SelectionFileDetail | 
   return (
     <CompileScreen
       caption={caption}
+      flush
       footer={{
         start: (
           <>
-            <Button disabled>List Status</Button>
-            <Button disabled className={styles.twoLine}>
+            {/* Drawn enabled as in the product; their background-job screens are not part of this routine. */}
+            <Button aria-disabled="true">List Status</Button>
+            <Button aria-disabled="true" className={styles.twoLine}>
               Halt Background
               <br />
               Selection Files
@@ -88,6 +95,7 @@ function LoadView({ file, fileNumber, notFound }: { file: SelectionFileDetail | 
           </label>
           <div className={styles.pickWrap}>
             <input
+              ref={inputRef}
               id={`${id}-file`}
               className={styles.input}
               inputMode="numeric"

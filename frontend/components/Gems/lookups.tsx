@@ -45,6 +45,9 @@ export function GemVersionLookup({
       title="GEMs Grouper Versions"
       onClose={onClose}
       hidePanel
+      hideSearch
+      width={850}
+      height={640}
       buildKey={() => grouperKeys.gemVersions(fileType)}
       transform={(v) => ({ ...v, id: v.from_version, effective: formatDateOnly(v.effective_date) })}
       columns={[

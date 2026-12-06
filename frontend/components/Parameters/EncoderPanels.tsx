@@ -6,7 +6,7 @@ import { DateModal } from "@/components/common/DateModal";
 import { Modal } from "@/components/common/Modal";
 import { formatDateOnly } from "@/lib/formatDate";
 import { CodeLookup } from "./CodeLookup";
-import { Fields, LookupInput, TextInput } from "./ParamFields";
+import { Fields, LookupInput, Panel, TextInput } from "./ParamFields";
 import { ParamGrid } from "./ParamGrid";
 import type { CodeName, EncoderDate, GrouperRow } from "./types";
 import styles from "./Parameters.module.css";
@@ -36,7 +36,6 @@ export function DatedGroupers({ dates, onChange, editing, names, addNames, onErr
   const [index, setIndex] = useState(0);
   const [row, setRow] = useState<number | null>(null);
   const [dialog, setDialog] = useState<"date" | "copy" | "map" | "fin" | null>(null);
-  const [copyFrom, setCopyFrom] = useState(0);
   const current = dates[index] ?? null;
   const setCurrent = (patch: Partial<EncoderDate>) =>
     onChange(dates.map((d, k) => (k === index ? { ...d, ...patch } : d)));
@@ -59,117 +58,162 @@ export function DatedGroupers({ dates, onChange, editing, names, addNames, onErr
       (current?.groupers[i][key] ?? "")
     );
 
+  const finText = (c: string) => finNames[c] ?? c;
+  const copyChoices = dates.map((d, k) => ({ d, k })).filter(({ k }) => k !== index);
+  const fieldMap = current ? (
+    <Fields
+      editing={editing}
+      leftLabels
+      width={editing ? 800 : 415}
+      fields={[
+        {
+          id: "field-map",
+          label: "Default Field Map Type",
+          text: mapNames[current.field_map_type] ?? current.field_map_type,
+          control: (id) => (
+            <LookupInput
+              id={id}
+              text={mapNames[current.field_map_type] ?? current.field_map_type}
+              lookupLabel="Default Field Map Type lookup"
+              onLookup={() => setDialog("map")}
+            />
+          ),
+        },
+        {
+          id: "disch-map",
+          label: "Input Packet Discharge Disp Map",
+          text: current.disch_disp_map,
+          control: (id) => (
+            <TextInput id={id} value={current.disch_disp_map} maxLength={20} onChange={(v) => setCurrent({ disch_disp_map: v })} />
+          ),
+        },
+      ]}
+    />
+  ) : null;
+  const dateList = (
+    <ParamGrid
+      label="Effective Date"
+      title={editing ? "Effective Date" : undefined}
+      columns={[{ label: "Effective Date" }]}
+      rows={dates.map((d) => [formatDateOnly(d.effective_date)])}
+      visibleRows={3}
+      width={editing ? 650 : 600}
+      hideHeader={editing}
+      selected={current ? index : null}
+      onSelect={(i) => {
+        setIndex(i);
+        setRow(null);
+      }}
+      tools={
+        editing
+          ? {
+              onAdd: () => setDialog("date"),
+              onRemove: current
+                ? () => {
+                    onChange(dates.filter((_, k) => k !== index));
+                    setIndex(0);
+                  }
+                : undefined,
+            }
+          : undefined
+      }
+    />
+  );
+  const grouperGrid = (
+    <ParamGrid
+      label="Groupers"
+      columns={[
+        { label: "Num", width: "7%" },
+        { label: "Grouper" },
+        { label: "Payer", width: "13%" },
+      ]}
+      rows={(current?.groupers ?? []).map((_, i) => [cell(i, "num", "Num"), cell(i, "grouper", "Grouper"), cell(i, "payer", "Payer")])}
+      visibleRows={3}
+      width={1400}
+      selected={editing ? row : (row ?? (current?.groupers.length ? 0 : null))}
+      onSelect={editing ? undefined : setRow}
+      tools={
+        editing && current
+          ? {
+              onAdd: () => setCurrent({ groupers: [...current.groupers, { num: String(current.groupers.length + 1), grouper: "", payer: "" }] }),
+              onRemove:
+                row !== null && row < current.groupers.length
+                  ? () => {
+                      setCurrent({ groupers: current.groupers.filter((_, k) => k !== row) });
+                      setRow(null);
+                    }
+                  : undefined,
+            }
+          : undefined
+      }
+    />
+  );
+
   return (
     <>
-      <div className={styles.row}>
-        <ParamGrid
-          label="Effective Date"
-          columns={[{ label: "Effective Date" }]}
-          rows={dates.map((d) => [formatDateOnly(d.effective_date)])}
-          visibleRows={4}
-          width={150}
-          selected={current ? index : null}
-          onSelect={(i) => {
-            setIndex(i);
-            setRow(null);
-          }}
-          tools={
-            editing
-              ? {
-                  onAdd: () => setDialog("date"),
-                  onRemove: current
-                    ? () => {
-                        onChange(dates.filter((_, k) => k !== index));
-                        setIndex(0);
-                      }
-                    : undefined,
-                }
-              : undefined
-          }
-        />
-        <div style={{ flex: "0 1 460px", minWidth: 0 }}>
-          {override ? (
-            <Fields
-              editing={editing && Boolean(current)}
-              width={460}
-              fields={[
-                {
-                  id: "fin-class",
-                  label: "Abs Financial Class - Primary",
-                  text: (current?.fin_classes ?? []).map((c) => finNames[c] ?? c).join(", "),
-                  control: (id) => (
-                    <LookupInput
-                      id={id}
-                      text={(current?.fin_classes ?? []).map((c) => finNames[c] ?? c).join(", ")}
-                      lookupLabel="Abs Financial Class - Primary lookup"
-                      onLookup={() => setDialog("fin")}
-                    />
-                  ),
-                },
-              ]}
-            />
-          ) : null}
-          <ParamGrid
-            label="Groupers"
-            columns={[
-              { label: "Num", width: "60px", center: true },
-              { label: "Grouper" },
-              { label: "Payer", width: "90px" },
-            ]}
-            rows={(current?.groupers ?? []).map((_, i) => [cell(i, "num", "Num"), cell(i, "grouper", "Grouper"), cell(i, "payer", "Payer")])}
-            visibleRows={4}
-            width={460}
-            selected={row}
-            onSelect={editing ? undefined : setRow}
-            tools={
-              editing && current
-                ? {
-                    onAdd: () => setCurrent({ groupers: [...current.groupers, { num: String(current.groupers.length + 1), grouper: "", payer: "" }] }),
-                    onRemove:
-                      row !== null && row < current.groupers.length
-                        ? () => {
-                            setCurrent({ groupers: current.groupers.filter((_, k) => k !== row) });
-                            setRow(null);
-                          }
-                        : undefined,
-                  }
-                : undefined
-            }
-          />
-          {editing && dates.length > 1 && current ? (
-            <Button onClick={() => setDialog("copy")}>Copy From Effective Date</Button>
-          ) : null}
-        </div>
+      <div className={`${styles.nest2} ${styles.nestFull}`}>
+        {editing ? (
+          <Panel width={720}>
+            {dateList}
+            {current && !override ? (
+              <Fields
+                editing
+                leftLabels
+                fields={[
+                  {
+                    id: "copy-from",
+                    label: "Copy From Effective Date",
+                    text: "",
+                    control: (id) => (
+                      <LookupInput id={id} text="" lookupLabel="Copy From Effective Date lookup" onLookup={() => setDialog("copy")} />
+                    ),
+                  },
+                ]}
+                valueWidth="minmax(150px, 270px)"
+              />
+            ) : null}
+          </Panel>
+        ) : (
+          dateList
+        )}
       </div>
-      {current && !override ? (
-        <Fields
-          editing={editing}
-          width={620}
-          fields={[
-            {
-              id: "field-map",
-              label: "Default Field Map Type",
-              text: mapNames[current.field_map_type] ?? current.field_map_type,
-              control: (id) => (
-                <LookupInput
-                  id={id}
-                  text={mapNames[current.field_map_type] ?? current.field_map_type}
-                  lookupLabel="Default Field Map Type lookup"
-                  onLookup={() => setDialog("map")}
-                />
-              ),
-            },
-            {
-              id: "disch-map",
-              label: "Input Packet Discharge Disp Map",
-              text: current.disch_disp_map,
-              control: (id) => (
-                <TextInput id={id} value={current.disch_disp_map} maxLength={20} onChange={(v) => setCurrent({ disch_disp_map: v })} />
-              ),
-            },
-          ]}
-        />
+      {override ? (
+        <div className={styles.nest3}>
+          <Panel plain={!editing} width={editing ? 320 : 290}>
+            <ParamGrid
+              title="Abs Financial Class - Primary"
+              columns={[{ label: "Abs Financial Class - Primary" }]}
+              hideHeader
+              rows={(current?.fin_classes ?? []).map((c) => [finText(c)])}
+              visibleRows={3}
+              width={290}
+              tools={
+                editing && current
+                  ? {
+                      onAdd: () => setDialog("fin"),
+                      onRemove: current.fin_classes.length
+                        ? () => setCurrent({ fin_classes: current.fin_classes.slice(0, -1) })
+                        : undefined,
+                    }
+                  : undefined
+              }
+            />
+          </Panel>
+        </div>
       ) : null}
+      <div className={`${editing ? styles.nest4 : styles.nest3} ${styles.nestFull}`}>
+        {editing ? (
+          <Panel width={1280}>
+            {grouperGrid}
+            <div className={styles.nest1}>{fieldMap}</div>
+          </Panel>
+        ) : (
+          <>
+            {grouperGrid}
+            {override ? null : <div className={styles.nest1} style={{ marginTop: 20 }}>{fieldMap}</div>}
+          </>
+        )}
+      </div>
       <DateModal
         open={dialog === "date"}
         value={null}
@@ -189,37 +233,37 @@ export function DatedGroupers({ dates, onChange, editing, names, addNames, onErr
         open={dialog === "copy"}
         title="Copy From Effective Date"
         onClose={() => setDialog(null)}
-        width={320}
-        footerEnd={
+        width={850}
+        height={620}
+        footerStart={
           <>
-            <Button onClick={() => setDialog(null)}>Cancel</Button>
-            <Button
-              onClick={() => {
-                const src = dates[copyFrom];
-                if (src && current) {
-                  setCurrent({
-                    groupers: src.groupers.map((g) => ({ ...g })),
-                    field_map_type: src.field_map_type,
-                    disch_disp_map: src.disch_disp_map,
-                  });
-                }
-                setDialog(null);
-              }}
-            >
-              OK
-            </Button>
+            <Button disabled>Prior</Button>
+            <Button disabled>Next</Button>
           </>
         }
+        footerEnd={<Button onClick={() => setDialog(null)}>Cancel</Button>}
       >
-        <ParamGrid
-          label="Effective Date"
-          columns={[{ label: "Effective Date" }]}
-          rows={dates.map((d) => [formatDateOnly(d.effective_date)])}
-          visibleRows={6}
-          width={240}
-          selected={copyFrom}
-          onSelect={setCopyFrom}
-        />
+        <div className={styles.copyList}>
+          <ParamGrid
+            label="Effective Date"
+            columns={[{ label: "Effective Date" }]}
+            rows={copyChoices.map(({ d }) => [formatDateOnly(d.effective_date)])}
+            visibleRows={1}
+            width={112}
+            selected={copyChoices.length ? 0 : null}
+            onSelect={(i) => {
+              const src = copyChoices[i]?.d;
+              if (src && current) {
+                setCurrent({
+                  groupers: src.groupers.map((g) => ({ ...g })),
+                  field_map_type: src.field_map_type,
+                  disch_disp_map: src.disch_disp_map,
+                });
+              }
+              setDialog(null);
+            }}
+          />
+        </div>
       </Modal>
       <CodeLookup
         open={dialog === "map"}
@@ -249,9 +293,14 @@ export function DatedGroupers({ dates, onChange, editing, names, addNames, onErr
           { key: "mnemonic", label: "Mnemonic", width: "minmax(0, 1fr)" },
         ]}
         onConfirm={(rows) => {
-          if (!rows[0]) return;
+          const pick = rows[0];
+          if (!pick || !current) return;
+          if (current.fin_classes.includes(pick.mnemonic)) {
+            onError([`Duplicate Entry: ${pick.name}`]);
+            return;
+          }
           addNames("financial-class", rows);
-          setCurrent({ fin_classes: [rows[0].mnemonic] });
+          setCurrent({ fin_classes: [...current.fin_classes, pick.mnemonic] });
         }}
       />
     </>

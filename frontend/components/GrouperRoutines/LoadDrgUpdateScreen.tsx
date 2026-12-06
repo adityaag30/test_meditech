@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import useSWR, { useSWRConfig } from "swr";
 import useSWRMutation from "swr/mutation";
@@ -42,6 +42,11 @@ export function LoadDrgUpdateScreen() {
     load_gems: false,
   });
   const [webOpen, setWebOpen] = useState(false);
+  const versionRef = useRef<HTMLInputElement>(null);
+  // Include Version is the active (green) field when the routine opens.
+  useEffect(() => {
+    versionRef.current?.focus();
+  }, []);
   const [warning, setWarning] = useState(false);
   const [error, setError] = useState<string[] | null>(null);
 
@@ -115,16 +120,17 @@ export function LoadDrgUpdateScreen() {
               Include Version
             </label>
             <LookupField
+              ref={versionRef}
               id={versionId}
               className={styles.versionField}
               value={version}
               maxLength={8}
-              lookupLabel="Grouper Versions Found on WEB"
+              lookupLabel="Look up Include Version"
               onLookup={() => setWebOpen(true)}
               onChange={(e) => setVersion(e.target.value)}
             />
           </div>
-          <fieldset className={styles.steps}>
+          <fieldset className={`${styles.steps} scroll-rail`}>
             <legend className={styles.stepsTitle}>Grouper Update</legend>
             {STEPS.map((s) => (
               <label key={s.key} className={styles.step}>
@@ -151,6 +157,9 @@ export function LoadDrgUpdateScreen() {
       <ErrorDialog
         open={warning}
         title="Warning"
+        icon="warning"
+        width={650}
+        defaultNo
         onYes={() => void load()}
         onClose={() => setWarning(false)}
         lines={["All steps must be completed in the TEST system first, and then in the LIVE system.", "Proceed?"]}

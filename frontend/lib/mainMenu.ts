@@ -14,6 +14,8 @@ export interface MainMenuNode {
   route?: string;
   /** Dictionary screen slug; resolved to `/test/dictionaries/<slug>` when that screen is registered. */
   dictionary?: string;
+  /** The dictionary screen opens in this mode (User Preferences opens straight into Edit). */
+  dictionaryMode?: "edit";
   /** Submenu (the row draws a ▸ arrow). */
   items?: MainMenuNode[];
   /** True when the row has a submenu the product shows but whose contents are not available. */
@@ -101,7 +103,7 @@ const ABS_DICTIONARIES: MainMenuNode[] = [
   dict("dict-referral-source", "Referral Source", "referral-source"),
   dict("dict-special-study", "Special Study", "special-study"),
   dict("dict-submission-schedule", "Submission Schedule", "submission-schedule"),
-  dict("dict-user-preferences", "User Preferences", "user-preferences"),
+  { ...dict("dict-user-preferences", "User Preferences", "user-preferences"), dictionaryMode: "edit" },
   dict("dict-worklist-group", "Worklist Group", "worklist-group"),
   dict("dict-worklist", "Worklist", "worklist"),
 ];
@@ -234,7 +236,9 @@ export const MAIN_MENU: MainMenuNode[] = [
 /** Resolves every node's target; `isDictionary(slug)` tells whether that dictionary screen exists. */
 export function resolveMenu(nodes: MainMenuNode[], isDictionary: (slug: string) => boolean): ResolvedMenuNode[] {
   return nodes.map((n) => {
-    const href = n.route ?? (n.dictionary && isDictionary(n.dictionary) ? `/test/dictionaries/${n.dictionary}` : undefined);
+    const query = n.dictionaryMode ? `?mode=${n.dictionaryMode}` : "";
+    const href =
+      n.route ?? (n.dictionary && isDictionary(n.dictionary) ? `/test/dictionaries/${n.dictionary}${query}` : undefined);
     return {
       id: n.id,
       label: n.label,

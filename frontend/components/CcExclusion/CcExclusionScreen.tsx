@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import useSWR from "swr";
 import useSWRMutation from "swr/mutation";
@@ -40,6 +40,11 @@ export function CcExclusionScreen() {
     fetcher<CcCheck>,
   );
   const report = useSWRMutation(grouperKeys.ccReports(), mutationFetcher<ReportRun>);
+  const fromRef = useRef<HTMLInputElement>(null);
+  // The report form opens with "* From Principal Dx" active (green).
+  useEffect(() => {
+    if (mode === "report") fromRef.current?.focus();
+  }, [mode]);
 
   const setCode = (field: Field, value: string) => setCodes((c) => ({ ...c, [field]: value.toUpperCase() }));
   const commit = (field: "prin" | "sec", value = codes[field]) => {
@@ -47,6 +52,7 @@ export function CcExclusionScreen() {
   };
   const field = (id: Field, label: string) => (
     <LookupField
+      ref={id === "from" ? fromRef : undefined}
       id={`cc-${id}`}
       className={styles.code}
       value={codes[id]}
@@ -129,6 +135,7 @@ export function CcExclusionScreen() {
               {field("prin", "Prin DX")}
               <span className={routine.label}>Prin DX Name</span>
               <span className={`${routine.text} ${routine.readonly}`}>{check?.prin_dx_name ?? ""}</span>
+              <span className={styles.spacer} aria-hidden="true" />
               <label htmlFor="cc-sec" className={routine.label}>
                 Sec DX
               </label>
@@ -153,17 +160,21 @@ export function CcExclusionScreen() {
             </div>
           </div>
         ) : (
-          <div className={`${routine.frame} ${routine.rows} ${styles.reportForm}`}>
-            <span className={routine.label}>Version</span>
-            <span className={`${routine.text} ${routine.readonly}`}>{version ?? ""}</span>
-            <label htmlFor="cc-from" className={`${routine.label} ${routine.required}`}>
-              From Principal Dx
-            </label>
-            {field("from", "From Principal Dx")}
-            <label htmlFor="cc-thru" className={`${routine.label} ${routine.required}`}>
-              Thru Principal Dx
-            </label>
-            {field("thru", "Thru Principal Dx")}
+          <div className={styles.reportForm}>
+            <div className={`${routine.frame} ${routine.rows} ${styles.reportVersion}`}>
+              <span className={routine.label}>Version</span>
+              <span className={`${routine.text} ${routine.readonly}`}>{version ?? ""}</span>
+            </div>
+            <div className={`${routine.frame} ${routine.rows}`}>
+              <label htmlFor="cc-from" className={`${routine.label} ${routine.required}`}>
+                From Principal Dx
+              </label>
+              {field("from", "From Principal Dx")}
+              <label htmlFor="cc-thru" className={`${routine.label} ${routine.required}`}>
+                Thru Principal Dx
+              </label>
+              {field("thru", "Thru Principal Dx")}
+            </div>
           </div>
         )}
       </div>
